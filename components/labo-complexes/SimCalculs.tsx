@@ -8,7 +8,7 @@ import { parTex } from "@/lib/complexesAffichage";
 import { lireComplexe, reponseEgale, texComplexe, texNombre, texReel } from "@/lib/complexesTex";
 import { Bouton, COULEURS, Conclusion, Curseur, DefiBloc, Fleche, Intro, Message, Pastille, PlanSvg, QuestionTexte, Stepper, Tex, Valeur, Zone, type PointPlan } from "./ui";
 
-type Operation = "add" | "sub" | "mul" | "div" | "conj" | "puiss";
+type Operation = "add" | "sub" | "mul" | "div" | "conj" | "puiss" | "inv" | "zconj";
 
 const OPERATIONS: Array<{ id: Operation; libelle: string }> = [
   { id: "add", libelle: "z₁ + z₂" },
@@ -16,8 +16,23 @@ const OPERATIONS: Array<{ id: Operation; libelle: string }> = [
   { id: "mul", libelle: "z₁ × z₂" },
   { id: "div", libelle: "z₁ ÷ z₂" },
   { id: "conj", libelle: "Conjugué" },
+  { id: "inv", libelle: "Inverse 1/z" },
+  { id: "zconj", libelle: "Produit z · z̄" },
   { id: "puiss", libelle: "Puissances de i" },
 ];
+
+/** Opérations qui portent sur un seul nombre complexe z₁ (pas de z₂). */
+const UN_SEUL: ReadonlySet<Operation> = new Set<Operation>(["conj", "inv", "zconj"]);
+
+/** Exemples prédéfinis (ids = EXEMPLES_COMPLEXES.calculs dans lib/laboComplexes.ts) → opération ouverte. */
+const OPERATION_EXEMPLE: Record<string, Operation> = {
+  addition: "add",
+  soustraction: "sub",
+  multiplication: "mul",
+  division: "div",
+  conjugue: "conj",
+  "puissances-de-i": "puiss",
+};
 
 const par = (z: Cx) => `(${texComplexe(z)})`;
 const sg = (x: number) => (x < 0 ? `- ${texReel(-x)}` : `+ ${texReel(x)}`);
@@ -57,18 +72,32 @@ function verifierComplexe(t: string, attendu: Cx): { ok: boolean; message: React
   return { ok: false, message: <>Ce n&apos;est pas le bon résultat. Vérifie la partie réelle et la partie imaginaire séparément, en pensant à <Tex expr="i^2 = -1" />.</> };
 }
 
-export default function SimCalculs() {
+export default function SimCalculs({ exemple }: { exemple?: string } = {}) {
+  const opDepart: Operation = (exemple !== undefined ? OPERATION_EXEMPLE[exemple] : undefined) ?? "mul";
   const [z1, setZ1] = useState<Cx>(cx(2, 3));
   const [z2, setZ2] = useState<Cx>(cx(4, -1));
-  const [op, setOp] = useState<Operation>("mul");
+  const [op, setOp] = useState<Operation>(opDepart);
   const [n, setN] = useState(7);
 
-  const res = op === "add" || op === "sub" || op === "mul" || op === "div" ? calcul(op, z1, z2) : op === "conj" ? conj(z1) : puissanceDeI(n);
-  const divisionImpossible = op === "div" && estNul(z2);
+  const res: Cx | null =
+    op === "add" || op === "sub" || op === "mul" || op === "div"
+      ? calcul(op, z1, z2)
+      : op === "conj"
+        ? conj(z1)
+        : op === "inv"
+          ? div(cx(1, 0), z1)
+          : op === "zconj"
+            ? mul(z1, conj(z1))
+            : puissanceDeI(n);
+  const divisionImpossible = (op === "div" && estNul(z2)) || (op === "inv" && estNul(z1));
+  const unSeul = UN_SEUL.has(op);
 
-  const etendue = Math.max(6, Math.ceil(Math.max(Math.abs(z1.re), Math.abs(z1.im), Math.abs(z2.re), Math.abs(z2.im), res ? Math.abs(res.re) : 0, res ? Math.abs(res.im) : 0) + 1));
+  // z·z̄ = |z|² peut dépasser largement le cadre : on ne l'inclut pas dans l'étendue (le point sort alors du cadre, signalé sous le plan).
+  const resPourCadre = op === "zconj" ? null : res;
+  const etendue = Math.max(6, Math.ceil(Math.max(Math.abs(z1.re), Math.abs(z1.im), op === "inv" || op === "zconj" ? 0 : Math.abs(z2.re), op === "inv" || op === "zconj" ? 0 : Math.abs(z2.im), resPourCadre ? Math.abs(resPourCadre.re) : 0, resPourCadre ? Math.abs(resPourCadre.im) : 0) + 1));
   const B = op === "puiss" ? 2 : etendue;
   const bornes = { xmin: -B, xmax: B, ymin: -B, ymax: B };
+  const resHorsCadre = op === "zconj" && res !== null && Math.abs(res.re) > B;
 
   const pts: PointPlan[] = [];
   if (op === "puiss") {
@@ -76,8 +105,8 @@ export default function SimCalculs() {
     if (res) pts.push({ id: "res", z: res, couleur: COULEURS.resultat, etiquette: `i^${n}` });
   } else {
     pts.push({ id: "z1", z: z1, couleur: COULEURS.z, etiquette: "z₁", deplacable: true });
-    if (op !== "conj") pts.push({ id: "z2", z: z2, couleur: COULEURS.w, etiquette: "z₂", deplacable: true });
-    if (res && !divisionImpossible) pts.push({ id: "res", z: res, couleur: COULEURS.resultat, etiquette: op === "conj" ? "z̄₁" : "résultat" });
+    if (!unSeul) pts.push({ id: "z2", z: z2, couleur: COULEURS.w, etiquette: "z₂", deplacable: true });
+    if (res && !divisionImpossible && !resHorsCadre) pts.push({ id: "res", z: res, couleur: COULEURS.resultat, etiquette: op === "conj" ? "z̄₁" : op === "inv" ? "1/z₁" : op === "zconj" ? "z₁·z̄₁" : "résultat" });
   }
   const borne5 = (v: number) => Math.max(-5, Math.min(5, v));
 
@@ -89,7 +118,7 @@ export default function SimCalculs() {
   function reinit() {
     setZ1(cx(2, 3));
     setZ2(cx(4, -1));
-    setOp("mul");
+    setOp(opDepart);
     setN(7);
   }
 
@@ -141,6 +170,31 @@ export default function SimCalculs() {
         </>
       );
     }
+    if (op === "inv") {
+      if (estNul(z1)) return <p>0 n&apos;a pas d&apos;inverse : <strong>Inversion impossible</strong>. Choisis z₁ ≠ 0.</p>;
+      const n2 = z1.re * z1.re + z1.im * z1.im;
+      return (
+        <>
+          <p>L&apos;inverse de <Tex expr="z" /> s&apos;obtient en multipliant le numérateur et le dénominateur par le conjugué : <Tex expr="\dfrac{1}{z} = \dfrac{\bar z}{z\bar z} = \dfrac{\bar z}{|z|^2}" />.</p>
+          <Tex bloc expr={`\\dfrac{1}{${texComplexe(z1)}} = \\dfrac{${texComplexe(conj(z1))}}{${texReel(n2)}} = ${res ? texComplexe(res) : ""}`} />
+          <p>
+            Géométriquement, <Tex expr="\dfrac{1}{z}" /> a pour module <Tex expr={`\\dfrac{1}{|z|} = ${res ? texNombre(Math.hypot(res.re, res.im)) : ""}`} /> et pour argument l&apos;opposé de celui de z : son point est sur la demi-droite symétrique de [OM) par rapport à l&apos;axe des réels. Si |z| &gt; 1, l&apos;inverse est à l&apos;intérieur du cercle unité (pointillé) ; si |z| &lt; 1, à l&apos;extérieur.
+          </p>
+        </>
+      );
+    }
+    if (op === "zconj") {
+      const n2 = z1.re * z1.re + z1.im * z1.im;
+      return (
+        <>
+          <p>Le produit d&apos;un nombre complexe par son conjugué est toujours un <strong>réel positif</strong> (les termes en <Tex expr="i" /> s&apos;annulent) :</p>
+          <Tex bloc expr={`z_1\\,\\overline{z_1} = ${par(z1)}${par(conj(z1))} = a^2 + b^2 = ${texReel(z1.re * z1.re)} + ${texReel(z1.im * z1.im)} = ${texReel(n2)} = |z_1|^2`} />
+          <p>
+            Géométriquement, le point d&apos;affixe <Tex expr="z_1\overline{z_1}" /> est sur l&apos;axe des réels, à la distance <Tex expr="|z_1|^2" /> de O : c&apos;est le <strong>carré de la distance OM</strong>.{resHorsCadre ? " Ici ce point sort du cadre du plan : il est trop loin pour être tracé." : ""}
+          </p>
+        </>
+      );
+    }
     const r = ((n % 4) + 4) % 4;
     return (
       <>
@@ -164,7 +218,7 @@ export default function SimCalculs() {
             </Pastille>
           ))}
         </div>
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]">
+        <div className="grid min-w-0 gap-4">
           <PlanSvg
             bornes={bornes}
             points={pts}
@@ -173,7 +227,7 @@ export default function SimCalculs() {
             onDeplacer={deplacer}
             dessous={(o) => (
               <g>
-                {op === "puiss" && <circle cx={o.X(0)} cy={o.Y(0)} r={o.u} fill="none" stroke="#94a3b8" strokeDasharray="4 4" />}
+                {(op === "puiss" || op === "inv") && <circle cx={o.X(0)} cy={o.Y(0)} r={o.u} fill="none" stroke="#94a3b8" strokeDasharray="4 4" />}
                 {op === "add" && res && (
                   <>
                     <line x1={o.X(z1.re)} y1={o.Y(z1.im)} x2={o.X(res.re)} y2={o.Y(res.im)} stroke={COULEURS.w} strokeDasharray="5 4" strokeWidth={1.8} />
@@ -185,15 +239,15 @@ export default function SimCalculs() {
                 )}
                 {op === "conj" && res && <line x1={o.X(z1.re)} y1={o.Y(z1.im)} x2={o.X(res.re)} y2={o.Y(res.im)} stroke={COULEURS.conjugue} strokeDasharray="2 4" strokeWidth={1.8} />}
                 {op !== "puiss" && <Fleche o={o} de={cx(0, 0)} vers={z1} couleur={COULEURS.z} epaisseur={2} />}
-                {op !== "puiss" && op !== "conj" && <Fleche o={o} de={cx(0, 0)} vers={z2} couleur={COULEURS.w} epaisseur={2} />}
-                {res && !divisionImpossible && <Fleche o={o} de={cx(0, 0)} vers={res} couleur={COULEURS.resultat} epaisseur={3} />}
+                {op !== "puiss" && !unSeul && <Fleche o={o} de={cx(0, 0)} vers={z2} couleur={COULEURS.w} epaisseur={2} />}
+                {res && !divisionImpossible && !resHorsCadre && <Fleche o={o} de={cx(0, 0)} vers={res} couleur={COULEURS.resultat} epaisseur={3} />}
               </g>
             )}
           />
-          <div className="flex min-w-0 flex-col gap-3">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:items-start sm:[&>p]:col-span-2">
             <Curseur etiquette={<><Tex expr="a" /> (partie réelle de z₁)</>} valeur={z1.re} min={-5} max={5} pas={0.5} decimales={1} onChange={(v) => setZ1({ ...z1, re: v })} />
             <Curseur etiquette={<><Tex expr="b" /> (partie imaginaire de z₁)</>} valeur={z1.im} min={-5} max={5} pas={0.5} decimales={1} onChange={(v) => setZ1({ ...z1, im: v })} />
-            {op !== "conj" && op !== "puiss" && (
+            {!unSeul && op !== "puiss" && (
               <>
                 <Curseur etiquette={<><Tex expr="c" /> (partie réelle de z₂)</>} valeur={z2.re} min={-5} max={5} pas={0.5} decimales={1} onChange={(v) => setZ2({ ...z2, re: v })} />
                 <Curseur etiquette={<><Tex expr="d" /> (partie imaginaire de z₂)</>} valeur={z2.im} min={-5} max={5} pas={0.5} decimales={1} onChange={(v) => setZ2({ ...z2, im: v })} />
@@ -205,14 +259,16 @@ export default function SimCalculs() {
                 <Stepper etiquette="Exposant n de i" valeur={n} min={-12} max={40} onChange={setN} />
               </div>
             )}
-            <Bouton onClick={reinit}>
-              <IconRefresh size={18} aria-hidden="true" />
-              Réinitialiser
-            </Bouton>
+            <div className="flex flex-wrap gap-2 sm:col-span-2">
+              <Bouton onClick={reinit}>
+                <IconRefresh size={18} aria-hidden="true" />
+                Réinitialiser
+              </Bouton>
+            </div>
           </div>
         </div>
         {divisionImpossible ? (
-          <Message type="erreur">Division impossible : le dénominateur est nul.</Message>
+          <Message type="erreur">{op === "inv" ? "Inversion impossible : 0 n'a pas d'inverse." : "Division impossible : le dénominateur est nul."}</Message>
         ) : (
           res && (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" aria-live="polite">
@@ -221,7 +277,7 @@ export default function SimCalculs() {
                   <Tex expr={texComplexe(z1)} />
                 </Valeur>
               )}
-              {op !== "puiss" && op !== "conj" && (
+              {op !== "puiss" && !unSeul && (
                 <Valeur etiquette="z₂">
                   <Tex expr={texComplexe(z2)} />
                 </Valeur>

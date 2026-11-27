@@ -17,14 +17,36 @@ Le bouton **« + Insérer le labo Nombres complexes »** de l'éditeur (rubrique
 insère cet exemple en fin de champ. Il refuse d'insérer un second bloc ```complexes dans le même champ et ne modifie pas
 le reste du contenu ; la sauvegarde reste celle du bouton « Enregistrer » existant.
 
-## Directive (facultative)
+## Directives (toutes facultatives)
 
 | Directive | Valeurs | Défaut |
 |---|---|---|
-| `onglet:` | `plan`, `calculs`, `formes`, `rotations`, `racines`, `geometrie` | `plan` |
+| `onglet:` | `plan`, `calculs`, `formes`, `rotations`, `racines`, `geometrie` | premier onglet de `onglets:` ou, à défaut, `plan` |
+| `onglets:` | liste ordonnée, séparée par des virgules, parmi les six identifiants | les six, dans l'ordre ci-dessus |
+| `exemple:` | identifiant d'exemple prédéfini (liste fermée ci-dessous) | état initial habituel |
 
-Un bloc vide ouvre le premier onglet (`plan`). Une valeur ou une directive inconnue : un encadré d'erreur en français
-remplace le laboratoire. Le menu interne permet ensuite de passer d'une simulation à l'autre.
+- **Rétrocompatibilité** : un bloc qui ne contient que `onglet:` (ou qui est vide) se comporte exactement comme avant.
+- `onglets:` limite et ordonne les simulations proposées. Avec un seul onglet, la barre d'onglets disparaît.
+- `onglet:` choisit la simulation affichée à l'ouverture ; elle doit figurer dans `onglets:`.
+- `exemple:` prérègle la simulation affichée à l'ouverture. Les identifiants sont uniques : si `onglet:` est absent, l'onglet se déduit de l'exemple. Le bouton « Réinitialiser » revient à cet exemple.
+- Une directive répétée, inconnue, une valeur inconnue ou incohérente (exemple d'un autre onglet, ouverture hors liste…) : un encadré
+  d'erreur en français remplace le laboratoire, sans erreur de rendu pour le reste de la leçon.
+
+### Exemples prédéfinis (`exemple:`)
+
+| Onglet | Identifiants |
+|---|---|
+| `plan` | `3+2i`, `1+i`, `-2+3i`, `-3-2i`, `4`, `3i`, `0` |
+| `calculs` | `addition`, `soustraction`, `multiplication`, `division`, `conjugue`, `puissances-de-i` |
+| `formes` | `theta-0`, `theta-pi/6`, `theta-pi/4`, `theta-pi/3`, `theta-pi/2`, `theta-2pi/3`, `theta-pi`, `theta-3pi/2`, `theta-2pi` |
+| `rotations` | `produit`, `quotient`, `moivre-i`, `moivre-1+i`, `rotation-pi/3`, `rotation-pi/4`, `spirale-convergente`, `spirale-divergente`, `rotation-de-centre` |
+| `racines` | `racines-unite`, `racines-w`, `second-degre` |
+| `geometrie` | `distances`, `angles`, `alignement`, `orthogonalite`, `triangle-equilateral`, `triangle-rectangle-isocele`, `cocyclicite` |
+
+## Plein écran
+
+Un bouton « Plein écran » apparaît en haut du laboratoire quand le navigateur le permet (API Fullscreen standard). Il est
+masqué sinon (par exemple sur iPhone) : aucun message d'erreur.
 
 ## Conventions mathématiques (code : `lib/complexes.ts`)
 

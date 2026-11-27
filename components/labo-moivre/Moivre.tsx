@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { IconPlayerPause, IconPlayerPlay, IconRefresh } from "@tabler/icons-react";
+import { IconPlayerPause, IconPlayerPlay, IconPlayerTrackNext, IconRefresh } from "@tabler/icons-react";
 
 import { angleEgalMod2Pi, argument, cx, depuisPolaire, enDegres, enRadians, modC, normaliserAngle, puissanceEntiere, type Cx } from "@/lib/complexes";
 import { brut } from "@/lib/complexesAffichage";
 import { lireAngle, lireComplexe, lireReel, reponseEgale, texAngle, texComplexe, texReel } from "@/lib/complexesTex";
 import { puissanceMoivre, suitePuissances } from "@/lib/moivreEuler";
+import { PRESETS_PUISSANCES, VITESSES, comportementPuissances, type PresetPuissances, type Vitesse } from "@/lib/rotationsPolaire";
+import { useMouvementReduit } from "@/lib/useMouvementReduit";
 import { Bouton, Carte, COULEURS, Commandes, Conclusion, Curseur, DefiBloc, EtapeFormule, Intro, Message, Pastille, PlanSvg, QuestionChoix, QuestionTexte, Stepper, Tex, Valeur, Zone, borneNette, sup, Arc, Fleche, type PointPlan } from "./ui";
 
 const BORNE_Z = 3.5;
@@ -39,17 +41,29 @@ function Spirale({ o, total, couleur, base }: { o: { X: (x: number) => number; Y
   return <polyline points={pts.join(" ")} fill="none" stroke={couleur} strokeWidth={2} strokeLinecap="round" strokeDasharray="1 0" />;
 }
 
-export default function Moivre() {
-  const [r, setR] = useState(EXEMPLE.r);
-  const [thetaDeg, setThetaDeg] = useState(EXEMPLE.thetaDeg);
-  const [n, setN] = useState(EXEMPLE.n);
+/**
+ * Laboratoire des puissances (formule de Moivre). Par défaut : onglet « Moivre » du laboratoire Moivre/Euler, inchangé.
+ * `complet` (utilisé par l'onglet « Rotations » du laboratoire des nombres complexes) ajoute : six exemples prédéfinis,
+ * vitesse d'animation, pause / reprise, bouton « Étape suivante », message sur le comportement (cercle, spirale convergente
+ * ou divergente) et un exposant jusqu'à 12. `initial` fixe l'état de départ (et celui du bouton « Réinitialiser »).
+ */
+export default function Moivre({ complet = false, initial }: { complet?: boolean; initial?: { r: number; thetaDeg: number; n: number } } = {}) {
+  const depart = initial ?? EXEMPLE;
+  const [r, setR] = useState(depart.r);
+  const [thetaDeg, setThetaDeg] = useState(depart.thetaDeg);
+  const [n, setN] = useState(depart.n);
   const [kAnim, setKAnim] = useState(0);
   const [anim, setAnim] = useState(false);
+  const [manuel, setManuel] = useState(false); // figé sur kAnim (pause ou pas à pas) ; jamais vrai hors mode complet
+  const [vitesse, setVitesse] = useState<Vitesse>("normale");
   const [etape, setEtape] = useState(0);
+  const reduit = useMouvementReduit();
 
   const theta = enRadians(thetaDeg);
   const res = useMemo(() => puissanceMoivre(r, theta, n), [r, theta, n]);
   const total = Math.abs(n);
+  const nMax = complet ? 12 : 8;
+  const pauseMs = VITESSES.find((v) => v.id === vitesse)?.pauseMs ?? 850;
 
   useEffect(() => {
     if (!anim) return;
@@ -57,11 +71,11 @@ export default function Moivre() {
       const t = setTimeout(() => setAnim(false), 400);
       return () => clearTimeout(t);
     }
-    const t = setTimeout(() => setKAnim((k) => k + 1), 850);
+    const t = setTimeout(() => setKAnim((k) => k + 1), pauseMs);
     return () => clearTimeout(t);
-  }, [anim, kAnim, total]);
+  }, [anim, kAnim, total, pauseMs]);
 
-  const kMontre = anim ? Math.min(kAnim, total) : total;
+  const kMontre = anim || manuel ? Math.min(kAnim, total) : total;
   const suite = useMemo(() => (res.ok ? suitePuissances(r, theta, n) : []), [res.ok, r, theta, n]);
   const montres = suite.slice(0, kMontre + 1).filter((z) => Number.isFinite(z.re) && Number.isFinite(z.im));
 
@@ -73,18 +87,53 @@ export default function Moivre() {
     setR(modC(z));
     setThetaDeg(enDegres(argument(z) ?? 0));
     setAnim(false);
+    setManuel(false);
   }
   function reinit() {
-    setR(EXEMPLE.r);
-    setThetaDeg(EXEMPLE.thetaDeg);
-    setN(EXEMPLE.n);
+    setR(depart.r);
+    setThetaDeg(depart.thetaDeg);
+    setN(depart.n);
     setAnim(false);
+    setManuel(false);
     setKAnim(0);
     setEtape(0);
   }
+  function appliquer(p: PresetPuissances) {
+    setR(p.r);
+    setThetaDeg(p.thetaDeg);
+    setN(p.n);
+    setAnim(false);
+    setManuel(false);
+    setKAnim(0);
+  }
   function lancer() {
+    if (reduit) {
+      // Mouvement réduit demandé par le système : aucune animation automatique, on montre directement toutes les puissances.
+      setAnim(false);
+      setManuel(false);
+      return;
+    }
+    if (manuel && kAnim > 0 && kAnim < total) {
+      setManuel(false); // reprise là où l'on s'était arrêté
+      setAnim(true);
+      return;
+    }
+    setManuel(false);
     setKAnim(0);
     setAnim(true);
+  }
+  function pause() {
+    setAnim(false);
+    if (complet) setManuel(true); // figé sur la puissance atteinte
+  }
+  function etapeSuivante() {
+    setAnim(false);
+    if (!manuel) {
+      setManuel(true);
+      setKAnim(1);
+    } else {
+      setKAnim((k) => Math.min(total, k + 1));
+    }
   }
 
   const z = depuisPolaire(r, theta);
@@ -116,30 +165,65 @@ export default function Moivre() {
 
       <Zone titre="1 · Découvrir">
         <div className="flex flex-wrap items-end gap-3">
-          <Curseur etiquette="Module r" valeur={r} min={0} max={3} pas={0.05} decimales={3} onChange={(v) => { setR(v); setAnim(false); }} />
-          <Curseur etiquette="Angle θ" valeur={thetaDeg} min={-720} max={720} pas={1} decimales={2} unite="degrés" onChange={(v) => { setThetaDeg(v); setAnim(false); }} />
+          <Curseur etiquette="Module r" valeur={r} min={0} max={3} pas={0.05} decimales={3} onChange={(v) => { setR(v); setAnim(false); setManuel(false); }} />
+          <Curseur etiquette="Angle θ" valeur={thetaDeg} min={-720} max={720} pas={1} decimales={2} unite="degrés" onChange={(v) => { setThetaDeg(v); setAnim(false); setManuel(false); }} />
           <div className="flex flex-col gap-1">
             <span className="text-xs font-semibold text-fh-ardoise/80">Puissance n</span>
-            <Stepper etiquette="Puissance n" valeur={n} min={-8} max={8} onChange={(v) => { setN(v); setAnim(false); setKAnim(0); }} />
+            <Stepper etiquette="Puissance n" valeur={n} min={-8} max={nMax} onChange={(v) => { setN(v); setAnim(false); setManuel(false); setKAnim(0); }} />
           </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Pastille actif={Math.abs(r - Math.SQRT2) < 1e-9 && thetaDeg === 45 && n === 8} onClick={() => { setR(EXEMPLE.r); setThetaDeg(45); setN(8); setAnim(false); }}>
-            Exemple guidé : z = 1 + i, n = 8
-          </Pastille>
-          <Bouton variante="plein" onClick={anim ? () => setAnim(false) : lancer} disabled={!res.ok || n === 0}>
+        {complet && (
+          <div role="group" aria-label="Exemples prédéfinis" className="flex flex-wrap gap-2">
+            {PRESETS_PUISSANCES.map((p) => (
+              <Pastille key={p.id} actif={Math.abs(r - p.r) < 1e-9 && Math.abs(thetaDeg - p.thetaDeg) < 1e-9 && n === p.n} onClick={() => appliquer(p)}>
+                {p.libelle}
+              </Pastille>
+            ))}
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {!complet && (
+            <Pastille actif={Math.abs(r - Math.SQRT2) < 1e-9 && thetaDeg === 45 && n === 8} onClick={() => { setR(EXEMPLE.r); setThetaDeg(45); setN(8); setAnim(false); }}>
+              Exemple guidé : z = 1 + i, n = 8
+            </Pastille>
+          )}
+          <Bouton variante="plein" onClick={anim ? pause : lancer} disabled={!res.ok || n === 0}>
             {anim ? <IconPlayerPause size={18} aria-hidden="true" /> : <IconPlayerPlay size={18} aria-hidden="true" />}
-            {anim ? "Arrêter l'animation" : "Animer la puissance"}
+            {anim
+              ? complet
+                ? "Pause"
+                : "Arrêter l'animation"
+              : complet && manuel && kAnim > 0 && kAnim < total
+                ? "Reprendre"
+                : complet && reduit
+                  ? "Voir toutes les puissances"
+                  : "Animer la puissance"}
           </Bouton>
+          {complet && (
+            <Bouton onClick={etapeSuivante} disabled={!res.ok || n === 0 || (manuel && kAnim >= total)}>
+              Étape suivante
+              <IconPlayerTrackNext size={18} aria-hidden="true" />
+            </Bouton>
+          )}
           <Bouton onClick={reinit}>
             <IconRefresh size={18} aria-hidden="true" />
             Réinitialiser
           </Bouton>
         </div>
+        {complet && (
+          <div role="group" aria-label="Vitesse de l'animation" className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-fh-ardoise/80">Vitesse</span>
+            {VITESSES.map((v) => (
+              <Pastille key={v.id} actif={vitesse === v.id} onClick={() => setVitesse(v.id)}>
+                {v.libelle}
+              </Pastille>
+            ))}
+          </div>
+        )}
 
         {!res.ok && <Message type="erreur">{res.erreur}</Message>}
 
-        <div className="grid min-w-0 gap-3 md:grid-cols-2">
+        <div className={`grid min-w-0 gap-3 ${complet ? "grid-cols-1" : "md:grid-cols-2"}`}>
           <figure className="flex min-w-0 flex-col gap-1">
             <figcaption className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/70">Le nombre z (déplace-le)</figcaption>
             <PlanSvg
@@ -188,7 +272,21 @@ export default function Moivre() {
           <li>cercle en pointillé : cercle unité</li>
         </ul>
 
-        {anim && res.ok && (
+        {complet && res.ok && n !== 0 && (
+          <p className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-900" aria-live="polite">
+            {(() => {
+              // Avec n négatif, les points sont z^{-k} = (1/z)^k : leur module est (1/r)^k.
+              const effectif = n < 0 && r > 0 ? 1 / r : r;
+              const c = comportementPuissances(effectif);
+              if (c === "nul") return <>z = 0 : toutes les puissances sont nulles (le point reste en O).</>;
+              if (c === "cercle") return <><strong>r = 1</strong> : les points restent sur le <strong>cercle unité</strong> ; seul l&apos;angle change, de θ à chaque étape.</>;
+              if (c === "rapproche") return <><strong>{n < 0 ? "r > 1, n < 0" : "0 < r < 1"}</strong> : le module diminue à chaque étape, les points <strong>se rapprochent de l&apos;origine</strong> en tournant (spirale convergente).</>;
+              return <><strong>{n < 0 ? "0 < r < 1, n < 0" : "r > 1"}</strong> : le module augmente à chaque étape, les points <strong>s&apos;éloignent de l&apos;origine</strong> en tournant (spirale divergente).</>;
+            })()}
+          </p>
+        )}
+
+        {(anim || manuel) && res.ok && (
           <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" aria-live="polite">
             Multiplication {kAff} sur {total} : angle <strong>cumulé</strong> = {kAff} × {brut(thetaDeg, 2)}° = <strong>{brut(kAff * thetaDeg * (n < 0 ? -1 : 1), 2)}°</strong>
             {Math.abs(kAff * thetaDeg) > 360 ? " (plus d'un tour : l'angle total n'est pas ramené modulo 360°)" : ""}.

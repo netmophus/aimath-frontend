@@ -198,7 +198,7 @@ export function angleRemarquable(u: number): AngleRemarquable {
 }
 
 /** Angles proposés dans l'interface (voir cahier des charges). */
-export const ANGLES_REMARQUABLES: AngleRemarquable[] = [0, 2, 3, 4, 6, 8, 9, 12, -6].map(angleRemarquable);
+export const ANGLES_REMARQUABLES: AngleRemarquable[] = [0, 2, 3, 4, 6, 8, 9, 12, 18, 24, -6].map(angleRemarquable);
 
 /** Si t est (à 1e-9 près, modulo 2π) un angle remarquable, renvoie u (multiple de π/12) ; sinon null. */
 export function reconnaitreAngleRemarquable(t: number): number | null {

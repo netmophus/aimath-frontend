@@ -66,12 +66,15 @@ function texEquation(a: number, b: number, c: number): string {
   return `${s === "" ? "0" : s} = 0`;
 }
 
-export default function SimRacines() {
-  const [mode, setMode] = useState<Mode>("nieme");
+export default function SimRacines({ exemple }: { exemple?: string } = {}) {
+  // Exemples (ids = EXEMPLES_COMPLEXES.racines) : racines-unite (zⁿ = 1, n = 6), racines-w (zⁿ = w), second-degre.
+  const modeDepart: Mode = exemple === "second-degre" ? "second" : "nieme";
+  const cibleDepart: CibleRacines = exemple === "racines-w" ? "w" : "unite";
+  const [mode, setMode] = useState<Mode>(modeDepart);
 
   // Mode A
   const [n, setN] = useState(6);
-  const [cible, setCible] = useState<CibleRacines>("unite");
+  const [cible, setCible] = useState<CibleRacines>(cibleDepart);
   const [rw, setRw] = useState(2);
   const [thetaW, setThetaW] = useState(60);
   const [etape, setEtape] = useState(6);
@@ -102,8 +105,9 @@ export default function SimRacines() {
     setAnim(false);
   }
   function reinit() {
+    if (exemple !== undefined) setMode(modeDepart);
     setN(6);
-    setCible("unite");
+    setCible(cibleDepart);
     setRw(2);
     setThetaW(60);
     setEtape(6);
@@ -141,11 +145,15 @@ export default function SimRacines() {
           </Pastille>
         </div>
 
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]">
+        <div className="grid min-w-0 gap-4">
           <PlanSvg
             bornes={bornes}
             points={points}
             pas={B > 6 ? undefined : 1}
+            // Petit cadre (B = 2 pour le cercle unité) : sans `unite`, le dessin serait très petit puis agrandi ×3-4 à l'écran,
+            // avec des étiquettes énormes qui chevauchent « Re ». On garde ~456 px de large pour des étiquettes de taille normale.
+            unite={228 / B}
+            etiquettesIntelligentes
             etiquette={mode === "nieme" ? "Plan des racines n-ièmes" : "Plan des solutions de l'équation du second degré"}
             dessous={(o) => (
               <g>
@@ -176,7 +184,7 @@ export default function SimRacines() {
             )}
           />
 
-          <div className="flex min-w-0 flex-col gap-3">
+          <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:items-start sm:[&>p]:col-span-2">
             {mode === "nieme" ? (
               <>
                 <div className="flex flex-wrap items-center gap-2">
@@ -223,10 +231,12 @@ export default function SimRacines() {
                 </div>
               </>
             )}
-            <Bouton onClick={reinit}>
-              <IconRefresh size={18} aria-hidden="true" />
-              Réinitialiser
-            </Bouton>
+            <div className="flex flex-wrap gap-2 sm:col-span-2">
+              <Bouton onClick={reinit}>
+                <IconRefresh size={18} aria-hidden="true" />
+                Réinitialiser
+              </Bouton>
+            </div>
           </div>
         </div>
 

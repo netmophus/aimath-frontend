@@ -383,3 +383,58 @@ export function cocyclicite(a: Cx, b: Cx, c: Cx, d: Cx): NatureCocyclicite {
 export function rotation(centre: Cx, theta: number, z: Cx): Cx {
   return add(centre, mul(expI(theta), sub(z, centre)));
 }
+
+// --- Géométrie : angles du triangle, rapport K, nature de quatre points (laboratoire, onglet Géométrie) ----------
+
+export interface AnglesTriangle {
+  /** Angles intérieurs (non orientés, dans [0, π]) aux sommets A, B, C. */
+  A: number;
+  B: number;
+  C: number;
+}
+
+/**
+ * Angles intérieurs du triangle ABC (radians). null si deux points sont confondus. Pour trois points alignés, les angles
+ * valent (0, 0, π) dans un certain ordre : l'appelant décide d'après natureTriangle(...).valide s'il les affiche.
+ */
+export function anglesTriangle(a: Cx, b: Cx, c: Cx): AnglesTriangle | null {
+  const ca = cosinusRelatif(a, b, c);
+  const cb = cosinusRelatif(b, a, c);
+  const cc = cosinusRelatif(c, a, b);
+  if (ca === null || cb === null || cc === null) return null;
+  const ac = (v: number) => Math.acos(Math.max(-1, Math.min(1, v)));
+  return { A: ac(ca), B: ac(cb), C: ac(cc) };
+}
+
+/**
+ * K = ((zC - zB)(zD - zA)) / ((zC - zA)(zD - zB)). Même valeur que le birapport ((zB - zC)(zA - zD)) / ((zA - zC)(zB - zD)) :
+ * les deux changements de signe se compensent. null si un dénominateur est nul (C = A ou D = B).
+ */
+export function kCocyclicite(a: Cx, b: Cx, c: Cx, d: Cx): Cx | null {
+  return div(mul(sub(c, b), sub(d, a)), mul(sub(c, a), sub(d, b)));
+}
+
+export type NatureQuatrePoints =
+  | { type: "confondus" }
+  | { type: "alignes" }
+  | { type: "cocycliques"; cercle: Cercle; k: Cx }
+  | { type: "ni-cocycliques-ni-alignes"; cercle: Cercle | null; k: Cx | null };
+
+/**
+ * Classe quatre points A, B, C, D. Le critère « K réel » n'est utilisé que pour QUATRE POINTS DEUX À DEUX DISTINCTS, et
+ * jamais seul : K réel ⇔ cocycliques OU alignés, on distingue donc d'abord l'alignement.
+ * - confondus : au moins deux des quatre points coïncident (le critère n'a pas de sens) ;
+ * - alignes : les quatre points sont sur une même droite (pas de cercle) ;
+ * - cocycliques : non alignés (A, B, C ne le sont pas) et K réel ;
+ * - ni-cocycliques-ni-alignes : le reste (y compris A, B, C alignés avec D hors de leur droite : aucun cercle ne passe par eux).
+ */
+export function natureQuatrePoints(a: Cx, b: Cx, c: Cx, d: Cx): NatureQuatrePoints {
+  const pts = [a, b, c, d];
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (confondus(pts[i], pts[j])) return { type: "confondus" };
+  const abcAlignes = alignes(a, b, c) === true;
+  if (abcAlignes) return alignes(a, b, d) === true ? { type: "alignes" } : { type: "ni-cocycliques-ni-alignes", cercle: null, k: kCocyclicite(a, b, c, d) };
+  const cercle = cercleCirconscrit(a, b, c);
+  const k = kCocyclicite(a, b, c, d);
+  if (cercle === null || k === null) return { type: "ni-cocycliques-ni-alignes", cercle, k };
+  return estReel(k) ? { type: "cocycliques", cercle, k } : { type: "ni-cocycliques-ni-alignes", cercle, k };
+}

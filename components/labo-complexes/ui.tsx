@@ -18,6 +18,10 @@ export const COULEURS = {
   conjugue: "#059669", // vert : conjugué, racines
   alerte: "#e11d48",
   gris: "#64748b",
+  // Codes couleur du plan complexe (Plan, Trois formes) : une couleur par grandeur lue sur la figure.
+  reel: "#0e7490", // cyan foncé : partie réelle a (abscisse)
+  imaginaire: "#c026d3", // magenta : partie imaginaire b (ordonnée)
+  oppose: "#b45309", // ambre : opposé −z
 } as const;
 
 // --- Curseur + champ numérique synchronisés ---------------------------------------------------------------------
@@ -229,7 +233,7 @@ export function PlanSvg({
       viewBox={`0 0 ${W} ${H}`}
       role="group"
       aria-label={etiquette}
-      className="mx-auto block h-auto w-full max-w-[36rem] select-none rounded-xl border border-fh-sable bg-white"
+      className="mx-auto block h-auto w-full max-w-[40rem] select-none rounded-xl border border-fh-sable bg-white"
     >
       {xs.map((x) => (
         <line key={`gx${x}`} x1={X(x)} y1={0} x2={X(x)} y2={H} stroke="#e8edf5" strokeWidth={1} />
@@ -240,12 +244,12 @@ export function PlanSvg({
       <line x1={0} y1={Y(axeY)} x2={W} y2={Y(axeY)} stroke="#334155" strokeWidth={1.6} />
       <line x1={X(axeX)} y1={0} x2={X(axeX)} y2={H} stroke="#334155" strokeWidth={1.6} />
       {xs.filter((x) => x !== 0).map((x) => (
-        <text key={`tx${x}`} x={X(x)} y={Math.min(H - 3, Y(axeY) + 13)} textAnchor="middle" fontSize={10} fill="#64748b">
+        <text key={`tx${x}`} x={X(x)} y={Math.min(H - 3, Y(axeY) + 13)} textAnchor="middle" fontSize={11} fill="#64748b">
           {x}
         </text>
       ))}
       {ys.filter((y) => y !== 0).map((y) => (
-        <text key={`ty${y}`} x={Math.max(10, X(axeX) - 5)} y={Y(y) + 3.5} textAnchor="end" fontSize={10} fill="#64748b">
+        <text key={`ty${y}`} x={Math.max(10, X(axeX) - 5)} y={Y(y) + 3.5} textAnchor="end" fontSize={11} fill="#64748b">
           {y}
         </text>
       ))}
