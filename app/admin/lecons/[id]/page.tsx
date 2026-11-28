@@ -647,6 +647,7 @@ export default function LeconEditeurPage() {
           avecInsertionLaboComplexes
           avecInsertionLaboSimilitudes
           avecInsertionLaboRecurrence
+          avecInsertionLaboConvergence
           avecInsertionLaboMoivre
           avecInsertionLaboEquations
           avecInsertionLaboCinematique

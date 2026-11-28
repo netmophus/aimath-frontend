@@ -8,6 +8,7 @@ import SelecteurTermeModal from "./SelecteurTermeModal";
 import { SQUELETTE_LABO_COMPLEXES, contientLaboComplexes } from "@/lib/laboComplexes";
 import { SQUELETTE_LABO_SIMILITUDES, contientLaboSimilitudes } from "@/lib/laboSimilitudes";
 import { SQUELETTE_LABO_RECURRENCE, contientLaboRecurrence } from "@/lib/laboRecurrence";
+import { SQUELETTE_LABO_CONVERGENCE, contientLaboConvergence } from "@/lib/laboConvergence";
 import { SQUELETTE_LABO_MOIVRE, contientLaboMoivre } from "@/lib/laboMoivre";
 import { SQUELETTE_LABO_EQUATIONS, contientLaboEquations } from "@/lib/laboEquations";
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
@@ -47,6 +48,8 @@ interface ChampMarkdownProps {
   avecInsertionLaboSimilitudes?: boolean;
   /** Affiche "+ Insérer le labo Récurrence" : insère un bloc ```recurrence (voir docs/syntaxe-recurrence.md), sans doublon. */
   avecInsertionLaboRecurrence?: boolean;
+  /** Affiche "+ Insérer le labo Convergence" : insère un bloc ```convergence (voir docs/syntaxe-convergence.md), sans doublon. */
+  avecInsertionLaboConvergence?: boolean;
   /** Affiche "+ Insérer le labo Moivre" : insère un bloc ```labo-moivre (Moivre, Euler, racines n-ièmes ; voir docs/syntaxe-labo-moivre.md). */
   avecInsertionLaboMoivre?: boolean;
   /** Affiche "+ Insérer le labo Équations complexes" : insère un bloc ```labo-equations-complexes (voir docs/syntaxe-labo-equations-complexes.md). */
@@ -241,6 +244,7 @@ export default function ChampMarkdown({
   avecInsertionLaboComplexes = false,
   avecInsertionLaboSimilitudes = false,
   avecInsertionLaboRecurrence = false,
+  avecInsertionLaboConvergence = false,
   avecInsertionLaboMoivre = false,
   avecInsertionLaboEquations = false,
   avecInsertionLaboCinematique = false,
@@ -289,6 +293,7 @@ export default function ChampMarkdown({
         avecInsertionLaboComplexes ||
         avecInsertionLaboSimilitudes ||
         avecInsertionLaboRecurrence ||
+        avecInsertionLaboConvergence ||
         avecInsertionLaboMoivre ||
         avecInsertionLaboEquations ||
         avecInsertionLaboCinematique ||
@@ -415,6 +420,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Récurrence
+              </button>
+            )}
+            {avecInsertionLaboConvergence && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboConvergence(valeur)) {
+                    setMessageToast("Le laboratoire Convergence est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_CONVERGENCE, "Laboratoire Convergence inséré — choisis les onglets proposés et celui de l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif de convergence des suites numériques (quatre simulations)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Convergence
               </button>
             )}
             {avecInsertionLaboMoivre && (
