@@ -11,6 +11,11 @@ export function extraireMatiere(libelle: string): string {
   return libelle.split("—")[0]?.trim() || libelle;
 }
 
+/** Libellé court d'une matière pour les espaces réduits (bandeau mobile) : « Mathématiques » → « Maths ». */
+export function matiereCourte(matiere: string): string {
+  return matiere.replace(/^math[ée]matiques$/i, "Maths");
+}
+
 export interface ContexteLecon {
   matiere: string;
   theme: string;

@@ -126,3 +126,19 @@ export function extraireClasseDuLibelle(libelle: string): string | null {
   const classe = morceaux.slice(1).join("—").trim();
   return classe || null;
 }
+
+/**
+ * Texte des objectifs sans son éventuel titre répété en première ligne (« ## Objectifs », « **Objectifs du chapitre** »…) :
+ * la page affiche déjà le titre « Objectifs du chapitre », une seule fois.
+ */
+export function sansTitreObjectifs(markdown: string): string {
+  const lignes = markdown.replace(/^\s*\n/, "").split("\n");
+  const titre = /^\s{0,3}(?:#{1,6}\s*|\*\*|__)?\s*objectifs(?:\s+du\s+chapitre)?\s*:?\s*(?:\*\*|__)?\s*$/i;
+  if (lignes.length > 0 && titre.test(lignes[0])) return lignes.slice(1).join("\n").replace(/^\s*\n/, "");
+  return markdown;
+}
+
+/** Vrai pour un titre de section de cours qui n'est qu'une répétition des objectifs (« Objectifs », « Objectifs du chapitre »). */
+export function estTitreObjectifs(titre: string): boolean {
+  return /^\s*objectifs(?:\s+du\s+chapitre)?\s*:?\s*$/i.test(titre.replace(/[*_#]/g, ""));
+}

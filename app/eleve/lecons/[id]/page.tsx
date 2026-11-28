@@ -15,25 +15,28 @@ import {
   IconVideo,
   IconWifiOff,
 } from "@tabler/icons-react";
+import { MousePointerClick } from "lucide-react";
 
 import { ApiError } from "@/lib/api";
 import { getLeconEleve, type LeconEleve, type TermeGlossaireEleve } from "@/lib/eleveApi";
 import { getLeconLocale, listerIdsTelecharges } from "@/lib/offlineStore";
-import { extraireMatiere } from "@/lib/contexteLecon";
+import { extraireMatiere, matiereCourte } from "@/lib/contexteLecon";
 import { decouperSections } from "@/lib/decouperSections";
 import {
+  estTitreObjectifs,
   etatRubrique,
   extraireClasseDuLibelle,
   MESSAGE_RUBRIQUE_VIDE,
   rubriqueEffective,
   rubriquesDisponibles,
+  sansTitreObjectifs,
   type RubriqueId,
 } from "@/lib/lecon/rubriques";
 import RenduMarkdown from "@/components/RenduMarkdown";
 import SectionLecon from "@/components/eleve/SectionLecon";
 import EncadreLecon from "@/components/eleve/EncadreLecon";
 import OngletsLecon, { idOnglet, idPanneau, type Onglet } from "@/components/eleve/OngletsLecon";
-import { IDENTITES_RUBRIQUES } from "@/components/eleve/teintesLecon";
+import { IDENTITES_RUBRIQUES, MENU_RUBRIQUES } from "@/components/eleve/teintesLecon";
 import CarteSection from "@/components/eleve/CarteSection";
 import CarteExercice from "@/components/eleve/CarteExercice";
 import SujetExamenLecture from "@/components/eleve/SujetExamenLecture";
@@ -68,7 +71,9 @@ export default function LeconEleveDetailPage() {
   const [termesLocaux, setTermesLocaux] = useState<Record<string, TermeGlossaireEleve> | null>(null);
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [ongletActif, setOngletActif] = useState<OngletId>("cours");
+  // null à l'arrivée : aucune rubrique n'est présélectionnée, la présentation de la leçon s'affiche ; une rubrique
+  // devient active uniquement quand l'élève clique dessus.
+  const [ongletActif, setOngletActif] = useState<OngletId | null>(null);
   const [slugOuvert, setSlugOuvert] = useState<string | null>(null);
   const [idsTelecharges, setIdsTelecharges] = useState<Set<number>>(new Set());
 
@@ -89,6 +94,7 @@ export default function LeconEleveDetailPage() {
     async function charger() {
       setChargement(true);
       setErreur(null);
+      setOngletActif(null);
       setSource(null);
       setTermesLocaux(null);
 
@@ -183,7 +189,7 @@ export default function LeconEleveDetailPage() {
   }
 
   const libelleProgramme = lecon.notion.programme.libelle;
-  const matiere = extraireMatiere(libelleProgramme);
+  const matiere = matiereCourte(extraireMatiere(libelleProgramme));
   const classe = extraireClasseDuLibelle(libelleProgramme);
   const aVideosOuRessources = lecon.videos.length > 0 || lecon.ressources.length > 0;
 
@@ -192,13 +198,22 @@ export default function LeconEleveDetailPage() {
   // propre texte (cours_redige) est vide, elle porte objectifs/prérequis/
   // à retenir/vidéos/ressources (voir plus bas, avec son propre repli).
   const idsDisponibles = rubriquesDisponibles();
-  const onglets: Onglet<OngletId>[] = idsDisponibles.map((id) => ({ id, ...IDENTITES_RUBRIQUES[id] }));
-  const ongletAffiche = rubriqueEffective(idsDisponibles, ongletActif);
+  const onglets: Onglet<OngletId>[] = idsDisponibles.map((id) => ({
+    id,
+    label: MENU_RUBRIQUES[id].libelle,
+    couleur: MENU_RUBRIQUES[id].couleur,
+    icone: MENU_RUBRIQUES[id].icone,
+  }));
+  const ongletAffiche = ongletActif === null ? null : rubriqueEffective(idsDisponibles, ongletActif);
+  const aObjectifs = !estVide(lecon.objectifs_pedagogiques);
 
   /** Sections Markdown d'un champ en cartes (découpage ##/###), intro sans titre en texte libre. */
   function cartes(markdown: string, id: RubriqueId): ReactNode {
     const { couleur, icone } = IDENTITES_RUBRIQUES[id];
-    return decouperSections(markdown).map((section, index) =>
+    // Les objectifs ne s'affichent qu'une fois (« Objectifs du chapitre », présentation de la leçon) : on écarte du cours
+    // une section qui ne ferait que les répéter.
+    const sections = decouperSections(markdown).filter((section) => !(id === "cours" && aObjectifs && section.titre && estTitreObjectifs(section.titre)));
+    return sections.map((section, index) =>
       section.titre ? (
         <CarteSection
           key={`${index}-${section.titre}`}
@@ -233,12 +248,6 @@ export default function LeconEleveDetailPage() {
       case "cours":
         return (
           <div className="flex flex-col gap-6">
-            {!estVide(lecon!.objectifs_pedagogiques) && (
-              <EncadreLecon titre="Objectifs" icone={IconTarget} couleur="#2563EB">
-                <RenduMarkdown contenu={lecon!.objectifs_pedagogiques} onTermeClick={setSlugOuvert} />
-              </EncadreLecon>
-            )}
-
             {!estVide(lecon!.prerequis_texte) && (
               <EncadreLecon titre="Prérequis" icone={IconListCheck} couleur="#7C3AED">
                 <RenduMarkdown contenu={lecon!.prerequis_texte} onTermeClick={setSlugOuvert} />
@@ -341,57 +350,75 @@ export default function LeconEleveDetailPage() {
     }
   }
 
+  /** Présentation de la leçon : affichée tant qu'aucune rubrique n'a été choisie. */
+  function presentation(): ReactNode {
+    return (
+      <section aria-label="Présentation de la leçon" className="flex flex-col gap-4">
+        {aObjectifs && (
+          <EncadreLecon titre="Objectifs du chapitre" icone={IconTarget} couleur="#2563EB">
+            <RenduMarkdown contenu={sansTitreObjectifs(lecon!.objectifs_pedagogiques)} onTermeClick={setSlugOuvert} />
+          </EncadreLecon>
+        )}
+        <p className="flex items-center gap-2.5 rounded-2xl border border-dashed border-[#102A66]/25 bg-white px-4 py-3 text-sm text-slate-700">
+          <MousePointerClick size={20} strokeWidth={1.9} aria-hidden="true" className="shrink-0 text-[#2563EB]" />
+          Choisis une rubrique dans le menu pour commencer.
+        </p>
+      </section>
+    );
+  }
+
   return (
     <>
-      <div className="lecon-lecture mx-auto flex w-full max-w-[1214px] flex-col gap-5">
-        {/* Bandeau de la leçon : informations réelles uniquement */}
-        <header className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1D4ED8] to-[#102A66] px-5 py-5 text-white shadow-md sm:px-8 sm:py-7">
-          <Link
-            href={`/eleve/programmes/${lecon.notion.programme.id}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/25 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <IconArrowLeft size={18} stroke={2.25} aria-hidden="true" />
-            Retour au programme
-          </Link>
+      <div className="lecon-lecture mx-auto flex w-full max-w-[1214px] flex-col gap-4">
+        {/* Bandeau de la leçon : informations réelles uniquement, compact, sans décor */}
+        <header className="rounded-2xl bg-gradient-to-br from-[#1D4ED8] to-[#102A66] px-4 py-3 text-white shadow-md sm:rounded-3xl sm:px-6 sm:py-4">
+          <div className="flex items-center justify-between gap-2">
+            <Link
+              href={`/eleve/programmes/${lecon.notion.programme.id}`}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/25 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
+            >
+              <IconArrowLeft size={16} stroke={2.25} aria-hidden="true" />
+              <span className="min-[360px]:hidden">Programme</span>
+              <span className="hidden min-[360px]:inline">Retour au programme</span>
+            </Link>
+            <div className="shrink-0 rounded-full bg-white p-0.5 shadow-sm">
+              <BoutonTelecharger leconId={leconId} verrouille={lecon.verrouille} onChange={surChangementTelechargement} />
+            </div>
+          </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-bold text-[#102A66]">
-              <IconSchool size={18} stroke={2} aria-hidden="true" />
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[#102A66] sm:text-sm">
+              <IconSchool size={15} stroke={2} aria-hidden="true" />
               {matiere}
             </span>
-            {classe && (
-              <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">{classe}</span>
-            )}
+            {classe && <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold sm:text-sm">{classe}</span>}
             {source === "locale" && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">
-                <IconWifiOff size={16} stroke={2} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold sm:text-sm">
+                <IconWifiOff size={14} stroke={2} aria-hidden="true" />
                 Hors-ligne
               </span>
             )}
             {lecon.verrouille && (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFEDD5] px-3 py-1 text-sm font-bold text-[#9A3412]">
-                <IconLock size={16} stroke={2.25} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFEDD5] px-2.5 py-0.5 text-xs font-bold text-[#9A3412] sm:text-sm">
+                <IconLock size={14} stroke={2.25} aria-hidden="true" />
                 Premium
               </span>
             )}
           </div>
 
-          <h1 className="mt-3 text-2xl leading-tight font-extrabold break-words sm:text-4xl">{lecon.titre}</h1>
-          <p className="mt-2 text-sm text-white/85 sm:text-base">
+          <h1 className="mt-2 text-[19px] leading-tight font-extrabold break-words sm:text-2xl lg:text-3xl">{lecon.titre}</h1>
+          <p className="mt-1 text-xs text-white/85 sm:text-sm">
             {lecon.notion.theme.titre} · {lecon.notion.chapitre.titre}
           </p>
-
-          <div className="mt-4 w-fit rounded-2xl bg-white p-1.5 shadow-sm">
-            <BoutonTelecharger leconId={leconId} verrouille={lecon.verrouille} onChange={surChangementTelechargement} />
-          </div>
         </header>
 
-        <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6">
           <nav aria-label="Navigation de la leçon" className="lg:sticky lg:top-4">
             <OngletsLecon onglets={onglets} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} />
           </nav>
 
           <div className="min-w-0 max-w-[950px]">
+            {ongletAffiche === null && presentation()}
             {/* Un panneau par rubrique (les ids référencés par aria-controls existent toujours) ;
                 seul celui de la rubrique active est rempli — comportement de montage inchangé. */}
             {idsDisponibles.map((id) => (
