@@ -120,7 +120,7 @@ describe("rendu (serveur, sans interaction)", () => {
   it("le laboratoire affiche titre, sous-titre et les cinq onglets", () => {
     const html = renderToStaticMarkup(createElement(LaboEquations, { data: { onglet: "discriminant" } }));
     expect(html).toContain("Équations complexes");
-    expect(html).toContain("Explore, calcule et comprends les racines dans ℂ.");
+    expect(html).toContain("Observe, manipule et comprends");
     for (const libelle of ["Discriminant", "Racines carrées", "Résolution", "Troisième degré", "Vérification"]) expect(html).toContain(libelle);
     expect(html.match(/role="tab"/g)).toHaveLength(5);
   });
@@ -165,7 +165,7 @@ describe("rendu (serveur, sans interaction)", () => {
   it("RenduMarkdown (aperçu admin et page élève) reconnaît chaque onglet et n'expose pas la directive brute", () => {
     for (const o of ONGLETS_EQUATIONS) {
       const html = renderToStaticMarkup(createElement(RenduMarkdown, { contenu: `Intro\n\n\`\`\`labo-equations-complexes\nonglet: ${o}\n\`\`\`\n\nFin` }));
-      expect(html).toContain("Explore, calcule et comprends les racines dans ℂ.");
+      expect(html).toContain("Observe, manipule et comprends");
       expect(html).not.toContain(`onglet: ${o}`);
       expect(html).not.toContain("labo-equations-complexes");
       expect(html).toContain("Intro");

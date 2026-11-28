@@ -1,10 +1,11 @@
 "use client";
+import CadreLabo from "@/components/labo-commun/CadreLabo";
+import { IconInfinity } from "@tabler/icons-react";
 
-import { Component, useRef, useState, type ReactNode } from "react";
-import { IconArrowsMaximize, IconArrowsMinimize, IconChartDots, IconChartLine, IconTarget, IconTrendingUp } from "@tabler/icons-react";
+import { Component, useState, type ReactNode } from "react";
+import { IconChartDots, IconChartLine, IconTarget, IconTrendingUp } from "@tabler/icons-react";
 
 import { ONGLETS_CONVERGENCE, type LaboConvergenceData, type OngletConvergence } from "@/lib/laboConvergence";
-import { usePleinEcran } from "@/lib/usePleinEcran";
 import { Onglets, type OngletDef } from "@/components/labo-complexes/ui";
 import SimExplorer from "./SimExplorer";
 import SimLimite from "./SimLimite";
@@ -54,55 +55,18 @@ export class GardeConvergence extends Component<{ children: ReactNode }, { erreu
 /** Laboratoire de convergence des suites numériques : trois simulations (calculs locaux, sans IA ni réseau). */
 export default function LaboConvergence({ data }: { data: LaboConvergenceData }) {
   const [actif, setActif] = useState<OngletConvergence>(data.onglet);
-  const conteneur = useRef<HTMLDivElement>(null);
-  const pe = usePleinEcran(conteneur);
   const liste = data.onglets.length > 0 ? data.onglets : [...ONGLETS_CONVERGENCE];
   const onglets = liste.map((id) => ONGLETS.find((o) => o.id === id)).filter((o): o is (typeof ONGLETS)[number] => o !== undefined);
   const exemple = actif === data.onglet ? data.exemple : undefined;
 
   return (
-    <div
-      ref={conteneur}
-      className={`my-4 flex min-w-0 flex-col gap-4 rounded-2xl border border-fh-sable bg-gradient-to-b from-fh-accent/60 to-white p-3 sm:p-5 ${pe.actif ? "my-0 overflow-auto rounded-none bg-white" : ""}`}
-    >
-      <header className="flex items-start justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <h3 className="text-xl font-extrabold text-fh-bleu">Laboratoire de convergence des suites numériques</h3>
-          <p className="text-sm text-fh-ardoise">Observe, conjecture et démontre</p>
-        </div>
-        {pe.disponible && (
-          <button
-            type="button"
-            onClick={pe.basculer}
-            aria-pressed={pe.actif}
-            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-fh-sable bg-white px-4 py-1.5 text-xs font-semibold text-fh-bleu transition hover:bg-fh-accent focus-visible:outline-2 focus-visible:outline-fh-bleu-vif"
-          >
-            {pe.actif ? <IconArrowsMinimize size={16} aria-hidden="true" /> : <IconArrowsMaximize size={16} aria-hidden="true" />}
-            {pe.actif ? "Quitter le plein écran" : "Plein écran"}
-          </button>
-        )}
-      </header>
-      <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
-        {onglets.length > 1 && (
-          <div className="min-w-0 lg:w-52 lg:shrink-0">
-            <div className="w-0 min-w-full overflow-x-auto pb-1 lg:w-auto lg:overflow-visible lg:pb-0">
-              <Onglets
-                onglets={onglets}
-                actif={actif}
-                onChoisir={(id) => setActif(id as OngletConvergence)}
-                prefixe="convergence"
-                etiquette="Simulations du laboratoire de convergence"
-                grille="w-max grid-flow-col auto-cols-[7.5rem] lg:w-auto lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-1"
-              />
-            </div>
-          </div>
-        )}
-        <div role="tabpanel" id={`convergence-panneau-${actif}`} aria-labelledby={`convergence-onglet-${actif}`} className="min-w-0 flex-1">
+    <CadreLabo icone={<IconInfinity size={24} />} titre="Laboratoire de convergence des suites numériques">
+      {onglets.length > 1 && (<Onglets onglets={onglets} actif={actif} onChoisir={(id) => setActif(id as OngletConvergence)} prefixe="convergence" etiquette="Simulations du laboratoire de convergence" />)}
+      <div role="tabpanel" id={`convergence-panneau-${actif}`} aria-labelledby={`convergence-onglet-${actif}`} className="min-w-0">
           <GardeConvergence key={actif}>
             <Panneau id={actif} exemple={exemple} />
           </GardeConvergence>
         </div>
-      </div>
-    </div>
+    </CadreLabo>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useId, useMemo, type ReactNode } from "react";
 import katex from "katex";
-import { IconEye, IconPlayerTrackNext, IconPlayerTrackPrev, IconRefresh, IconDice5 } from "@tabler/icons-react";
+import { IconBulb, IconCircleCheck, IconSearch, IconEye, IconPlayerTrackNext, IconPlayerTrackPrev, IconRefresh, IconDice5 } from "@tabler/icons-react";
 
 import { lireEntier, type LectureEntier } from "@/lib/arithmetique";
 
@@ -22,12 +22,32 @@ export function Tex({ expr, bloc = false, className = "" }: { expr: string; bloc
   return <span className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-/** Zone nommée d'une simulation : Paramètres, Simulation, Explications ou Résultat. */
+const ZONES: Array<{ re: RegExp; fond: string; icone: ReactNode; puce: string }> = [
+  { re: /d[ée]couvr/i, fond: "border-sky-100 bg-sky-50", icone: <IconSearch size={15} />, puce: "bg-sky-100 text-sky-700" },
+  { re: /comprend/i, fond: "border-violet-100 bg-violet-50", icone: <IconBulb size={15} />, puce: "bg-violet-100 text-violet-700" },
+  { re: /v[ée]rifi/i, fond: "border-emerald-100 bg-emerald-50", icone: <IconCircleCheck size={15} />, puce: "bg-emerald-100 text-emerald-700" },
+];
+
+/** Zone nommée d'une simulation (Découvrir, Comprendre, Vérifier, Paramètres, Résultat…) : fond pastel, coins arrondis, petite icône, titre sans majuscules intégrales. */
 export function Zone({ titre, children, ton = "neutre" }: { titre: string; children: ReactNode; ton?: "neutre" | "resultat" | "explication" }) {
-  const fond = ton === "resultat" ? "border-emerald-300 bg-emerald-50" : ton === "explication" ? "border-fh-sable bg-fh-creme" : "border-fh-sable bg-white";
+  const connue = ZONES.find((z) => z.re.test(titre));
+  const fond = connue
+    ? connue.fond
+    : ton === "resultat"
+      ? "border-emerald-100 bg-emerald-50"
+      : ton === "explication"
+        ? "border-amber-100 bg-amber-50/60"
+        : "border-slate-200 bg-white";
   return (
-    <section className={`flex min-w-0 flex-col gap-3 rounded-xl border p-4 ${fond}`} aria-label={titre}>
-      <h4 className="text-sm font-bold uppercase tracking-wide text-fh-bleu">{titre}</h4>
+    <section className={`flex min-w-0 flex-col gap-2.5 rounded-xl border p-3 sm:p-4 ${fond}`} aria-label={titre}>
+      <h4 className="flex items-center gap-2 text-sm font-bold text-fh-bleu">
+        {connue && (
+          <span className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${connue.puce}`} aria-hidden="true">
+            {connue.icone}
+          </span>
+        )}
+        {titre}
+      </h4>
       {children}
     </section>
   );
@@ -37,7 +57,7 @@ export function Zone({ titre, children, ton = "neutre" }: { titre: string; child
 export function TroisQuestions({ quoi, pourquoi, obtenu }: { quoi: ReactNode; pourquoi: ReactNode; obtenu: ReactNode }) {
   const ligne = (etiquette: string, couleur: string, contenu: ReactNode) => (
     <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-      <span className={`shrink-0 text-xs font-bold uppercase tracking-wide sm:w-28 sm:pt-0.5 ${couleur}`}>{etiquette}</span>
+      <span className={`shrink-0 text-xs font-bold sm:w-28 sm:pt-0.5 ${couleur}`}>{etiquette}</span>
       <div className="min-w-0 flex-1 text-sm leading-relaxed text-fh-ardoise">{contenu}</div>
     </div>
   );
@@ -134,7 +154,7 @@ export function Bouton({
   const style =
     variante === "plein"
       ? "border-fh-bleu-vif bg-fh-bleu-vif text-white hover:bg-fh-bleu"
-      : "border-fh-bleu-vif/40 text-fh-bleu-vif hover:bg-fh-bleu-vif/10";
+      : "border-sky-200 bg-sky-50 text-fh-bleu-vif hover:bg-sky-100";
   return (
     <button type="button" onClick={onClick} disabled={disabled} className={`${BOUTON} ${style}`}>
       {children}
@@ -213,21 +233,34 @@ export interface OngletDef {
   icone?: ReactNode;
 }
 
-/** Barre d'onglets accessible (rôle tablist, flèches gauche/droite, Début/Fin). Le panneau associé est rendu par l'appelant avec id `panneau-${id}`. */
+/** Teintes pastel des cartes d'onglets (inactif : fond clair ; actif : fond plus prononcé + bordure de la couleur). */
+const TEINTES_ONGLETS = [
+  { repos: "bg-sky-50 border-sky-100 text-sky-900", actif: "bg-sky-200 border-sky-500 text-sky-950", pastille: "bg-sky-600" },
+  { repos: "bg-fuchsia-50 border-fuchsia-100 text-fuchsia-900", actif: "bg-fuchsia-200 border-fuchsia-500 text-fuchsia-950", pastille: "bg-fuchsia-600" },
+  { repos: "bg-emerald-50 border-emerald-100 text-emerald-900", actif: "bg-emerald-200 border-emerald-500 text-emerald-950", pastille: "bg-emerald-600" },
+  { repos: "bg-amber-50 border-amber-100 text-amber-900", actif: "bg-amber-200 border-amber-500 text-amber-950", pastille: "bg-amber-600" },
+  { repos: "bg-indigo-50 border-indigo-100 text-indigo-900", actif: "bg-indigo-200 border-indigo-500 text-indigo-950", pastille: "bg-indigo-600" },
+  { repos: "bg-rose-50 border-rose-100 text-rose-900", actif: "bg-rose-200 border-rose-500 text-rose-950", pastille: "bg-rose-600" },
+];
+
+/**
+ * Menu d'onglets accessible (rôle tablist, flèches, Début/Fin) : grille de cartes compactes, icône au-dessus du libellé,
+ * tous les onglets visibles sans défilement (2 colonnes en dessous de 360 px, 3 ensuite, une seule rangée sur grand écran).
+ * Le panneau associé est rendu par l'appelant avec l'id `${prefixe}-panneau-${id}`. Le paramètre `grille` n'est plus utilisé (compatibilité).
+ */
 export function Onglets({
   onglets,
   actif,
   onChoisir,
   prefixe,
   etiquette,
-  grille,
 }: {
   onglets: OngletDef[];
   actif: string;
   onChoisir: (id: string) => void;
   prefixe: string;
   etiquette: string;
-  grille: string;
+  grille?: string;
 }) {
   function touche(ev: React.KeyboardEvent<HTMLButtonElement>, index: number) {
     let cible = -1;
@@ -240,10 +273,14 @@ export function Onglets({
     onChoisir(onglets[cible].id);
     document.getElementById(`${prefixe}-onglet-${onglets[cible].id}`)?.focus();
   }
+  // Colonnes sur grand écran : une rangée si possible (jusqu'à 6), sinon on équilibre.
+  const colonnes = Math.min(onglets.length, 6);
+  const colsGrand = ["", "md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-4", "md:grid-cols-5", "md:grid-cols-6"][colonnes];
   return (
-    <div role="tablist" aria-label={etiquette} className={`grid gap-2 ${grille}`}>
+    <div role="tablist" aria-label={etiquette} className={`grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-3 sm:gap-2 ${colsGrand}`}>
       {onglets.map((o, i) => {
         const selectionne = o.id === actif;
+        const t = TEINTES_ONGLETS[i % TEINTES_ONGLETS.length];
         return (
           <button
             key={o.id}
@@ -255,12 +292,16 @@ export function Onglets({
             tabIndex={selectionne ? 0 : -1}
             onClick={() => onChoisir(o.id)}
             onKeyDown={(ev) => touche(ev, i)}
-            className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl border-2 px-2 py-1.5 text-center text-sm font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif ${
-              selectionne ? "border-fh-bleu-vif bg-fh-bleu-vif text-white shadow-md" : "border-fh-sable bg-white text-fh-bleu hover:bg-fh-accent"
+            className={`flex min-h-[3.75rem] min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1.5 py-1.5 text-center text-[12.5px] font-semibold leading-tight transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif min-[360px]:text-[13px] ${
+              selectionne ? `${t.actif} border-2 shadow-sm` : `${t.repos} hover:brightness-95`
             }`}
           >
-            {o.icone}
-            <span className="leading-tight">{o.libelle}</span>
+            {o.icone ?? (
+              <span className={`inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white ${t.pastille}`} aria-hidden="true">
+                {i + 1}
+              </span>
+            )}
+            <span className="max-w-full break-words">{o.libelle}</span>
           </button>
         );
       })}

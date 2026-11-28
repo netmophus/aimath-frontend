@@ -56,7 +56,7 @@ function Carte({ q, numero }: { q: Question; numero: number }) {
   };
   return (
     <li className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#dbe7ff] bg-white p-3">
-      <p className="text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">{NIVEAUX[q.niveau]}</p>
+      <p className="text-[0.7rem] font-bold text-fh-ardoise/60">{NIVEAUX[q.niveau]}</p>
       <p className="min-w-0 text-sm font-semibold text-[#102A66]">
         <span className="mr-1 text-[#2563EB]">Question {numero}.</span>
         <Riche texte={q.enonce} />
@@ -255,7 +255,7 @@ export function CadreChimie(c: CadreChimieProps) {
 export function Equation({ expr, titre }: { expr: string; titre?: string }) {
   return (
     <div className="min-w-0 rounded-lg border border-fh-sable bg-white px-3 py-1">
-      {titre && <p className="text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">{titre}</p>}
+      {titre && <p className="text-[0.7rem] font-bold text-fh-ardoise/60">{titre}</p>}
       <Tex bloc expr={expr} />
     </div>
   );

@@ -217,13 +217,13 @@ export default function SimFormes({ exemple }: { exemple?: string } = {}) {
             <li style={{ color: COULEURS.imaginaire }}>magenta : b = r sin θ</li>
           </ul>
           <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:items-start sm:[&>p]:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Coordonnées (a, b)</p>
+            <p className="text-xs font-bold text-fh-ardoise/60">Coordonnées (a, b)</p>
             <Curseur etiquette={<Tex expr="a" />} valeur={z.re} min={-5} max={5} pas={0.1} decimales={1} onChange={(v) => poser(cx(v, z.im))} />
             <Curseur etiquette={<Tex expr="b" />} valeur={z.im} min={-5} max={5} pas={0.1} decimales={1} onChange={(v) => poser(cx(z.re, v))} />
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Forme polaire (r, θ)</p>
+            <p className="text-xs font-bold text-fh-ardoise/60">Forme polaire (r, θ)</p>
             <Curseur etiquette={<Tex expr="r" />} valeur={Number(r.toFixed(3))} min={0} max={6} pas={0.1} decimales={2} onChange={changerR} />
             <Curseur etiquette={<Tex expr="\theta" />} unite="en degrés" valeur={Number(enDegres(theta).toFixed(3))} min={-180} max={180} pas={5} decimales={1} onChange={(d) => changerTheta(enRadians(d))} />
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Argument modulo 2π : tours complets</p>
+            <p className="text-xs font-bold text-fh-ardoise/60">Argument modulo 2π : tours complets</p>
             <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
               <Stepper etiquette="Nombre de tours complets k" valeur={k} min={-3} max={3} onChange={setK} />
               <span className="text-sm text-fh-ardoise">
@@ -240,7 +240,7 @@ export default function SimFormes({ exemple }: { exemple?: string } = {}) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Angles remarquables (θ en radians et en degrés)</p>
+          <p className="text-xs font-bold text-fh-ardoise/60">Angles remarquables (θ en radians et en degrés)</p>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Angles remarquables">
             {ANGLES_REMARQUABLES.map((a) => (
               <Pastille key={a.u} actif={!nul && Math.abs(thetaRep - a.rad) < 1e-9} onClick={() => choisirAngle(a.rad)}>

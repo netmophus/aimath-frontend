@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { IconClockHour4, IconDivide, IconGridDots, IconHierarchy2, IconSearch, IconSquare } from "@tabler/icons-react";
 
+import CadreLabo from "@/components/labo-commun/CadreLabo";
+import { IconNumbers } from "@tabler/icons-react";
 import type { LaboPremiersData, OngletPremiers } from "@/lib/laboPremiers";
 import { Onglets, type OngletDef } from "./ui";
 import SimCrible from "./SimCrible";
@@ -43,29 +45,11 @@ function Panneau({ id }: { id: string }) {
 export default function LaboPremiers({ data }: { data: LaboPremiersData }) {
   const [actif, setActif] = useState<string>(data.onglet);
   return (
-    <div className="my-4 flex min-w-0 flex-col gap-4 rounded-2xl border border-fh-sable bg-gradient-to-b from-fh-accent/60 to-white p-3 sm:p-5">
-      <header className="flex flex-col gap-0.5">
-        <h3 className="text-xl font-extrabold text-fh-bleu">Laboratoire des nombres premiers</h3>
-        <p className="text-sm text-fh-ardoise">Explore les nombres et découvre leurs secrets.</p>
-      </header>
-      <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
-        <div className="min-w-0 lg:w-52 lg:shrink-0">
-          {/* w-0 min-w-full : la bande défilante ne dicte jamais la largeur de la page (elle défile dans sa boîte). */}
-          <div className="w-0 min-w-full overflow-x-auto pb-1 lg:w-auto lg:overflow-visible lg:pb-0">
-            <Onglets
-              onglets={ONGLETS}
-              actif={actif}
-              onChoisir={setActif}
-              prefixe="premiers"
-              etiquette="Simulations du laboratoire"
-              grille="w-max grid-flow-col auto-cols-[7.5rem] lg:w-auto lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-1"
-            />
-          </div>
-        </div>
-        <div role="tabpanel" id={`premiers-panneau-${actif}`} aria-labelledby={`premiers-onglet-${actif}`} className="min-w-0 flex-1">
+    <CadreLabo icone={<IconNumbers size={24} />} titre="Laboratoire des nombres premiers">
+      <Onglets onglets={ONGLETS} actif={actif} onChoisir={setActif} prefixe="premiers" etiquette="Simulations du laboratoire" />
+      <div role="tabpanel" id={`premiers-panneau-${actif}`} aria-labelledby={`premiers-onglet-${actif}`} className="min-w-0">
           <Panneau id={actif} />
         </div>
-      </div>
-    </div>
+    </CadreLabo>
   );
 }

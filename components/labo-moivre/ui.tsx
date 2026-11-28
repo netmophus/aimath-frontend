@@ -26,7 +26,7 @@ export function borneNette(x: number): number {
 export function Carte({ titre, children, couleur = "border-fh-sable bg-white" }: { titre?: ReactNode; children: ReactNode; couleur?: string }) {
   return (
     <div className={`flex min-w-0 flex-col gap-1 rounded-lg border px-3 py-2 ${couleur}`}>
-      {titre && <span className="text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">{titre}</span>}
+      {titre && <span className="text-[0.7rem] font-bold text-fh-ardoise/60">{titre}</span>}
       <div className="min-w-0 text-sm leading-relaxed text-fh-ardoise">{children}</div>
     </div>
   );

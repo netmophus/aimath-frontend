@@ -161,7 +161,7 @@ export default function Resolution() {
                   <Detail etiquette="Forme exponentielle">{formes ? <Tex expr={`z ${formes.approchee ? "\\approx" : "="} ${formes.exp}`} /> : <span>Non définie pour z = 0.</span>}</Detail>
                 </div>
                 {formes?.approchee && <p className="text-xs text-fh-ardoise/70">Écritures contenant des valeurs approchées (arrondies à 3 décimales).</p>}
-                <h5 className="text-xs font-bold uppercase tracking-wide text-[#102A66]/80">Vérification : z annule-t-il le polynôme ?</h5>
+                <h5 className="text-xs font-bold text-[#102A66]/80">Vérification : z annule-t-il le polynôme ?</h5>
                 <BilanPolynome p={poly} z={sel.z} />
               </Panneau>
             )}
@@ -175,7 +175,7 @@ export default function Resolution() {
 function Detail({ etiquette, children }: { etiquette: string; children: React.ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5 rounded-lg border border-[#dbe7ff] bg-white px-3 py-2">
-      <span className="text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">{etiquette}</span>
+      <span className="text-[0.7rem] font-bold text-fh-ardoise/60">{etiquette}</span>
       <span className="min-w-0 break-words text-sm font-semibold text-[#102A66]">{children}</span>
     </div>
   );

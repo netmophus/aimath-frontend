@@ -276,7 +276,7 @@ export default function SimDerivation({ exemple }: { exemple?: string } = {}) {
           </Carte>
         </div>
 
-        <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Tableau de variations</p>
+        <p className="text-xs font-bold text-fh-bleu">Tableau de variations</p>
         <TableauVariations points={F.points} signes={F.signes} valeurs={F.valeurs} legende={`Tableau de variations de f(x) = ${LIBELLES[id]}`} actif={actif} />
 
         <div className="grid min-w-0 gap-3 md:grid-cols-3">

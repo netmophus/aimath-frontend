@@ -225,7 +225,7 @@ export default function Moivre({ complet = false, initial }: { complet?: boolean
 
         <div className={`grid min-w-0 gap-3 ${complet ? "grid-cols-1" : "md:grid-cols-2"}`}>
           <figure className="flex min-w-0 flex-col gap-1">
-            <figcaption className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/70">Le nombre z (déplace-le)</figcaption>
+            <figcaption className="text-xs font-bold text-fh-ardoise/70">Le nombre z (déplace-le)</figcaption>
             <PlanSvg
               bornes={{ xmin: -BORNE_Z, xmax: BORNE_Z, ymin: -BORNE_Z, ymax: BORNE_Z }}
               unite={228 / BORNE_Z}
@@ -245,7 +245,7 @@ export default function Moivre({ complet = false, initial }: { complet?: boolean
             />
           </figure>
           <figure className="flex min-w-0 flex-col gap-1">
-            <figcaption className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/70">
+            <figcaption className="text-xs font-bold text-fh-ardoise/70">
               {res.ok ? <>Les puissances z<sup>k</sup>, jusqu&apos;à z<sup>{n}</sup></> : "Les puissances de z"}
             </figcaption>
             <PlanSvg

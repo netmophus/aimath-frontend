@@ -219,7 +219,7 @@ export default function Autoprotolyse({ initial = AUTOPROTOLYSE_DEFAUT }: { init
             <Valeur etiquette="pH de neutralité">≈ {fr(pHNeutre(T), 2)}</Valeur>
           </div>
           <table className="w-full min-w-0 text-left text-xs text-fh-ardoise">
-            <caption className="mb-1 text-left text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">pKe de référence</caption>
+            <caption className="mb-1 text-left text-[0.7rem] font-bold text-fh-ardoise/60">pKe de référence</caption>
             <tbody>
               {TEMPERATURES_PRISES_EN_CHARGE.map((t) => (
                 <tr key={t} className={t === T ? "bg-sky-100 font-bold" : ""}>

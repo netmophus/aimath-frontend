@@ -522,7 +522,7 @@ export default function SimGeometrie({ exemple }: { exemple?: string } = {}) {
           />
 
           <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:items-start sm:[&>p]:col-span-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Affixes (tape une valeur précise, de −{LIM} à {LIM})</p>
+            <p className="text-xs font-bold text-fh-ardoise/60">Affixes (tape une valeur précise, de −{LIM} à {LIM})</p>
             <SaisiePoint lim={LIM} nom="A" z={A} couleur={COULEURS.z} onChange={setA} />
             <SaisiePoint lim={LIM} nom="B" z={B} couleur={COULEURS.w} onChange={setB} />
             <SaisiePoint lim={LIM} nom="C" z={C} couleur={COULEURS.resultat} onChange={setC} />

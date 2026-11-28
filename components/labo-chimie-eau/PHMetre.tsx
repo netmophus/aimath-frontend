@@ -217,7 +217,7 @@ export default function PHMetre() {
             ))}
           </ol>
           <fieldset className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#dbe7ff] bg-white p-3">
-            <legend className="px-1 text-xs font-bold uppercase tracking-wide text-[#102A66]">1 · Appareil</legend>
+            <legend className="px-1 text-xs font-bold text-[#102A66]">1 · Appareil</legend>
             <div className="flex flex-wrap gap-2">
               <Bouton onClick={() => dispatch({ type: "preparer" })} variante="plein">
                 Préparer
@@ -227,7 +227,7 @@ export default function PHMetre() {
             </div>
           </fieldset>
           <fieldset className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#dbe7ff] bg-white p-3">
-            <legend className="px-1 text-xs font-bold uppercase tracking-wide text-[#102A66]">2 · Étalonnage</legend>
+            <legend className="px-1 text-xs font-bold text-[#102A66]">2 · Étalonnage</legend>
             <div className="flex flex-wrap gap-2">
               {TAMPONS.map((tp) => (
                 <Bouton key={tp.id} onClick={() => dispatch({ type: "immerger", cible: { type: "tampon", id: tp.id } })}>
@@ -242,7 +242,7 @@ export default function PHMetre() {
             </div>
           </fieldset>
           <fieldset className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#dbe7ff] bg-white p-3">
-            <legend className="px-1 text-xs font-bold uppercase tracking-wide text-[#102A66]">3 · Mesure</legend>
+            <legend className="px-1 text-xs font-bold text-[#102A66]">3 · Mesure</legend>
             <div className="flex flex-wrap gap-2">
               {liste.map((e) => (
                 <Bouton key={e.id} onClick={() => { setChoisi(e.id); dispatch({ type: "immerger", cible: { type: "echantillon", id: e.id } }); }}>
@@ -257,7 +257,7 @@ export default function PHMetre() {
             </div>
           </fieldset>
           <fieldset className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#dbe7ff] bg-white p-3">
-            <legend className="px-1 text-xs font-bold uppercase tracking-wide text-[#102A66]">4 · Rangement de l&apos;électrode</legend>
+            <legend className="px-1 text-xs font-bold text-[#102A66]">4 · Rangement de l&apos;électrode</legend>
             <div className="flex flex-wrap gap-2">
               <Bouton onClick={() => dispatch({ type: "ranger", milieu: "solution-conservation" })}>Solution de conservation</Bouton>
               <Bouton onClick={() => dispatch({ type: "ranger", milieu: "eau-distillee" })}>Eau distillée</Bouton>
@@ -293,9 +293,9 @@ export default function PHMetre() {
           ) : (
             <div className="min-w-0 overflow-x-auto">
               <table className="w-full min-w-0 text-left text-xs text-fh-ardoise">
-                <caption className="mb-1 text-left text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">Mesures relevées (25 °C)</caption>
+                <caption className="mb-1 text-left text-[0.7rem] font-bold text-fh-ardoise/60">Mesures relevées (25 °C)</caption>
                 <thead>
-                  <tr className="text-[0.7rem] uppercase text-fh-ardoise/70">
+                  <tr className="text-[0.7rem] text-fh-ardoise/70">
                     <th scope="col" className="px-1 py-1">Solution</th>
                     <th scope="col" className="px-1 py-1">pH lu</th>
                     {calculs && <th scope="col" className="px-1 py-1">[H₃O⁺]</th>}

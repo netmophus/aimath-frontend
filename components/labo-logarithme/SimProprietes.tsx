@@ -137,7 +137,7 @@ export default function SimProprietes({ exemple }: { exemple?: string } = {}) {
               <Tex bloc expr={`${r.texDroite}\\approx${texN(Number(r.droite.toFixed(4)))}`} />
             </Carte>
             <div className="min-w-0 rounded-xl border border-fh-sable bg-white p-3 md:col-span-2">
-              <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Calculs détaillés</p>
+              <p className="text-xs font-bold text-fh-bleu">Calculs détaillés</p>
               {r.etapes.map((e, i) => (
                 <Defile key={i}>
                   <Tex bloc expr={e} />
@@ -152,7 +152,7 @@ export default function SimProprietes({ exemple }: { exemple?: string } = {}) {
 
         <div className="min-w-0 rounded-xl border border-rose-300 bg-rose-50 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-rose-900">Erreurs classiques</p>
+            <p className="text-xs font-bold text-rose-900">Erreurs classiques</p>
             <Pastille actif={voirErreurs} onClick={() => setVoirErreurs((v) => !v)}>{voirErreurs ? "Masquer" : "Afficher"}</Pastille>
           </div>
           {voirErreurs && (

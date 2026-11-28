@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
+import { IconBulb } from "@tabler/icons-react";
 
 import type { Facteurs } from "@/lib/premiers";
 
@@ -20,10 +21,17 @@ export function texFacteurs(f: Facteurs): string {
 
 /** Bandeau « Ce que tu vas comprendre » en haut de chaque simulation. */
 export function Intro({ couleur, children }: { couleur: string; children: ReactNode }) {
+  // `couleur` fournit un fond pastel ; sa bordure (ancienne barre verticale) est remplacée par un liseré neutre très léger.
+  const fond = couleur.split(/\s+/).filter((c) => !c.startsWith("border-")).join(" ");
   return (
-    <div className={`flex flex-col gap-1 rounded-xl border-l-4 px-4 py-3 ${couleur}`}>
-      <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Ce que tu vas comprendre</p>
-      <div className="text-sm leading-relaxed text-fh-ardoise">{children}</div>
+    <div className={`flex items-start gap-2.5 rounded-xl border border-black/5 px-3 py-2.5 ${fond}`}>
+      <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/70 text-fh-bleu-vif" aria-hidden="true">
+        <IconBulb size={16} />
+      </span>
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <p className="text-sm font-bold text-fh-bleu">Ce que tu vas comprendre</p>
+        <div className="text-[13px] leading-relaxed text-fh-ardoise sm:text-sm">{children}</div>
+      </div>
     </div>
   );
 }
@@ -31,8 +39,8 @@ export function Intro({ couleur, children }: { couleur: string; children: ReactN
 /** Petit défi pour vérifier la compréhension. */
 export function Defi({ titre = "Défi", children }: { titre?: string; children: ReactNode }) {
   return (
-    <section aria-label={titre} className="flex min-w-0 flex-col gap-2 rounded-xl border border-violet-300 bg-violet-50 p-4">
-      <h4 className="text-sm font-bold uppercase tracking-wide text-violet-800">{titre}</h4>
+    <section aria-label={titre} className="flex min-w-0 flex-col gap-2 rounded-xl border border-violet-100 bg-violet-50 p-3 sm:p-4">
+      <h4 className="text-sm font-bold text-violet-800">{titre}</h4>
       {children}
     </section>
   );
@@ -41,8 +49,8 @@ export function Defi({ titre = "Défi", children }: { titre?: string; children: 
 /** Conclusion pédagogique. */
 export function Conclusion({ children }: { children: ReactNode }) {
   return (
-    <section aria-label="Conclusion" className="flex min-w-0 flex-col gap-1 rounded-xl border border-emerald-300 bg-emerald-50 p-4">
-      <h4 className="text-sm font-bold uppercase tracking-wide text-emerald-800">À retenir</h4>
+    <section aria-label="Conclusion" className="flex min-w-0 flex-col gap-1 rounded-xl border border-emerald-100 bg-emerald-50 p-3 sm:p-4">
+      <h4 className="text-sm font-bold text-emerald-800">À retenir</h4>
       <div className="text-sm leading-relaxed text-fh-ardoise">{children}</div>
     </section>
   );
@@ -56,8 +64,8 @@ export function Pastille({ actif, onClick, children, desactive }: { actif?: bool
       onClick={onClick}
       disabled={desactive}
       aria-pressed={actif}
-      className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif ${
-        actif ? "border-fh-bleu-vif bg-fh-bleu-vif text-white" : "border-fh-bleu-vif/40 bg-white text-fh-bleu-vif hover:bg-fh-bleu-vif/10"
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif ${
+        actif ? "border-fh-bleu-vif bg-fh-bleu-vif text-white" : "border-sky-200 bg-sky-50 text-fh-bleu-vif hover:bg-sky-100"
       }`}
     >
       {children}

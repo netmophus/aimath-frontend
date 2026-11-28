@@ -117,13 +117,13 @@ export default function SimEquations({ exemple }: { exemple?: string } = {}) {
       <Zone titre="1 · Découvrir">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Problèmes sans exponentielle">
-            <span className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Sans exponentielle :</span>
+            <span className="text-xs font-bold text-fh-bleu">Sans exponentielle :</span>
             {SANS_E.map((eid) => (
               <Pastille key={eid} actif={id === eid} onClick={() => choisir(eid)}>{LIBELLES[eid]}</Pastille>
             ))}
           </div>
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Problèmes avec la notation puissance de e">
-            <span className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Avec la notation eᵏ :</span>
+            <span className="text-xs font-bold text-fh-bleu">Avec la notation eᵏ :</span>
             {AVEC_E.map((eid) => (
               <Pastille key={eid} actif={id === eid} onClick={() => choisir(eid)}>{LIBELLES[eid]}</Pastille>
             ))}
@@ -191,7 +191,7 @@ export default function SimEquations({ exemple }: { exemple?: string } = {}) {
         </p>
 
         <div className="min-w-0">
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-fh-bleu">Dernière étape · Vérification</p>
+          <p className="mb-1 text-xs font-bold text-fh-bleu">Dernière étape · Vérification</p>
           <div className="w-0 min-w-full overflow-x-auto rounded-xl border border-fh-sable bg-white">
             <table className="w-full min-w-[26rem] border-collapse text-center text-sm">
               <caption className="sr-only">Vérification numérique des candidats et points de test</caption>

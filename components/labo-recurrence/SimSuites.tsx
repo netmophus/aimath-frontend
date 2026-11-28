@@ -203,7 +203,7 @@ export default function SimSuites({ exemple }: { exemple?: string } = {}) {
         </div>
 
         <div className="min-w-0 rounded-xl border border-fh-sable bg-white p-3" aria-live="polite">
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-fh-bleu">Calcul détaillé du dernier terme</p>
+          <p className="mb-1 text-xs font-bold text-fh-bleu">Calcul détaillé du dernier terme</p>
           {precedent ? (
             <Tex bloc expr={`u_{${n}}=\\tfrac12\\,u_{${n - 1}}+1=\\tfrac12\\times${texFraction(precedent)}+1=${texFraction(courant)}`} />
           ) : (

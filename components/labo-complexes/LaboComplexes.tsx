@@ -1,10 +1,11 @@
 "use client";
+import CadreLabo from "@/components/labo-commun/CadreLabo";
+import { IconNumber } from "@tabler/icons-react";
 
-import { useRef, useState } from "react";
-import { IconAxisX, IconCalculator, IconMathFunction, IconRotateClockwise2, IconHexagon, IconVectorTriangle, IconArrowsMaximize, IconArrowsMinimize } from "@tabler/icons-react";
+import { useState } from "react";
+import { IconAxisX, IconCalculator, IconMathFunction, IconRotateClockwise2, IconHexagon, IconVectorTriangle } from "@tabler/icons-react";
 
 import { ONGLETS_COMPLEXES, type LaboComplexesData, type OngletComplexes } from "@/lib/laboComplexes";
-import { usePleinEcran } from "@/lib/usePleinEcran";
 import { Onglets, type OngletDef } from "./ui";
 import SimPlan from "./SimPlan";
 import SimCalculs from "./SimCalculs";
@@ -46,54 +47,16 @@ function Panneau({ id, exemple }: { id: string; exemple?: string }) {
  */
 export default function LaboComplexes({ data }: { data: LaboComplexesData }) {
   const [actif, setActif] = useState<string>(data.onglet);
-  const conteneur = useRef<HTMLDivElement>(null);
-  const pe = usePleinEcran(conteneur);
   const liste = data.onglets ?? ONGLETS_COMPLEXES;
   const onglets = liste.map((id) => ONGLETS.find((o) => o.id === id)).filter((o): o is (typeof ONGLETS)[number] => o !== undefined);
   const exemple = actif === data.onglet ? data.exemple : undefined;
 
   return (
-    <div
-      ref={conteneur}
-      className={`my-4 flex min-w-0 flex-col gap-4 rounded-2xl border border-fh-sable bg-gradient-to-b from-fh-accent/60 to-white p-3 sm:p-5 ${pe.actif ? "my-0 overflow-auto rounded-none bg-white" : ""}`}
-    >
-      <header className="flex items-start justify-between gap-3">
-        <div className="flex flex-col gap-0.5">
-          <h3 className="text-xl font-extrabold text-fh-bleu">Laboratoire des nombres complexes</h3>
-          <p className="text-sm text-fh-ardoise">Observe, manipule et comprends</p>
-        </div>
-        {pe.disponible && (
-          <button
-            type="button"
-            onClick={pe.basculer}
-            aria-pressed={pe.actif}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-fh-sable bg-white px-3 py-1.5 text-xs font-semibold text-fh-bleu transition hover:bg-fh-accent focus-visible:outline-2 focus-visible:outline-fh-bleu-vif"
-          >
-            {pe.actif ? <IconArrowsMinimize size={16} aria-hidden="true" /> : <IconArrowsMaximize size={16} aria-hidden="true" />}
-            {pe.actif ? "Quitter le plein écran" : "Plein écran"}
-          </button>
-        )}
-      </header>
-      <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
-        {onglets.length > 1 && (
-          <div className="min-w-0 lg:w-52 lg:shrink-0">
-            {/* w-0 min-w-full : la bande défilante ne dicte jamais la largeur de la page (elle défile dans sa boîte). */}
-            <div className="w-0 min-w-full overflow-x-auto pb-1 lg:w-auto lg:overflow-visible lg:pb-0">
-              <Onglets
-                onglets={onglets}
-                actif={actif}
-                onChoisir={setActif}
-                prefixe="complexes"
-                etiquette="Simulations du laboratoire"
-                grille="w-max grid-flow-col auto-cols-[7.5rem] lg:w-auto lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-1"
-              />
-            </div>
-          </div>
-        )}
-        <div role="tabpanel" id={`complexes-panneau-${actif}`} aria-labelledby={`complexes-onglet-${actif}`} className="min-w-0 flex-1">
+    <CadreLabo icone={<IconNumber size={24} />} titre="Laboratoire des nombres complexes">
+      {onglets.length > 1 && (<Onglets onglets={onglets} actif={actif} onChoisir={setActif} prefixe="complexes" etiquette="Simulations du laboratoire" />)}
+      <div role="tabpanel" id={`complexes-panneau-${actif}`} aria-labelledby={`complexes-onglet-${actif}`} className="min-w-0">
           <Panneau key={actif} id={actif} exemple={exemple} />
         </div>
-      </div>
-    </div>
+    </CadreLabo>
   );
 }

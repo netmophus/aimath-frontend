@@ -179,7 +179,7 @@ export default function SimDeterminer({ exemple }: { exemple?: string } = {}) {
           }
         />
 
-        <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Affixes (tape une valeur précise, de −{LIM_SAISIE} à {LIM_SAISIE})</p>
+        <p className="text-xs font-bold text-fh-ardoise/60">Affixes (tape une valeur précise, de −{LIM_SAISIE} à {LIM_SAISIE})</p>
         <div className="grid min-w-0 gap-3 sm:grid-cols-2">
           <SaisiePoint nom="A" z={A} couleur={COUL.initial} lim={LIM_SAISIE} onChange={setA} />
           <SaisiePoint nom="B" z={B} couleur={COUL.initial} lim={LIM_SAISIE} onChange={setB} />

@@ -270,7 +270,7 @@ function Question({ inst, numero, total, onNouvelle, onRecommencer }: { inst: Ex
       )}
       {correction !== null && (
         <div className="flex flex-col gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3" aria-label="Correction">
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">Correction, étape par étape</p>
+          <p className="text-xs font-bold text-emerald-800">Correction, étape par étape</p>
           <Commandes etape={correction} total={etapes.length} onPrecedent={() => setCorrection((c) => Math.max(1, (c ?? 1) - 1))} onSuivant={() => setCorrection((c) => Math.min(etapes.length, (c ?? 1) + 1))} onTout={() => setCorrection(etapes.length)} onRecommencer={() => setCorrection(1)} />
           <ol className="flex flex-col gap-2">
             {etapes.slice(0, correction).map((e, k) => (

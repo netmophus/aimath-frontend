@@ -180,7 +180,7 @@ export default function Chronophoto() {
         <div className="w-0 min-w-full overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse">
             <thead>
-              <tr className="text-left text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">
+              <tr className="text-left text-[0.7rem] font-bold text-fh-ardoise/60">
                 <th className="pb-1 pr-3">Grandeur</th>
                 <th className="pb-1 pr-3">Estimée</th>
                 <th className="pb-1 pr-3">Théorique</th>
@@ -213,7 +213,7 @@ export default function Chronophoto() {
         <div className="w-0 min-w-full overflow-x-auto">
           <table className="w-full min-w-[28rem] border-collapse text-sm">
             <thead>
-              <tr className="text-left text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">
+              <tr className="text-left text-[0.7rem] font-bold text-fh-ardoise/60">
                 <th className="pb-1 pr-3">τ (s)</th>
                 <th className="pb-1 pr-3">Instant (s)</th>
                 <th className="pb-1 pr-3">Écart sur v (m/s)</th>

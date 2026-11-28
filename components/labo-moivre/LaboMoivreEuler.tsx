@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IconAtom, IconHexagon, IconMathFunction, IconRotate360, IconSum, IconVectorTriangle, IconWaveSine } from "@tabler/icons-react";
 
+import CadreLabo from "@/components/labo-commun/CadreLabo";
 import type { LaboMoivreData, OngletMoivre } from "@/lib/laboMoivre";
 import { Onglets, type OngletDef } from "./ui";
 import Moivre from "./Moivre";
@@ -47,34 +48,11 @@ function Panneau({ id }: { id: string }) {
 export default function LaboMoivreEuler({ data }: { data: LaboMoivreData }) {
   const [actif, setActif] = useState<string>(data.onglet);
   return (
-    <div className="my-4 flex min-w-0 flex-col gap-4 rounded-2xl border border-fh-sable bg-gradient-to-b from-fh-accent/60 to-white p-3 sm:p-5">
-      <header className="flex items-start gap-3">
-        <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fh-bleu text-white" aria-hidden="true">
-          <IconAtom size={26} />
-        </span>
-        <div className="flex min-w-0 flex-col gap-0.5">
-          <h3 className="text-xl font-extrabold text-fh-bleu">Laboratoire Moivre, Euler et racines n-ièmes</h3>
-          <p className="text-sm text-fh-ardoise">Observe, manipule, comprends et vérifie</p>
-        </div>
-      </header>
-      <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-start">
-        <div className="min-w-0 lg:w-52 lg:shrink-0">
-          {/* w-0 min-w-full : la bande défilante ne dicte jamais la largeur de la page (elle défile dans sa boîte). */}
-          <div className="w-0 min-w-full overflow-x-auto pb-1 lg:w-auto lg:overflow-visible lg:pb-0">
-            <Onglets
-              onglets={ONGLETS}
-              actif={actif}
-              onChoisir={setActif}
-              prefixe="moivre"
-              etiquette="Simulations du laboratoire Moivre-Euler"
-              grille="w-max grid-flow-col auto-cols-[7.5rem] lg:w-auto lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-1"
-            />
-          </div>
-        </div>
-        <div role="tabpanel" id={`moivre-panneau-${actif}`} aria-labelledby={`moivre-onglet-${actif}`} className="min-w-0 flex-1">
+    <CadreLabo icone={<IconAtom size={24} />} titre="Laboratoire Moivre, Euler et racines n-ièmes">
+      <Onglets onglets={ONGLETS} actif={actif} onChoisir={setActif} prefixe="moivre" etiquette="Simulations du laboratoire Moivre-Euler" />
+      <div role="tabpanel" id={`moivre-panneau-${actif}`} aria-labelledby={`moivre-onglet-${actif}`} className="min-w-0">
           <Panneau id={actif} />
         </div>
-      </div>
-    </div>
+    </CadreLabo>
   );
 }

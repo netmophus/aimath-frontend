@@ -218,15 +218,15 @@ export default function SimLimites({ exemple }: { exemple?: string } = {}) {
 
         <div className="grid min-w-0 gap-3 sm:grid-cols-3">
           <div className="min-w-0 rounded-xl border border-fh-sable bg-white p-3 text-sm">
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Abscisse</p>
+            <p className="text-xs font-bold text-fh-bleu">Abscisse</p>
             <Tex expr={`x=${texN(Number(x.toPrecision(4)))}`} />
           </div>
           <div className="min-w-0 rounded-xl border border-fh-sable bg-white p-3 text-sm">
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Valeur de <Tex expr={l.texF} /></p>
+            <p className="text-xs font-bold text-fh-bleu">Valeur de <Tex expr={l.texF} /></p>
             <Tex expr={`${texN(Number(y.toPrecision(5)))}`} />
           </div>
           <div className="min-w-0 rounded-xl border border-fh-sable bg-white p-3 text-sm">
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">{id === "asymptote" ? "Distance à x = 0" : "Limite annoncée"}</p>
+            <p className="text-xs font-bold text-fh-bleu">{id === "asymptote" ? "Distance à x = 0" : "Limite annoncée"}</p>
             {id === "asymptote" ? <Tex expr={`d=${texN(Number(x.toPrecision(3)))}`} /> : <Tex expr={Number.isFinite(l.limite) ? texN(l.limite) : l.limite > 0 ? "+\\infty" : "-\\infty"} />}
           </div>
         </div>

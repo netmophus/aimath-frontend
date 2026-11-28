@@ -88,7 +88,7 @@ export default function Racines() {
         {res.ok && (
           <>
             <figure className="flex min-w-0 flex-col gap-1">
-              <figcaption className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/70">Les {n} racines n-ièmes de Z dans le plan complexe (clique sur l&apos;une d&apos;elles)</figcaption>
+              <figcaption className="text-xs font-bold text-fh-ardoise/70">Les {n} racines n-ièmes de Z dans le plan complexe (clique sur l&apos;une d&apos;elles)</figcaption>
               <PlanSvg
                 bornes={{ xmin: -B, xmax: B, ymin: -B, ymax: B }}
                 unite={228 / B}

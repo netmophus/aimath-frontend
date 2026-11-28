@@ -115,7 +115,7 @@ export default function SimMonotone() {
         </div>
 
         <div className="min-w-0 rounded-xl border border-fh-sable bg-white p-3" aria-live="polite">
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-fh-bleu">Calcul détaillé du dernier terme</p>
+          <p className="mb-1 text-xs font-bold text-fh-bleu">Calcul détaillé du dernier terme</p>
           {precedent ? (
             <Tex bloc expr={`u_{${k}}=\\tfrac12u_{${k - 1}}+1=\\tfrac12\\times${texFraction(precedent)}+1=${texFraction(dernier)}`} />
           ) : (
@@ -149,13 +149,13 @@ export default function SimMonotone() {
 
       <Zone titre="2 · Comprendre" ton="explication">
         <div className="flex flex-col gap-3">
-          <div className="rounded-xl border-l-4 border-violet-600 bg-violet-50 px-4 py-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-violet-900">Théorème de convergence monotone</p>
+          <div className="rounded-xl border border-violet-200 bg-violet-50 px-4 py-3">
+            <p className="text-xs font-bold text-violet-900">Théorème de convergence monotone</p>
             <p className="text-sm text-fh-ardoise">Toute suite <strong>croissante et majorée</strong> converge. (De même, toute suite décroissante et minorée converge.)</p>
           </div>
 
-          <div className="rounded-xl border-l-4 border-sky-600 bg-sky-50 px-4 py-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-sky-900">Hypothèse 1 · (u<sub>n</sub>) est croissante</p>
+          <div className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-3">
+            <p className="text-xs font-bold text-sky-900">Hypothèse 1 · (u<sub>n</sub>) est croissante</p>
             <p className="text-sm text-fh-ardoise">Démonstration par récurrence de P(n) : « u<sub>n+1</sub> ≥ u<sub>n</sub> ».</p>
             <ul className="list-disc pl-5 text-sm text-fh-ardoise">
               <li>Initialisation : u₁ = 3/2 ≥ u₀ = 1.</li>
@@ -163,8 +163,8 @@ export default function SimMonotone() {
             </ul>
           </div>
 
-          <div className="rounded-xl border-l-4 border-emerald-600 bg-emerald-50 px-4 py-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-emerald-900">Hypothèse 2 · (u<sub>n</sub>) est majorée par 2</p>
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+            <p className="text-xs font-bold text-emerald-900">Hypothèse 2 · (u<sub>n</sub>) est majorée par 2</p>
             <p className="text-sm text-fh-ardoise">Démonstration par récurrence de Q(n) : « u<sub>n</sub> ≤ 2 ».</p>
             <ul className="list-disc pl-5 text-sm text-fh-ardoise">
               <li>Initialisation : u₀ = 1 ≤ 2.</li>
@@ -172,14 +172,14 @@ export default function SimMonotone() {
             </ul>
           </div>
 
-          <div className="rounded-xl border-l-4 border-rose-600 bg-rose-50 px-4 py-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-rose-900">Conclusion</p>
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3">
+            <p className="text-xs font-bold text-rose-900">Conclusion</p>
             <p className="text-sm text-fh-ardoise">La suite est croissante et majorée : elle <strong>converge</strong> vers un réel ℓ, avec ℓ ≤ 2. Le théorème garantit l&apos;<em>existence</em> de la limite, pas sa valeur.</p>
             <p className="text-sm text-fh-ardoise">Valeur : en passant à la limite dans u<sub>n+1</sub> = ½u<sub>n</sub> + 1, on obtient <Tex expr="\ell=\tfrac12\ell+1" />, d&apos;où <Tex expr="\ell=2" />.</p>
           </div>
 
-          <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-fh-ardoise">
-            <p className="text-xs font-bold uppercase tracking-wide text-amber-900">Attention</p>
+          <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-fh-ardoise">
+            <p className="text-xs font-bold text-amber-900">Attention</p>
             <ul className="list-disc pl-5">
               <li>Un <strong>majorant n&apos;est pas la limite</strong> : 3 majore aussi la suite, mais sa limite est 2.</li>
               <li>Les deux hypothèses sont nécessaires : <Tex expr="(-1)^n" /> est majorée mais non croissante (pas de limite) ; <Tex expr="n" /> est croissante mais non majorée (tend vers +∞).</li>

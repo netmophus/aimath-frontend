@@ -123,7 +123,7 @@ export function Etapes({ etapes }: { etapes: Etape[] }) {
       <ol className="flex min-w-0 flex-col gap-2">
         {etapes.slice(0, n).map((e, i) => (
           <li key={e.titre} className="min-w-0 rounded-xl border border-[#dbe7ff] bg-white px-3 py-2">
-            <p className="text-xs font-bold uppercase tracking-wide text-[#2563EB]">
+            <p className="text-xs font-bold text-[#2563EB]">
               Étape {i + 1} sur {total}
             </p>
             <p className="text-sm font-bold text-[#102A66]">{e.titre}</p>

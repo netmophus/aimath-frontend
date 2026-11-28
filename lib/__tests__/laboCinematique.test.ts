@@ -96,7 +96,7 @@ describe("rendu (serveur, sans interaction)", () => {
   it("le laboratoire affiche titre, sous-titre et les six onglets", () => {
     const html = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "mru" } }));
     expect(html).toContain("Laboratoire de cinématique");
-    expect(html).toContain("Observe, mesure et comprends le mouvement.");
+    expect(html).toContain("Observe, manipule et comprends");
     for (const libelle of ["MRU / MRUV", "Circulaire", "Frenet", "Hodographe", "Chronophoto", "Référentiels"]) expect(html).toContain(libelle);
     expect(html.match(/role="tab"/g)).toHaveLength(6);
   });
@@ -154,7 +154,7 @@ describe("rendu (serveur, sans interaction)", () => {
   it("RenduMarkdown reconnaît chaque onglet et n'expose pas la directive brute", () => {
     for (const o of ONGLETS_CINEMATIQUE) {
       const html = renderToStaticMarkup(createElement(RenduMarkdown, { contenu: `Intro\n\n\`\`\`labo-cinematique\nonglet: ${o}\n\`\`\`\n\nFin` }));
-      expect(html).toContain("Observe, mesure et comprends le mouvement.");
+      expect(html).toContain("Observe, manipule et comprends");
       expect(html).not.toContain(`onglet: ${o}`);
       expect(html).not.toContain("labo-cinematique");
       expect(html).toContain("Intro");

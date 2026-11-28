@@ -207,7 +207,7 @@ function EtapeChoix({
   if (validee) {
     return (
       <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-emerald-300 bg-emerald-50 p-3">
-        <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">
+        <p className="text-xs font-bold text-emerald-800">
           {numero}. {etape.titre} ✓
         </p>
         <Tex bloc expr={bonneOption.tex} />
@@ -276,7 +276,7 @@ function Atelier({ demo }: { demo: Demo }) {
   return (
     <div key={`${demo.id}-${essai}`} className="flex min-w-0 flex-col gap-3">
       <div className="rounded-xl border border-fh-sable bg-white p-3">
-        <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">Énoncé</p>
+        <p className="text-xs font-bold text-fh-bleu">Énoncé</p>
         <Tex bloc expr={demo.enonce} />
         <p className="text-xs text-fh-ardoise">
           Étapes validées : {Math.min(validees, demo.etapes.length)} sur {demo.etapes.length}
@@ -292,7 +292,7 @@ function Atelier({ demo }: { demo: Demo }) {
       {fini && <Message type="ok">Démonstration complète : bravo ! Tu as construit les cinq étapes d&apos;un raisonnement par récurrence.</Message>}
       {correction && (
         <div className="flex flex-col gap-2 rounded-xl border border-emerald-300 bg-emerald-50 p-3" aria-label="Correction complète">
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">Correction complète</p>
+          <p className="text-xs font-bold text-emerald-800">Correction complète</p>
           {demo.etapes.map((e, i) => (
             <div key={i}>
               <p className="text-sm font-semibold text-fh-bleu">

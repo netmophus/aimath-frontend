@@ -163,11 +163,11 @@ export default function SimExplorer({ exemple }: { exemple?: string } = {}) {
 
         <div className="grid min-w-0 gap-3 md:grid-cols-2">
           <div className="min-w-0">
-            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-fh-bleu">Signe de ln x</p>
+            <p className="mb-1 text-xs font-bold text-fh-bleu">Signe de ln x</p>
             <TableauVariations points={["0", "1", "+\\infty"]} signes={["-", "+"]} etiquetteSigne="\ln x" legende="Tableau de signes de ln x" actif={intervalle} />
           </div>
           <div className="min-w-0">
-            <p className="mb-1 text-xs font-bold uppercase tracking-wide text-fh-bleu">Tableau de variations</p>
+            <p className="mb-1 text-xs font-bold text-fh-bleu">Tableau de variations</p>
             <TableauVariations points={["0", "+\\infty"]} signes={["+"]} valeurs={["-\\infty", "+\\infty"]} etiquetteSigne="f'(x)" legende="Tableau de variations de ln" actif={0} />
           </div>
         </div>

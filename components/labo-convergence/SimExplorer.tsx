@@ -268,12 +268,12 @@ export default function SimExplorer({ exemple }: { exemple?: string } = {}) {
 
         <div className="grid min-w-0 gap-3 md:grid-cols-2" aria-label="Ce qui est observé et ce qui est démontré">
           <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-amber-300 bg-amber-50 p-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-amber-900">Ce qu&apos;on observe</p>
+            <p className="text-xs font-bold text-amber-900">Ce qu&apos;on observe</p>
             <p className="text-sm text-fh-ardoise">{observation(id, k)}</p>
             <p className="text-xs text-fh-ardoise/80">C&apos;est une observation sur {k} termes seulement.</p>
           </div>
           <div className="flex min-w-0 flex-col gap-1 rounded-xl border border-emerald-300 bg-emerald-50 p-3">
-            <p className="text-xs font-bold uppercase tracking-wide text-emerald-900">Ce qui est démontré</p>
+            <p className="text-xs font-bold text-emerald-900">Ce qui est démontré</p>
             <p className="text-sm text-fh-ardoise"><strong>Variation :</strong> {r.variation}.</p>
             <Tex bloc expr={r.preuveVariation} />
             <p className="text-sm text-fh-ardoise">{r.comportement}</p>

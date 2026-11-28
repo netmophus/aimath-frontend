@@ -137,7 +137,7 @@ export default function SimLimite({ exemple }: { exemple?: string } = {}) {
         </p>
 
         <div className="min-w-0 rounded-xl border border-violet-300 bg-violet-50 p-3" aria-live="polite">
-          <p className="text-xs font-bold uppercase tracking-wide text-violet-900">Rang N démontré</p>
+          <p className="text-xs font-bold text-violet-900">Rang N démontré</p>
           <Tex bloc expr={justification(id, eps, N)} />
           <p className="text-sm text-fh-ardoise">
             Pour tout <Tex expr={`n\\geq ${N}`} /> : <Tex expr={`|u_n-\\ell|<${texNb(eps)}`} />. {N > 1 && <>Et au rang {N - 1} : <Tex expr={`|u_{${N - 1}}-\\ell|=${texNb(ecart(s, N - 1))}\\geq ${texNb(eps)}`} />, donc N est le plus petit.</>}

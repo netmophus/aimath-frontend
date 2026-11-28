@@ -271,7 +271,7 @@ export default function SimPlan({ exemple }: { exemple?: string } = {}) {
           <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:items-start sm:[&>p]:col-span-2">
             <Curseur etiquette={<>Partie réelle <Tex expr="a" /></>} valeur={a} min={-6} max={6} pas={0.1} onChange={(v) => { setA(v); setBilan(null); }} decimales={1} />
             <Curseur etiquette={<>Partie imaginaire <Tex expr="b" /></>} valeur={b} min={-6} max={6} pas={0.1} onChange={(v) => { setB(v); setBilan(null); }} decimales={1} />
-            <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Exemples</p>
+            <p className="text-xs font-bold text-fh-ardoise/60">Exemples</p>
             <div className="flex flex-wrap gap-2 sm:col-span-2" role="group" aria-label="Exemples prédéfinis">
               {EXEMPLES_PLAN.map((e) => (
                 <Pastille key={e.id} actif={presqueEgal(a, e.z.re) && presqueEgal(b, e.z.im)} onClick={() => choisir(e.z)}>
@@ -346,7 +346,7 @@ export default function SimPlan({ exemple }: { exemple?: string } = {}) {
         </div>
 
         <div className="flex flex-col gap-2 rounded-xl border border-sky-200 bg-sky-50/60 p-3">
-          <p className="text-xs font-bold uppercase tracking-wide text-sky-800">Activité guidée</p>
+          <p className="text-xs font-bold text-sky-800">Activité guidée</p>
           <p className="text-sm text-fh-ardoise">
             Affiche le conjugué et le cercle de centre O, puis place M à différentes positions (déplace-le ou choisis un exemple). Clique sur « Vérifier » à chaque fois : M et M′ restent-ils à la même distance de l&apos;origine ?
           </p>

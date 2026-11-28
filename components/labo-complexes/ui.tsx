@@ -426,7 +426,7 @@ export function Question({
       )}
       {voirCorrection && (
         <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm leading-relaxed text-fh-ardoise" aria-label="Correction">
-          <p className="mb-1 text-xs font-bold uppercase tracking-wide text-emerald-800">Correction</p>
+          <p className="mb-1 text-xs font-bold text-emerald-800">Correction</p>
           {correction}
         </div>
       )}
@@ -543,7 +543,7 @@ export function DefiBloc({ nombre, rendu }: { nombre: number; rendu: (instance: 
   return (
     <section aria-label="Mode défi" className="flex min-w-0 flex-col gap-3 rounded-xl border border-violet-300 bg-violet-50 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-sm font-bold uppercase tracking-wide text-violet-800">Mode défi</h4>
+        <h4 className="text-sm font-bold text-violet-800">Mode défi</h4>
         {!ouvert ? (
           <Bouton variante="plein" onClick={() => setOuvert(true)}>
             Lancer un défi
@@ -572,7 +572,7 @@ export function DefiBloc({ nombre, rendu }: { nombre: number; rendu: (instance: 
 export function Valeur({ etiquette, children }: { etiquette: ReactNode; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5 rounded-lg border border-fh-sable bg-white px-3 py-2">
-      <span className="text-[0.7rem] font-bold uppercase tracking-wide text-fh-ardoise/60">{etiquette}</span>
+      <span className="text-[0.7rem] font-bold text-fh-ardoise/60">{etiquette}</span>
       <span className="min-w-0 break-words text-sm font-semibold text-fh-bleu">{children}</span>
     </div>
   );

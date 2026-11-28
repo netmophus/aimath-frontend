@@ -365,12 +365,12 @@ export function ObsDemo({ observation, demontre }: { observation: ReactNode; dem
   return (
     <div className="grid min-w-0 gap-3 md:grid-cols-2">
       <div className="min-w-0 rounded-xl border border-amber-300 bg-amber-50 p-3">
-        <p className="text-xs font-bold uppercase tracking-wide text-amber-900">Ce qu&apos;on observe (graphique, tableau)</p>
+        <p className="text-xs font-bold text-amber-900">Ce qu&apos;on observe (graphique, tableau)</p>
         <div className="mt-1 text-sm text-fh-ardoise">{observation}</div>
         <p className="mt-1 text-xs italic text-amber-800">Une observation suggère ; elle ne démontre rien.</p>
       </div>
       <div className="min-w-0 rounded-xl border border-emerald-300 bg-emerald-50 p-3">
-        <p className="text-xs font-bold uppercase tracking-wide text-emerald-900">Ce qui est démontré</p>
+        <p className="text-xs font-bold text-emerald-900">Ce qui est démontré</p>
         <div className="mt-1 text-sm text-fh-ardoise">{demontre}</div>
       </div>
     </div>
@@ -389,7 +389,7 @@ export function Defile({ children, className = "" }: { children: ReactNode; clas
 export function Carte({ titre, children, ton = "border-fh-sable bg-white" }: { titre: ReactNode; children: ReactNode; ton?: string }) {
   return (
     <div className={`min-w-0 rounded-xl border p-3 ${ton}`}>
-      <p className="text-xs font-bold uppercase tracking-wide text-fh-bleu">{titre}</p>
+      <p className="text-xs font-bold text-fh-bleu">{titre}</p>
       <Defile className="mt-1 text-sm text-fh-ardoise">{children}</Defile>
     </div>
   );

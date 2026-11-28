@@ -163,7 +163,7 @@ export default function Geometrie() {
         {poly.ok && (
           <>
             <figure className="flex min-w-0 flex-col gap-1">
-              <figcaption className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/70">{nomFigure(n)} (clique sur un sommet pour lire ses coordonnées)</figcaption>
+              <figcaption className="text-xs font-bold text-fh-ardoise/70">{nomFigure(n)} (clique sur un sommet pour lire ses coordonnées)</figcaption>
               <PlanSvg
                 bornes={{ xmin: -B, xmax: B, ymin: -B, ymax: B }}
                 unite={228 / B}

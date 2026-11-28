@@ -26,15 +26,15 @@ export const EQ = {
 export function Panneau({ titre, children, ton = "neutre", icone }: { titre: string; children: ReactNode; ton?: "neutre" | "resultat" | "explication" | "alerte"; icone?: ReactNode }) {
   const style =
     ton === "resultat"
-      ? "border-emerald-300 bg-emerald-50/70"
+      ? "border-emerald-100 bg-emerald-50"
       : ton === "explication"
-        ? "border-sky-200 bg-[#EFF6FF]"
+        ? "border-sky-100 bg-sky-50"
         : ton === "alerte"
-          ? "border-amber-300 bg-amber-50"
+          ? "border-amber-100 bg-amber-50"
           : "border-[#dbe7ff] bg-white";
   return (
-    <section aria-label={titre} className={`flex min-w-0 flex-col gap-3 rounded-2xl border p-4 shadow-sm ${style}`}>
-      <h4 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#102A66]">
+    <section aria-label={titre} className={`flex min-w-0 flex-col gap-2.5 rounded-xl border p-3 sm:p-4 ${style}`}>
+      <h4 className="flex items-center gap-2 text-sm font-bold text-[#102A66]">
         {icone}
         {titre}
       </h4>
@@ -205,7 +205,7 @@ export function PlanEquations({
   return (
     <figure className="flex min-w-0 flex-col gap-2">
       <figcaption className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold uppercase tracking-wide text-[#102A66]/80">{titre}</span>
+        <span className="text-xs font-bold text-[#102A66]/80">{titre}</span>
         <span className="flex items-center gap-1" role="group" aria-label="Zoom du repère">
           <button type="button" className={bouton} onClick={() => setZoom((z) => Math.min(4, z + 1))} disabled={zoom >= 4} aria-label="Zoom avant">
             <IconZoomIn size={20} aria-hidden="true" />

@@ -332,7 +332,7 @@ export default function PHConcentrations({ initial = PH_DEFAUT }: { initial?: Pa
           </p>
           {compare && (
             <div className="flex min-w-0 flex-col gap-2 rounded-xl border border-[#dbe7ff] bg-white p-3">
-              <p className="text-xs font-bold uppercase tracking-wide text-[#102A66]">Comparer deux solutions</p>
+              <p className="text-xs font-bold text-[#102A66]">Comparer deux solutions</p>
               <Curseur etiquette="pH de la solution B" valeur={pHB} min={PH_MIN_AFFICHE} max={PH_MAX_AFFICHE} pas={0.5} decimales={1} onChange={setPHB} />
               <Tex bloc expr={String.raw`\dfrac{[\mathrm{H_3O^+}]_A}{[\mathrm{H_3O^+}]_B} = 10^{\mathrm{pH}_B-\mathrm{pH}_A} = 10^{${fr(pHB - p.pH, 1).replace(",", "{,}")}} = ${texNombre(facteur)}`} />
               <p className="text-sm text-fh-ardoise">

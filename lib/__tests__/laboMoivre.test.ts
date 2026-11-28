@@ -115,7 +115,7 @@ describe("rendu (serveur, sans interaction)", () => {
   it("le laboratoire affiche titre, sous-titre et les six onglets", () => {
     const html = renderToStaticMarkup(createElement(LaboMoivreEuler, { data: { onglet: "moivre" } }));
     expect(html).toContain("Laboratoire Moivre, Euler et racines n-ièmes");
-    expect(html).toContain("Observe, manipule, comprends et vérifie");
+    expect(html).toContain("Observe, manipule et comprends");
     for (const libelle of ["Moivre", "Euler", "Linéariser", "Angles multiples", "Racines", "Géométrie"]) expect(html).toContain(libelle);
     expect(html.match(/role="tab"/g)).toHaveLength(6);
   });
