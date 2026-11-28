@@ -648,6 +648,7 @@ export default function LeconEditeurPage() {
           avecInsertionLaboSimilitudes
           avecInsertionLaboRecurrence
           avecInsertionLaboConvergence
+          avecInsertionLaboLogarithme
           avecInsertionLaboMoivre
           avecInsertionLaboEquations
           avecInsertionLaboCinematique
