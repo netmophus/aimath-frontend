@@ -7,6 +7,7 @@ import Toast from "@/components/admin/Toast";
 import SelecteurTermeModal from "./SelecteurTermeModal";
 import { SQUELETTE_LABO_COMPLEXES, contientLaboComplexes } from "@/lib/laboComplexes";
 import { SQUELETTE_LABO_SIMILITUDES, contientLaboSimilitudes } from "@/lib/laboSimilitudes";
+import { SQUELETTE_LABO_RECURRENCE, contientLaboRecurrence } from "@/lib/laboRecurrence";
 import { SQUELETTE_LABO_MOIVRE, contientLaboMoivre } from "@/lib/laboMoivre";
 import { SQUELETTE_LABO_EQUATIONS, contientLaboEquations } from "@/lib/laboEquations";
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
@@ -44,6 +45,8 @@ interface ChampMarkdownProps {
   avecInsertionLaboComplexes?: boolean;
   /** Affiche "+ Insérer le labo Similitudes" : insère un bloc ```similitudes (voir docs/syntaxe-similitudes.md), sans doublon. */
   avecInsertionLaboSimilitudes?: boolean;
+  /** Affiche "+ Insérer le labo Récurrence" : insère un bloc ```recurrence (voir docs/syntaxe-recurrence.md), sans doublon. */
+  avecInsertionLaboRecurrence?: boolean;
   /** Affiche "+ Insérer le labo Moivre" : insère un bloc ```labo-moivre (Moivre, Euler, racines n-ièmes ; voir docs/syntaxe-labo-moivre.md). */
   avecInsertionLaboMoivre?: boolean;
   /** Affiche "+ Insérer le labo Équations complexes" : insère un bloc ```labo-equations-complexes (voir docs/syntaxe-labo-equations-complexes.md). */
@@ -237,6 +240,7 @@ export default function ChampMarkdown({
   avecInsertionLaboPremiers = false,
   avecInsertionLaboComplexes = false,
   avecInsertionLaboSimilitudes = false,
+  avecInsertionLaboRecurrence = false,
   avecInsertionLaboMoivre = false,
   avecInsertionLaboEquations = false,
   avecInsertionLaboCinematique = false,
@@ -284,6 +288,7 @@ export default function ChampMarkdown({
         avecInsertionLaboPremiers ||
         avecInsertionLaboComplexes ||
         avecInsertionLaboSimilitudes ||
+        avecInsertionLaboRecurrence ||
         avecInsertionLaboMoivre ||
         avecInsertionLaboEquations ||
         avecInsertionLaboCinematique ||
@@ -394,6 +399,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Similitudes
+              </button>
+            )}
+            {avecInsertionLaboRecurrence && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboRecurrence(valeur)) {
+                    setMessageToast("Le laboratoire Récurrence est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_RECURRENCE, "Laboratoire Récurrence inséré — choisis les onglets proposés et celui de l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif du raisonnement par récurrence (dominos, suites, démonstration)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Récurrence
               </button>
             )}
             {avecInsertionLaboMoivre && (
