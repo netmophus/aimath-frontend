@@ -14,6 +14,7 @@ import { remarkCongruence } from "@/lib/remarkCongruence";
 import { remarkLaboPgcd } from "@/lib/remarkLaboPgcd";
 import { remarkLaboPremiers } from "@/lib/remarkLaboPremiers";
 import { remarkLaboComplexes } from "@/lib/remarkLaboComplexes";
+import { remarkLaboSimilitudes } from "@/lib/remarkLaboSimilitudes";
 import { remarkLaboMoivre } from "@/lib/remarkLaboMoivre";
 import { remarkLaboEquations } from "@/lib/remarkLaboEquations";
 import { remarkLaboCinematique } from "@/lib/remarkLaboCinematique";
@@ -33,6 +34,7 @@ import CalculateurCongruenceBloc from "@/components/CalculateurCongruenceBloc";
 import LaboPgcdBloc from "@/components/labo-pgcd/LaboPgcdBloc";
 import LaboPremiersBloc from "@/components/labo-premiers/LaboPremiersBloc";
 import LaboComplexesBloc from "@/components/labo-complexes/LaboComplexesBloc";
+import LaboSimilitudesBloc from "@/components/labo-similitudes/LaboSimilitudesBloc";
 import LaboMoivreBloc from "@/components/labo-moivre/LaboMoivreBloc";
 import LaboEquationsBloc from "@/components/labo-equations/LaboEquationsBloc";
 import LaboCinematiqueBloc from "@/components/labo-cinematique/LaboCinematiqueBloc";
@@ -75,6 +77,7 @@ interface PropsFigureCourbe {
   "data-pgcd-source"?: string;
   "data-premiers-source"?: string;
   "data-complexes-source"?: string;
+  "data-similitudes-source"?: string;
   "data-labomoivre-source"?: string;
   "data-laboequations-source"?: string;
   "data-labocinematique-source"?: string;
@@ -111,7 +114,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboChimieEau, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboChimieEau, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
@@ -122,6 +125,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
               "data-pgcd-source": sourcePgcd,
               "data-premiers-source": sourcePremiers,
               "data-complexes-source": sourceComplexes,
+              "data-similitudes-source": sourceSimilitudes,
               "data-labomoivre-source": sourceLaboMoivre,
               "data-laboequations-source": sourceLaboEquations,
               "data-labocinematique-source": sourceLaboCinematique,
@@ -148,6 +152,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
             if (sourcePgcd !== undefined) return <LaboPgcdBloc source={sourcePgcd} />;
             if (sourcePremiers !== undefined) return <LaboPremiersBloc source={sourcePremiers} />;
             if (sourceComplexes !== undefined) return <LaboComplexesBloc source={sourceComplexes} />;
+            if (sourceSimilitudes !== undefined) return <LaboSimilitudesBloc source={sourceSimilitudes} />;
             if (sourceLaboMoivre !== undefined) return <LaboMoivreBloc source={sourceLaboMoivre} />;
             if (sourceLaboEquations !== undefined) return <LaboEquationsBloc source={sourceLaboEquations} />;
             if (sourceLaboCinematique !== undefined) return <LaboCinematiqueBloc source={sourceLaboCinematique} />;

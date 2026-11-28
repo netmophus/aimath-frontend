@@ -151,6 +151,7 @@ export function PlanSvg({
   pas,
   unite,
   etiquettesIntelligentes = false,
+  largeurMax = "max-w-[40rem]",
 }: {
   bornes: Bornes;
   points: PointPlan[];
@@ -165,6 +166,8 @@ export function PlanSvg({
   unite?: number;
   /** Étiquettes ancrées à gauche du point près du bord droit, et sous le point près du bord haut : jamais coupées. Désactivé par défaut. */
   etiquettesIntelligentes?: boolean;
+  /** Classe Tailwind de largeur maximale du repère (40 rem par défaut ; les laboratoires qui veulent un grand repère en passent une plus large). */
+  largeurMax?: string;
 }) {
   const U = unite ?? U_DEFAUT;
   const { xmin, xmax, ymin, ymax } = bornes;
@@ -233,7 +236,7 @@ export function PlanSvg({
       viewBox={`0 0 ${W} ${H}`}
       role="group"
       aria-label={etiquette}
-      className="mx-auto block h-auto w-full max-w-[40rem] select-none rounded-xl border border-fh-sable bg-white"
+      className={`mx-auto block h-auto w-full ${largeurMax} select-none rounded-xl border border-fh-sable bg-white`}
     >
       {xs.map((x) => (
         <line key={`gx${x}`} x1={X(x)} y1={0} x2={X(x)} y2={H} stroke="#e8edf5" strokeWidth={1} />

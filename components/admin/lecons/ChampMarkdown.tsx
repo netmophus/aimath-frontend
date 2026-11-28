@@ -6,6 +6,7 @@ import RenduMarkdown from "@/components/RenduMarkdown";
 import Toast from "@/components/admin/Toast";
 import SelecteurTermeModal from "./SelecteurTermeModal";
 import { SQUELETTE_LABO_COMPLEXES, contientLaboComplexes } from "@/lib/laboComplexes";
+import { SQUELETTE_LABO_SIMILITUDES, contientLaboSimilitudes } from "@/lib/laboSimilitudes";
 import { SQUELETTE_LABO_MOIVRE, contientLaboMoivre } from "@/lib/laboMoivre";
 import { SQUELETTE_LABO_EQUATIONS, contientLaboEquations } from "@/lib/laboEquations";
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
@@ -41,6 +42,8 @@ interface ChampMarkdownProps {
   avecInsertionLaboPremiers?: boolean;
   /** Affiche "+ Insérer le labo Nombres complexes" : insère un bloc ```complexes (voir docs/syntaxe-complexes.md), sans doublon. */
   avecInsertionLaboComplexes?: boolean;
+  /** Affiche "+ Insérer le labo Similitudes" : insère un bloc ```similitudes (voir docs/syntaxe-similitudes.md), sans doublon. */
+  avecInsertionLaboSimilitudes?: boolean;
   /** Affiche "+ Insérer le labo Moivre" : insère un bloc ```labo-moivre (Moivre, Euler, racines n-ièmes ; voir docs/syntaxe-labo-moivre.md). */
   avecInsertionLaboMoivre?: boolean;
   /** Affiche "+ Insérer le labo Équations complexes" : insère un bloc ```labo-equations-complexes (voir docs/syntaxe-labo-equations-complexes.md). */
@@ -233,6 +236,7 @@ export default function ChampMarkdown({
   avecInsertionLaboPgcd = false,
   avecInsertionLaboPremiers = false,
   avecInsertionLaboComplexes = false,
+  avecInsertionLaboSimilitudes = false,
   avecInsertionLaboMoivre = false,
   avecInsertionLaboEquations = false,
   avecInsertionLaboCinematique = false,
@@ -279,6 +283,7 @@ export default function ChampMarkdown({
         avecInsertionLaboPgcd ||
         avecInsertionLaboPremiers ||
         avecInsertionLaboComplexes ||
+        avecInsertionLaboSimilitudes ||
         avecInsertionLaboMoivre ||
         avecInsertionLaboEquations ||
         avecInsertionLaboCinematique ||
@@ -373,6 +378,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Nombres complexes
+              </button>
+            )}
+            {avecInsertionLaboSimilitudes && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboSimilitudes(valeur)) {
+                    setMessageToast("Le laboratoire Similitudes est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_SIMILITUDES, "Laboratoire Similitudes inséré — choisis les onglets proposés et celui de l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif des similitudes planes directes (quatre simulations)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Similitudes
               </button>
             )}
             {avecInsertionLaboMoivre && (

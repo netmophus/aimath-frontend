@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { IconRefresh } from "@tabler/icons-react";
 
 import {
@@ -28,6 +28,7 @@ import {
 } from "@/lib/complexes";
 import { brut } from "@/lib/complexesAffichage";
 import { lireComplexe, lireReel, reponseEgale, texAngle, texComplexe, texDegres, texNombre, texReel } from "@/lib/complexesTex";
+import SaisiePoint from "./SaisiePoint";
 import { Arc, Bouton, COULEURS, Conclusion, DefiBloc, Fleche, Intro, Message, Pastille, PlanSvg, QuestionChoix, QuestionTexte, Tex, Valeur, Zone, type Outils, type PointPlan } from "./ui";
 
 type Mode = "distances" | "angles" | "alignement" | "orthogonalite" | "triangle" | "cocyclicite";
@@ -90,78 +91,6 @@ const INSTANCES: Array<{ A: Cx; B: Cx; C: Cx; D: Cx }> = [
   { A: cx(1, 1), B: cx(2, 3), C: cx(4, 7), D: cx(0, 0) },
   { A: cx(-1, 0), B: cx(1, 0), C: cx(0, 1), D: cx(0, -1) },
 ];
-
-// --- Saisie précise d'un nombre (partie réelle ou imaginaire d'une affixe) -------------------------------------------
-
-const fmt = (v: number) => String(Number(v.toFixed(3))).replace(".", ",");
-const FORME_NOMBRE = /^[+-]?(\d+([.,]\d*)?|[.,]\d+)$/;
-
-/**
- * Champ numérique : virgule ou point décimal acceptés, valeur bornée au repère. Une saisie vide ou illisible n'est jamais
- * appliquée : à la sortie du champ l'ancienne valeur est conservée et un message l'explique.
- */
-function ChampNombre({ nom, partie, valeur, onValider }: { nom: string; partie: "réelle" | "imaginaire"; valeur: number; onValider: (v: number) => void }) {
-  const id = useId();
-  const [tampon, setTampon] = useState<string | null>(null);
-  const [note, setNote] = useState<string | null>(null);
-  const affiche = tampon ?? fmt(valeur);
-  const invalide = tampon !== null && tampon.trim() !== "" && !FORME_NOMBRE.test(tampon.trim());
-  return (
-    <div className="flex min-w-0 flex-col gap-0.5">
-      <label htmlFor={id} className="flex items-center gap-1.5 text-xs font-semibold text-fh-ardoise/80">
-        <span aria-hidden="true">{partie === "réelle" ? "Re" : "Im"}</span>
-        <span className="sr-only">
-          Point {nom}, partie {partie}
-        </span>
-        <input
-          id={id}
-          type="text"
-          inputMode="decimal"
-          autoComplete="off"
-          spellCheck={false}
-          value={affiche}
-          aria-invalid={invalide}
-          onFocus={() => setNote(null)}
-          onChange={(e) => {
-            const t = e.target.value;
-            setTampon(t);
-            setNote(null);
-            const s = t.trim();
-            if (!FORME_NOMBRE.test(s)) return;
-            const v = Number(s.replace(",", "."));
-            if (!Number.isFinite(v)) return;
-            const borne = Math.min(LIM, Math.max(-LIM, v));
-            if (borne !== v) setNote(`Ramené à ${fmt(borne)} : le repère va de −${LIM} à ${LIM}.`);
-            onValider(Number(borne.toFixed(6)));
-          }}
-          onBlur={() => {
-            const s = (tampon ?? "").trim();
-            if (tampon !== null && !FORME_NOMBRE.test(s)) setNote(`Valeur non valide : « ${tampon} ». L'ancienne valeur est conservée.`);
-            setTampon(null);
-          }}
-          className={`min-h-11 w-[4.5rem] rounded-lg border bg-white px-2 text-center text-base text-fh-bleu outline-none focus:border-fh-bleu-vif focus:ring-2 focus:ring-fh-bleu-vif/20 ${invalide ? "border-red-400" : "border-fh-sable"}`}
-        />
-      </label>
-      {note && (
-        <span role="status" className="text-xs text-orange-700">
-          {note}
-        </span>
-      )}
-    </div>
-  );
-}
-
-function SaisiePoint({ nom, z, couleur, onChange }: { nom: string; z: Cx; couleur: string; onChange: (z: Cx) => void }) {
-  return (
-    <div role="group" aria-label={`Affixe du point ${nom}`} className="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-1 rounded-lg border border-fh-sable bg-white px-3 py-2">
-      <span className="mt-2.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: couleur }} aria-hidden="true">
-        {nom}
-      </span>
-      <ChampNombre nom={nom} partie="réelle" valeur={z.re} onValider={(v) => onChange(cx(v, z.im))} />
-      <ChampNombre nom={nom} partie="imaginaire" valeur={z.im} onValider={(v) => onChange(cx(z.re, v))} />
-    </div>
-  );
-}
 
 // --- Éléments de dessin ----------------------------------------------------------------------------------------------
 
@@ -594,10 +523,10 @@ export default function SimGeometrie({ exemple }: { exemple?: string } = {}) {
 
           <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:items-start sm:[&>p]:col-span-2">
             <p className="text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Affixes (tape une valeur précise, de −{LIM} à {LIM})</p>
-            <SaisiePoint nom="A" z={A} couleur={COULEURS.z} onChange={setA} />
-            <SaisiePoint nom="B" z={B} couleur={COULEURS.w} onChange={setB} />
-            <SaisiePoint nom="C" z={C} couleur={COULEURS.resultat} onChange={setC} />
-            {mode === "cocyclicite" && <SaisiePoint nom="D" z={D} couleur={COULEURS.conjugue} onChange={setD} />}
+            <SaisiePoint lim={LIM} nom="A" z={A} couleur={COULEURS.z} onChange={setA} />
+            <SaisiePoint lim={LIM} nom="B" z={B} couleur={COULEURS.w} onChange={setB} />
+            <SaisiePoint lim={LIM} nom="C" z={C} couleur={COULEURS.resultat} onChange={setC} />
+            {mode === "cocyclicite" && <SaisiePoint lim={LIM} nom="D" z={D} couleur={COULEURS.conjugue} onChange={setD} />}
 
             <div className="flex min-w-0 flex-col gap-2 sm:col-span-2" aria-live="polite">
               <Valeur etiquette="Affixes">
