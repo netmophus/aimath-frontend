@@ -2156,18 +2156,9 @@ const PROGRAMME_PHYSIQUE_TLE_D: ProgrammeMatiereStatique = {
       volumeHoraire: 10,
       chapitres: [
         {
-          titre: "Effet photoélectrique",
+          titre: "Radioactivité",
           description:
-            "Effet photoélectrique, quantum d'énergie, photon. Relation d'Einstein, travail d'extraction, cellule photoélectrique.",
-        },
-        {
-          titre: "Noyau atomique",
-          description: "Constitution du noyau, énergie de liaison, défaut de masse (E = mc²), stabilité des noyaux.",
-        },
-        {
-          titre: "Réactions nucléaires",
-          description:
-            "Radioactivité (α, β, γ), lois de conservation, décroissance et période. Fission et fusion nucléaires, applications et dangers.",
+            "Définition de la radioactivité. Types de désintégration : α, β⁻, β⁺ et γ, lois de conservation. Loi de décroissance radioactive, période (demi-vie), activité. Applications.",
         },
       ],
     },

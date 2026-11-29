@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // TEST NGROK (réversible) : évite un aller-retour de redirection inutile
-  // (même origine, donc sans casse) entre /api/xxx/ et /api/xxx avant que
-  // app/api/[...chemin]/route.ts ne relaie vers Django. Ce relais construit
-  // de toute façon lui-même l'URL cible avec son propre slash final — voir
-  // ce fichier pour pourquoi un simple rewrites() ne suffisait pas.
+  // Pas de rewrites() ni de proxy ici : le relais /api/* vers Django est le
+  // route handler app/api/[...chemin]/route.ts (il reconstruit lui-même l'URL
+  // cible avec son slash final, ce qu'un rewrites() vers une URL externe
+  // retirait). Cette option évite un aller-retour de redirection inutile
+  // (même origine, donc sans casse) entre /api/xxx/ et /api/xxx avant ce relais.
   skipTrailingSlashRedirect: true,
 
   // sw.js ne doit JAMAIS être servi depuis le cache HTTP du navigateur :
