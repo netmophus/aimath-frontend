@@ -2180,7 +2180,7 @@ const PROGRAMME_CHIMIE_TLE_D: ProgrammeMatiereStatique = {
             "Autoprotolyse de l'eau, produit ionique Ke, notion de pH. Solutions acides, basiques et neutres. Mesure du pH.",
         },
         {
-          titre: "Solutions aqueuses d'acides et de bases",
+          titre: "Solutions aqueuses d'acide chlorhydrique et d'hydroxyde de sodium",
           description:
             "Acides forts et faibles, bases fortes et faibles. Calcul de pH, coefficient d'ionisation, constante d'acidité Ka et pKa.",
         },
@@ -2219,7 +2219,7 @@ const PROGRAMME_CHIMIE_TLE_D: ProgrammeMatiereStatique = {
             "Amines : structure, nomenclature, classes (primaire, secondaire, tertiaire). Caractère basique et réactions.",
         },
         {
-          titre: "Acides aminés",
+          titre: "Acides α-aminés",
           description:
             "Acides α-aminés : structure, propriétés (caractère amphotère, zwitterion), chiralité. Liaison peptidique et introduction aux protéines.",
         },
@@ -2243,7 +2243,7 @@ const PROGRAMME_SVT_TLE_D: ProgrammeMatiereStatique = {
             "Localisation de l'information génétique (noyau, chromosomes). Notion de gène, de génome. Mise en évidence du rôle du noyau (expériences de transplantation nucléaire).",
         },
         {
-          titre: "Nature chimique et structure de l'ADN",
+          titre: "Nature chimique et structure de l'information génétique : la molécule d'ADN",
           description:
             "Structure de la molécule d'ADN (double hélice, nucléotides, bases azotées, complémentarité). Universalité de la molécule. Le code génétique.",
         },
@@ -2254,12 +2254,12 @@ const PROGRAMME_SVT_TLE_D: ProgrammeMatiereStatique = {
       volumeHoraire: 10,
       chapitres: [
         {
-          titre: "La reproduction conforme (mitose)",
+          titre: "La reproduction conforme",
           description:
             "Réplication de l'ADN (semi-conservative). Mitose : étapes, conservation du caryotype. Reproduction conforme de la cellule.",
         },
         {
-          titre: "Notion de cycle cellulaire",
+          titre: "Notion de cycle cellulaire et évolution de la quantité d'ADN au cours du cycle",
           description:
             "Cycle cellulaire : interphase (G1, S, G2) et mitose. Variation de la quantité d'ADN au cours du cycle. Régulation du cycle.",
         },
@@ -2275,7 +2275,7 @@ const PROGRAMME_SVT_TLE_D: ProgrammeMatiereStatique = {
             "Structure et diversité des protéines (acides aminés, structures primaire à quaternaire). Relation entre protéines et caractères de l'organisme.",
         },
         {
-          titre: "Mécanismes de l'expression génétique",
+          titre: "Mécanismes d'expression des gènes : la synthèse des protéines",
           description:
             "Transcription (ADN → ARN messager) et traduction (ARN → protéine). Code génétique, rôle des ARN de transfert et des ribosomes. Relation gène-protéine-caractère.",
         },
@@ -2286,7 +2286,7 @@ const PROGRAMME_SVT_TLE_D: ProgrammeMatiereStatique = {
       volumeHoraire: 24,
       chapitres: [
         {
-          titre: "Reproduction sexuée et méiose",
+          titre: "Reproduction sexuée",
           description:
             "Méiose : étapes, réduction chromatique, formation des gamètes. Fécondation et rétablissement de la diploïdie. Stabilité du caryotype de l'espèce.",
         },
@@ -2302,12 +2302,12 @@ const PROGRAMME_SVT_TLE_D: ProgrammeMatiereStatique = {
       volumeHoraire: 10,
       chapitres: [
         {
-          titre: "Transmission des caractères héréditaires",
+          titre: "Transmission des caractères héréditaires chez l'Homme",
           description:
             "Lois de Mendel, monohybridisme et dihybridisme. Transmission autosomale et liée au sexe. Cartes factorielles, arbres généalogiques.",
         },
         {
-          titre: "Anomalies génétiques",
+          titre: "Anomalies chromosomiques",
           description:
             "Mutations géniques et chromosomiques. Maladies héréditaires (drépanocytose, hémophilie, daltonisme) et anomalies du caryotype (trisomie 21). Conseil génétique.",
         },
@@ -2360,7 +2360,7 @@ const PROGRAMME_SVT_TLE_D: ProgrammeMatiereStatique = {
       volumeHoraire: 4,
       chapitres: [
         {
-          titre: "Les méthodes contraceptives et la stérilité",
+          titre: "Méthodes contraceptives et stérilité",
           description:
             "Méthodes contraceptives (naturelles, mécaniques, chimiques), mode d'action des pilules. Causes de stérilité chez l'homme et la femme, procréation médicalement assistée.",
         },
@@ -2380,7 +2380,7 @@ const PROGRAMME_SVT_TLE_D: ProgrammeMatiereStatique = {
             "Immunité non spécifique (inflammation, phagocytose) et spécifique. Réponse humorale (anticorps, lymphocytes B) et cellulaire (lymphocytes T). Mémoire immunitaire, vaccination.",
         },
         {
-          titre: "Le dysfonctionnement du système immunitaire : le SIDA",
+          titre: "Le dysfonctionnement du système immunitaire : cas du VIH/SIDA",
           description:
             "Le VIH et son action sur les lymphocytes T4. Phases de l'infection, séropositivité et SIDA. Effondrement des défenses immunitaires, prévention.",
         },
