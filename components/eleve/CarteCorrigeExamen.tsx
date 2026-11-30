@@ -36,9 +36,9 @@ export default function CarteCorrigeExamen({ contenu, onTermeClick }: CarteCorri
         >
           <IconCircleCheck size={26} stroke={1.9} />
         </span>
-        <p className="text-lg font-extrabold sm:text-xl" style={{ color: NAVY }}>
+        <h3 className="text-lg font-extrabold sm:text-xl" style={{ color: NAVY }}>
           Corrigé
-        </p>
+        </h3>
       </div>
 
       <div className="px-4 py-4 sm:px-6 sm:py-5">

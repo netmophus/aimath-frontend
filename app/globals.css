@@ -52,9 +52,41 @@ body {
   margin-top: 0.75em;
   margin-bottom: 0.35em;
 }
-.rendu-markdown h1 { font-size: 1.25em; }
-.rendu-markdown h2 { font-size: 1.125em; }
-.rendu-markdown h3 { font-size: 1em; }
+.rendu-markdown h1 { font-size: 1.4em; }
+.rendu-markdown h2 { font-size: 1.25em; }
+.rendu-markdown h3 { font-size: 1.125em; }
+/* Sous-sections du cours (A., B., C. ; a), b) ; subdivisions) : la hiérarchie repose sur la graisse,
+   la couleur et l'espacement, sans fond, bordure ni trait. Le préréglage Tailwind les réduisait
+   auparavant à du texte courant (font: inherit). */
+.rendu-markdown h4 {
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-fh-bleu);
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+}
+.rendu-markdown h5 {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-fh-ardoise);
+  margin-top: 0.8em;
+  margin-bottom: 0.35em;
+}
+.rendu-markdown h6 {
+  font-size: 0.95em;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--color-fh-ardoise) 82%, white);
+  margin-top: 0.7em;
+  margin-bottom: 0.3em;
+}
+/* Un titre en tête de bloc (début de carte) ne laisse pas de vide au-dessus. */
+.rendu-markdown > h4:first-child,
+.rendu-markdown > h5:first-child,
+.rendu-markdown > h6:first-child { margin-top: 0; }
 .rendu-markdown p { margin-bottom: 0.6em; line-height: 1.7; }
 /* Court texte Markdown inséré dans une phrase (titre d'étape, question…) : son paragraphe reste en ligne. */
 .rendu-markdown.rendu-en-ligne p { display: inline; margin-bottom: 0; text-align: left; hyphens: manual; }

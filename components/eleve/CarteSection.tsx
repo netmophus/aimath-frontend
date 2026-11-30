@@ -26,13 +26,8 @@ const MOTIF_NUMERO = /^(\d+\.\d+)\s+(.*)$/;
  * puis le contenu Markdown (formules, glossaire [[...]], listes… tout ce que RenduMarkdown
  * gère déjà, sans rien y changer).
  *
- * Le titre lui-même passe TOUJOURS par RenduMarkdown (pas un <h3> texte
- * brut) : des titres réels embarquent de l'italique/gras Markdown (ex.
- * "Et le logarithme *népérien*, alors ?") ou une formule (ex.
- * "Démonstration 1 — ... $\ln(ab)=\ln a+\ln b$") — un texte brut les
- * afficherait cassés (astérisques/dollars littéraux). Compromis assumé :
- * pas de vrai <h3> sémantique (RenduMarkdown ne rend qu'un <div>/<p>), pour
- * ne jamais afficher de syntaxe Markdown non interprétée dans un titre.
+ * Le titre passe TOUJOURS par RenduMarkdown (italique/gras ou formule possibles dans un titre) ;
+ * l'en-tête porte role="heading" aria-level=3 pour que les lecteurs d'écran le traitent comme un titre.
  */
 export default function CarteSection({
   titre,
@@ -50,17 +45,22 @@ export default function CarteSection({
       className="overflow-hidden rounded-3xl border-2 bg-white shadow-[0_6px_24px_-10px_rgba(16,42,102,0.18)]"
       style={{ borderColor: melange(couleur, 35) }}
     >
+      {/* En-tête = vrai titre (role="heading", niveau 3 : un <h3> ne peut pas contenir le <div> de
+          RenduMarkdown). Son nom accessible est « 1.1 Rappel… » : le numéro n'est plus masqué. */}
       <div
+        role="heading"
+        aria-level={3}
         className="flex items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4"
         style={{ backgroundColor: melange(couleur, 9) }}
       >
         <span
-          aria-hidden="true"
+          aria-hidden={numero ? undefined : true}
           className="flex h-11 min-w-11 shrink-0 items-center justify-center rounded-2xl px-2 text-sm font-extrabold text-white sm:h-12 sm:min-w-12 sm:text-base"
           style={{ backgroundColor: couleur }}
         >
-          {numero ?? <Icone size={24} stroke={1.9} />}
+          {numero ?? <Icone size={24} stroke={1.9} aria-hidden="true" />}
         </span>
+        {numero && <span className="sr-only"> </span>}
         <RenduMarkdown
           contenu={resteDuTitre}
           onTermeClick={onTermeClick}
