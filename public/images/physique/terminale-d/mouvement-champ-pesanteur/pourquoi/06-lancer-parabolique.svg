@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="365" viewBox="0 0 360 365" role="img" aria-labelledby="titre description">
+<title id="titre">Figure 6. Lire un lancer parabolique</title><desc id="description">La flèche vaut 2,45 m et la portée 11,2 m. La vitesse est tangente, l’accélération est dirigée vers le bas.</desc>
+<style>text{font-family:Segoe UI, Arial, sans-serif}</style>
+<rect x="0" y="0" width="360" height="365" rx="0" fill="#F2F7FC" stroke="none"/>
+<rect x="10" y="10" width="340" height="345" rx="16" fill="white" stroke="#C7D8E8"/>
+<rect x="23" y="22" width="28" height="26" rx="8" fill="#172B46" stroke="none"/>
+<text x="37" y="39.42" text-anchor="middle" font-size="13" font-weight="700" fill="white">6</text>
+<text x="61" y="39.78" text-anchor="start" font-size="17" font-weight="700" fill="#172B46">Lire un lancer parabolique</text>
+<text x="24" y="71.46" text-anchor="start" font-size="11" font-weight="400" fill="#445870">Départ et retour à la même hauteur • sans air</text>
+<polyline points="48.00000,259.00000 326.00000,259.00000" fill="none" stroke="#445870" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 48 259 Q 182.4 14 316.8 259" fill="none" stroke="#175DB0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="81.6" cy="205.40625" r="4" fill="#175DB0" stroke="none"/>
+<polyline points="81.60000,205.40625 113.60000,161.65625" fill="none" stroke="#10704C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="113.60000,161.65625 112.26762,168.52828 107.45453,165.00785" fill="#10704C"/>
+<polyline points="81.60000,208.40625 81.60000,241.40625" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="81.60000,241.40625 78.61842,235.07299 84.58158,235.07299" fill="#7435A0"/>
+<circle cx="182.39999999999998" cy="136.5" r="4" fill="#175DB0" stroke="none"/>
+<polyline points="182.40000,136.50000 214.40000,136.50000" fill="none" stroke="#10704C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="214.40000,136.50000 208.06674,139.48158 208.06674,133.51842" fill="#10704C"/>
+<polyline points="182.40000,139.50000 182.40000,172.50000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="182.40000,172.50000 179.41842,166.16674 185.38158,166.16674" fill="#7435A0"/>
+<text x="218.39999999999998" y="136.68" text-anchor="start" font-size="13" font-weight="700" fill="#10704C">v</text>
+<text x="189.39999999999998" y="169.68" text-anchor="start" font-size="13" font-weight="700" fill="#7435A0">a</text>
+<circle cx="283.20000000000005" cy="205.40625" r="4" fill="#175DB0" stroke="none"/>
+<polyline points="283.20000,205.40625 315.20000,249.15625" fill="none" stroke="#10704C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="315.20000,249.15625 309.05453,245.80465 313.86762,242.28422" fill="#10704C"/>
+<polyline points="283.20000,208.40625 283.20000,241.40625" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="283.20000,241.40625 280.21842,235.07299 286.18158,235.07299" fill="#7435A0"/>
+<polyline points="48.00000,136.50000 182.40000,136.50000" fill="none" stroke="#A64A13" stroke-dasharray="5 4"/>
+<polyline points="40.00000,257.00000 40.00000,136.50000" fill="none" stroke="#A64A13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="40.00000,136.50000 42.98158,142.83326 37.01842,142.83326" fill="#A64A13"/>
+<text x="55" y="126.82" text-anchor="start" font-size="12" font-weight="700" fill="#A64A13">Flèche : 2,45 m</text>
+<polyline points="48.00000,257.00000 48.00000,291.00000" fill="none" stroke="#445870" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="48" cy="259" r="4" fill="#175DB0" stroke="none"/>
+<polyline points="316.80000,257.00000 316.80000,291.00000" fill="none" stroke="#445870" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="316.79999999999995" cy="259" r="4" fill="#175DB0" stroke="none"/>
+<polyline points="181.00000,285.00000 48.00000,285.00000" fill="none" stroke="#A64A13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="48.00000,285.00000 54.33326,282.01842 54.33326,287.98158" fill="#A64A13"/>
+<polyline points="181.00000,285.00000 316.80000,285.00000" fill="none" stroke="#A64A13" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="316.80000,285.00000 310.46674,287.98158 310.46674,282.01842" fill="#A64A13"/>
+<text x="182" y="308.42" text-anchor="middle" font-size="13" font-weight="700" fill="#A64A13">Portée : 11,2 m</text>
+<text x="23" y="337.46" text-anchor="start" font-size="11" font-weight="400" fill="#172B46">Au sommet : v horizontale, a vers le bas.</text>
+</svg>

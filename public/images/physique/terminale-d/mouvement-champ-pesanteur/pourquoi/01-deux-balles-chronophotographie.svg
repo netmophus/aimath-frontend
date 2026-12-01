@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="345" viewBox="0 0 360 345" role="img" aria-labelledby="titre description">
+<title id="titre">Figure 1. Deux balles, une même chute</title><desc id="description">Les deux balles sont à la même hauteur à chacune des cinq dates et touchent le même sol simultanément.</desc>
+<style>text{font-family:Segoe UI, Arial, sans-serif}</style>
+<rect x="0" y="0" width="360" height="345" rx="0" fill="#F2F7FC" stroke="none"/>
+<rect x="10" y="10" width="340" height="325" rx="16" fill="white" stroke="#C7D8E8"/>
+<rect x="23" y="22" width="28" height="26" rx="8" fill="#172B46" stroke="none"/>
+<text x="37" y="39.42" text-anchor="middle" font-size="13" font-weight="700" fill="white">1</text>
+<text x="61" y="39.78" text-anchor="start" font-size="17" font-weight="700" fill="#172B46">Deux balles, une même chute</text>
+<text x="24" y="71.46" text-anchor="start" font-size="11" font-weight="400" fill="#445870">A lâchée  •  B lancée horizontalement</text>
+<polyline points="52.00000,115.00000 296.00000,115.00000" fill="none" stroke="#C7D8E8" stroke-dasharray="5 4"/>
+<text x="319" y="118.4" text-anchor="end" font-size="10" font-weight="400" fill="#445870">0,00</text>
+<polyline points="52.00000,126.03625 296.00000,126.03625" fill="none" stroke="#C7D8E8" stroke-dasharray="5 4"/>
+<text x="319" y="129.43625" text-anchor="end" font-size="10" font-weight="400" fill="#445870">0,15</text>
+<polyline points="52.00000,159.14500 296.00000,159.14500" fill="none" stroke="#C7D8E8" stroke-dasharray="5 4"/>
+<text x="319" y="162.54500000000002" text-anchor="end" font-size="10" font-weight="400" fill="#445870">0,30</text>
+<polyline points="52.00000,214.32625 296.00000,214.32625" fill="none" stroke="#C7D8E8" stroke-dasharray="5 4"/>
+<text x="319" y="217.72624999999996" text-anchor="end" font-size="10" font-weight="400" fill="#445870">0,45</text>
+<polyline points="52.00000,291.58000 296.00000,291.58000" fill="none" stroke="#C7D8E8" stroke-dasharray="5 4"/>
+<text x="319" y="294.98" text-anchor="end" font-size="10" font-weight="400" fill="#445870">0,60</text>
+<polyline points="81.00000,115.00000 81.00000,291.58000" fill="none" stroke="#175DB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="126.00000,115.00000 127.50000,115.01766 129.00000,115.07063 130.50000,115.15892 132.00000,115.28253 133.50000,115.44145 135.00000,115.63569 136.50000,115.86524 138.00000,116.13011 139.50000,116.43030 141.00000,116.76580 142.50000,117.13662 144.00000,117.54275 145.50000,117.98420 147.00000,118.46097 148.50000,118.97305 150.00000,119.52045 151.50000,120.10316 153.00000,120.72119 154.50000,121.37454 156.00000,122.06320 157.50000,122.78718 159.00000,123.54647 160.50000,124.34108 162.00000,125.17101 163.50000,126.03625 165.00000,126.93681 166.50000,127.87268 168.00000,128.84387 169.50000,129.85038 171.00000,130.89220 172.50000,131.96934 174.00000,133.08179 175.50000,134.22956 177.00000,135.41265 178.50000,136.63105 180.00000,137.88477 181.50000,139.17380 183.00000,140.49815 184.50000,141.85782 186.00000,143.25280 187.50000,144.68310 189.00000,146.14871 190.50000,147.64964 192.00000,149.18589 193.50000,150.75745 195.00000,152.36433 196.50000,154.00652 198.00000,155.68403 199.50000,157.39686 201.00000,159.14500 202.50000,160.92846 204.00000,162.74723 205.50000,164.60132 207.00000,166.49073 208.50000,168.41545 210.00000,170.37549 211.50000,172.37084 213.00000,174.40151 214.50000,176.46750 216.00000,178.56880 217.50000,180.70542 219.00000,182.87735 220.50000,185.08460 222.00000,187.32717 223.50000,189.60505 225.00000,191.91825 226.50000,194.26676 228.00000,196.65059 229.50000,199.06974 231.00000,201.52420 232.50000,204.01398 234.00000,206.53907 235.50000,209.09948 237.00000,211.69521 238.50000,214.32625 240.00000,216.99261 241.50000,219.69428 243.00000,222.43127 244.50000,225.20358 246.00000,228.01120 247.50000,230.85414 249.00000,233.73239 250.50000,236.64596 252.00000,239.59485 253.50000,242.57905 255.00000,245.59857 256.50000,248.65340 258.00000,251.74355 259.50000,254.86902 261.00000,258.02980 262.50000,261.22590 264.00000,264.45731 265.50000,267.72404 267.00000,271.02609 268.50000,274.36345 270.00000,277.73613 271.50000,281.14412 273.00000,284.58743 274.50000,288.06606 276.00000,291.58000" fill="none" stroke="#175DB0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="81" cy="115.0" r="4" fill="#175DB0" stroke="none"/>
+<rect x="123.0" y="112.0" width="6.0" height="6.0" rx="0" fill="white" stroke="#175DB0"/>
+<circle cx="81" cy="126.03625" r="4" fill="#175DB0" stroke="none"/>
+<rect x="160.5" y="123.03625" width="6.0" height="6.0" rx="0" fill="white" stroke="#175DB0"/>
+<circle cx="81" cy="159.145" r="4" fill="#175DB0" stroke="none"/>
+<rect x="198.0" y="156.145" width="6.0" height="6.0" rx="0" fill="white" stroke="#175DB0"/>
+<circle cx="81" cy="214.32624999999996" r="4" fill="#175DB0" stroke="none"/>
+<rect x="235.5" y="211.32624999999996" width="6.0" height="6.0" rx="0" fill="white" stroke="#175DB0"/>
+<circle cx="81" cy="291.58000000000004" r="4" fill="#175DB0" stroke="none"/>
+<rect x="273.0" y="288.58000000000004" width="6.0" height="6.0" rx="0" fill="white" stroke="#175DB0"/>
+<text x="81" y="103.08" text-anchor="middle" font-size="12" font-weight="700" fill="#175DB0">A</text>
+<text x="126" y="103.08" text-anchor="middle" font-size="12" font-weight="700" fill="#175DB0">B</text>
+<text x="323" y="102.74" text-anchor="end" font-size="11" font-weight="400" fill="#445870">t (s)</text>
+<polyline points="48.00000,291.58000 293.00000,291.58000" fill="none" stroke="#172B46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="25" y="321.32" text-anchor="start" font-size="12" font-weight="700" fill="#172B46">Sol commun   •   hauteur de départ ≈ 1,77 m</text>
+</svg>

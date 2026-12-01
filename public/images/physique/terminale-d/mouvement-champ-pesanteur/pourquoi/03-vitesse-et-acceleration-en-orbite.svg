@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="0 0 360 320" role="img" aria-labelledby="titre description">
+<title id="titre">Figure 3. Une trajectoire qui tourne</title><desc id="description">À deux positions du satellite, la vitesse est tangente au cercle et l’accélération est dirigée vers le centre.</desc>
+<style>text{font-family:Segoe UI, Arial, sans-serif}</style>
+<rect x="0" y="0" width="360" height="320" rx="0" fill="#F2F7FC" stroke="none"/>
+<rect x="10" y="10" width="340" height="300" rx="16" fill="white" stroke="#C7D8E8"/>
+<rect x="23" y="22" width="28" height="26" rx="8" fill="#172B46" stroke="none"/>
+<text x="37" y="39.42" text-anchor="middle" font-size="13" font-weight="700" fill="white">3</text>
+<text x="61" y="39.78" text-anchor="start" font-size="17" font-weight="700" fill="#172B46">Une trajectoire qui tourne</text>
+<text x="24" y="71.46" text-anchor="start" font-size="11" font-weight="400" fill="#445870">Orbite circulaire idéale • non à l’échelle</text>
+<circle cx="166" cy="193" r="88" fill="#F3F8FE" stroke="#175DB0"/>
+<circle cx="166" cy="193" r="46" fill="#DDEBFA" stroke="#175DB0"/>
+<circle cx="166" cy="193" r="3" fill="#172B46" stroke="none"/>
+<text x="166" y="211.42" text-anchor="middle" font-size="13" font-weight="700" fill="#172B46">Terre</text>
+<circle cx="166" cy="105" r="5" fill="#175DB0" stroke="none"/>
+<polyline points="166.00000,105.00000 215.00000,105.00000" fill="none" stroke="#10704C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="215.00000,105.00000 208.66674,107.98158 208.66674,102.01842" fill="#10704C"/>
+<polyline points="166.00000,105.00000 166.00000,138.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="166.00000,138.00000 163.01842,131.66674 168.98158,131.66674" fill="#7435A0"/>
+<text x="221" y="99.76" text-anchor="middle" font-size="14" font-weight="700" fill="#10704C">v</text>
+<text x="158" y="145.76" text-anchor="middle" font-size="14" font-weight="700" fill="#7435A0">a</text>
+<circle cx="254" cy="193" r="5" fill="#175DB0" stroke="none"/>
+<polyline points="254.00000,193.00000 254.00000,242.00000" fill="none" stroke="#10704C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="254.00000,242.00000 251.01842,235.66674 256.98158,235.66674" fill="#10704C"/>
+<polyline points="254.00000,193.00000 221.00000,193.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="221.00000,193.00000 227.33326,190.01842 227.33326,195.98158" fill="#7435A0"/>
+<text x="261" y="252.76" text-anchor="middle" font-size="14" font-weight="700" fill="#10704C">v</text>
+<text x="218" y="187.76" text-anchor="middle" font-size="14" font-weight="700" fill="#7435A0">a</text>
+<polyline points="217.00000,105.00000 279.00000,105.00000" fill="none" stroke="#445870" stroke-dasharray="5 4"/>
+<text x="24" y="302.32" text-anchor="start" font-size="12" font-weight="700" fill="#172B46">v : tangente à l’orbite    a : vers le centre</text>
+</svg>
