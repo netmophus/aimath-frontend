@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="titre desc"><title id="titre">Troisième loi de Kepler</title><desc id="desc">Autour d’un même astre, plus le rayon est grand, plus T augmente.</desc><defs>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="440" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="416" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="39" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="47.5" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">07</text>
+<text x="80" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Troisième loi de Kepler</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">Autour d’un même astre, plus le rayon est grand, plus T augmente.</text>
+<circle cx="213" cy="230" r="20" fill="#FCD34D" stroke="#C2410C" stroke-width="2"/>
+<text x="213" y="235" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="middle" font-weight="700">M</text>
+<circle cx="213" cy="230" r="48" fill="none" stroke="#2563EB" stroke-width="2"/>
+<line x1="213" y1="230" x2="255.1239629707379" y2="206.98757414699827" stroke="#2563EB" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="255.1239629707379" cy="206.98757414699827" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="264.1239629707379" y="197.98757414699827" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#2563EB" text-anchor="start" font-weight="700">S1</text>
+<circle cx="213" cy="230" r="96" fill="none" stroke="#15803D" stroke-width="2"/>
+<line x1="213" y1="230" x2="306.0155924842219" y2="206.2492199115658" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="306.0155924842219" cy="206.2492199115658" r="5" fill="#15803D" stroke="none" stroke-width="2"/>
+<text x="315.0155924842219" y="197.2492199115658" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#15803D" text-anchor="start" font-weight="700">S2</text>
+<circle cx="213" cy="230" r="144" fill="none" stroke="#7C3AED" stroke-width="2"/>
+<line x1="213" y1="230" x2="348.2696706500226" y2="279.377284273585" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="348.2696706500226" cy="279.377284273585" r="5" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<text x="357.2696706500226" y="270.377284273585" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#7C3AED" text-anchor="start" font-weight="700">S3</text>
+<rect x="389" y="111" width="280" height="239" rx="10" fill="#F4F8FD" stroke="#CBD5E1"/>
+<text x="409" y="143" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172B46" text-anchor="start" font-weight="700">Exemple de rayons relatifs</text>
+<circle cx="412" cy="172" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="427" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#2563EB" text-anchor="start" font-weight="700">r = 1 r₁</text>
+<text x="641" y="178" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172B46" text-anchor="end" font-weight="400">T₁</text>
+<circle cx="412" cy="213" r="5" fill="#15803D" stroke="none" stroke-width="2"/>
+<text x="427" y="219" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#15803D" text-anchor="start" font-weight="700">r = 2 r₁</text>
+<text x="641" y="219" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172B46" text-anchor="end" font-weight="400">2√2 T₁</text>
+<circle cx="412" cy="254" r="5" fill="#7C3AED" stroke="none" stroke-width="2"/>
+<text x="427" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#7C3AED" text-anchor="start" font-weight="700">r = 3 r₁</text>
+<text x="641" y="260" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172B46" text-anchor="end" font-weight="400">3√3 T₁</text>
+<line x1="408" y1="291" x2="650" y2="291" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round"/>
+<text x="529" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#172B46" text-anchor="middle" font-weight="700">T²/r³ = constante</text>
+<text x="360" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">Orbites schématiques ; même astre central et hypothèses de Kepler.</text>
+</svg>

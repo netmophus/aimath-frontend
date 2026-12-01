@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="414" viewBox="0 0 720 414" role="img" aria-labelledby="title desc">
+<title id="title">Attraction gravitationnelle entre deux corps</title>
+<desc id="desc">Deux masses A et B distantes de d. La force exercée par B sur A est orientée vers B, celle de A sur B vers A. Les deux forces ont la même norme. Le vecteur unitaire u est orienté de A vers B.</desc>
+<defs>
+  <marker id="force" markerWidth="10" markerHeight="10" refX="8.4" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#DC2626"/></marker>
+  <marker id="unit" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L11 5.5 L0 11 Z" fill="#2563EB"/></marker>
+  <linearGradient id="ballA" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#DBEAFE"/><stop offset="1" stop-color="#60A5FA"/></linearGradient>
+  <linearGradient id="ballB" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#E0E7FF"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+</defs>
+<rect width="720" height="414" rx="18" fill="#F8FAFC"/>
+<rect x="1" y="1" width="718" height="412" rx="18" fill="none" stroke="#CBD5E1" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#172B46">
+  <text x="360" y="35" text-anchor="middle" font-size="23" font-weight="700">L’attraction gravitationnelle</text>
+  <text x="360" y="60" text-anchor="middle" font-size="16" fill="#475569">Deux corps assimilés à des points matériels</text>
+  <!-- distance between the two centres -->
+  <path d="M154 90V152 M566 90V152" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M154 100H566 M154 92V108 M566 92V108" stroke="#64748B" stroke-width="1.8" fill="none"/>
+  <rect x="318" y="84" width="84" height="28" rx="10" fill="#F8FAFC"/>
+  <text x="360" y="104" text-anchor="middle" font-size="18" font-weight="700">d = AB</text>
+  <!-- line of action and bodies; centres exactly at (154,190),(566,190) -->
+  <path d="M72 190H648" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <circle cx="154" cy="190" r="34" fill="url(#ballA)" stroke="#2563EB" stroke-width="2"/>
+  <circle cx="566" cy="190" r="45" fill="url(#ballB)" stroke="#4F46E5" stroke-width="2"/>
+  <text x="154" y="143" text-anchor="middle" font-size="20" font-weight="700">A</text>
+  <text x="566" y="130" text-anchor="middle" font-size="20" font-weight="700">B</text>
+  <!-- equal length force arrows: 156 px each -->
+  <path d="M154 190H310" stroke="#DC2626" stroke-width="4" marker-end="url(#force)"/>
+  <path d="M566 190H410" stroke="#DC2626" stroke-width="4" marker-end="url(#force)"/>
+  <circle cx="154" cy="190" r="4" fill="#172B46" stroke="white" stroke-width="1"/>
+  <circle cx="566" cy="190" r="4" fill="#172B46" stroke="white" stroke-width="1"/>
+  <g fill="#B91C1C" font-size="23" font-style="italic" font-weight="700">
+    <text x="202" y="169">F</text><text x="218" y="175" font-size="14" font-style="normal">B→A</text>
+    <text x="470" y="169">F</text><text x="486" y="175" font-size="14" font-style="normal">A→B</text>
+  </g>
+  <g stroke="#B91C1C" stroke-width="1.4" fill="none"><path d="M202 147h13l-3-3m3 3-3 3"/><path d="M470 147h13l-3-3m3 3-3 3"/></g>
+  <text x="154" y="251" text-anchor="middle" font-size="17" font-weight="600">Masse m₁</text>
+  <text x="566" y="251" text-anchor="middle" font-size="17" font-weight="600">Masse m₂</text>
+  <text x="360" y="223" text-anchor="middle" font-size="14" fill="#64748B">Droite (AB)</text>
+  <!-- unit vector, translated below AB to prevent overlap -->
+  <path d="M308 281H396" stroke="#2563EB" stroke-width="3" marker-end="url(#unit)"/>
+  <text x="352" y="270" text-anchor="middle" font-size="20" font-style="italic" font-weight="700" fill="#1D4ED8">u</text>
+  <path d="M345 250h13l-3-3m3 3-3 3" stroke="#1D4ED8" stroke-width="1.3" fill="none"/>
+  <text x="360" y="306" text-anchor="middle" font-size="15" fill="#1D4ED8">Vecteur unitaire orienté de A vers B</text>
+  <rect x="33" y="327" width="654" height="60" rx="11" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="360" y="352" text-anchor="middle" font-size="17" font-weight="700" fill="#991B1B">Même direction • Sens opposés • Même intensité</text>
+  <text x="360" y="375" text-anchor="middle" font-size="15" fill="#7F1D1D">Les forces s’appliquent à deux corps différents.</text>
+  <text x="360" y="403" text-anchor="middle" font-size="12" fill="#64748B">Schéma de principe, non à l’échelle</text>
+</g>
+</svg>

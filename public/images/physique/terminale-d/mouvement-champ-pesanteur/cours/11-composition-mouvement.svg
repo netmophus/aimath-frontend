@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="465" viewBox="0 0 720 465" role="img" aria-labelledby="titre desc"><title id="titre">Composition du mouvement parabolique</title><desc id="desc">Positions à intervalles égaux ; modèle sans frottement, g = 10 m/s².</desc><defs>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="465" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="441" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="39" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="47.5" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">11</text>
+<text x="80" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Composition du mouvement parabolique</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">Positions à intervalles égaux ; modèle sans frottement, g = 10 m/s².</text>
+<line x1="70" y1="303" x2="670" y2="303" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="70" y1="303" x2="70" y2="103" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="681" y="308" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">x</text>
+<text x="55" y="104" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">y</text>
+<text x="51" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="start" font-weight="400">O</text>
+<path d="M70.000 303.000 L75.264 297.276 L80.528 291.667 L85.792 286.174 L91.056 280.797 L96.320 275.536 L101.584 270.390 L106.848 265.359 L112.112 260.444 L117.376 255.645 L122.640 250.962 L127.904 246.394 L133.168 241.942 L138.432 237.606 L143.696 233.385 L148.960 229.279 L154.224 225.290 L159.488 221.416 L164.752 217.658 L170.016 214.015 L175.280 210.488 L180.544 207.077 L185.808 203.781 L191.072 200.601 L196.336 197.536 L201.600 194.588 L206.864 191.754 L212.128 189.037 L217.392 186.435 L222.656 183.949 L227.920 181.578 L233.184 179.323 L238.448 177.184 L243.712 175.160 L248.976 173.252 L254.240 171.460 L259.504 169.783 L264.768 168.222 L270.032 166.776 L275.296 165.446 L280.560 164.232 L285.824 163.133 L291.088 162.150 L296.352 161.283 L301.616 160.532 L306.880 159.895 L312.144 159.375 L317.408 158.970 L322.672 158.681 L327.936 158.508 L333.200 158.450 L338.464 158.508 L343.728 158.681 L348.992 158.970 L354.256 159.375 L359.520 159.895 L364.784 160.532 L370.048 161.283 L375.312 162.150 L380.576 163.133 L385.840 164.232 L391.104 165.446 L396.368 166.776 L401.632 168.222 L406.896 169.783 L412.160 171.460 L417.424 173.252 L422.688 175.160 L427.952 177.184 L433.216 179.323 L438.480 181.578 L443.744 183.949 L449.008 186.435 L454.272 189.037 L459.536 191.754 L464.800 194.587 L470.064 197.536 L475.328 200.601 L480.592 203.781 L485.856 207.077 L491.120 210.488 L496.384 214.015 L501.648 217.658 L506.912 221.416 L512.176 225.290 L517.440 229.279 L522.704 233.385 L527.968 237.606 L533.232 241.942 L538.496 246.394 L543.760 250.962 L549.024 255.645 L554.288 260.444 L559.552 265.359 L564.816 270.390 L570.080 275.536 L575.344 280.797 L580.608 286.174 L585.872 291.667 L591.136 297.276 L596.400 303.000" stroke="#2563EB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="70.0" y1="303.0" x2="70.0" y2="303" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="70.0" cy="303.0" r="4.5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="70.0" cy="303" r="3" fill="#2563EB" stroke="none" stroke-width="2"/>
+<line x1="157.73333333333332" y1="222.69444444444446" x2="157.73333333333332" y2="303" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="157.73333333333332" cy="222.69444444444446" r="4.5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="157.73333333333332" cy="303" r="3" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="157.73333333333332" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">1</text>
+<line x1="157.73333333333332" y1="222.69444444444446" x2="210.37333333333333" y2="184.14777777777778" stroke="#15803D" stroke-width="2.7" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="157.73333333333332" y1="222.69444444444446" x2="210.37333333333333" y2="222.69444444444446" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="210.37333333333333" y1="222.69444444444446" x2="210.37333333333333" y2="184.14777777777778" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="157.73333333333332" y1="222.69444444444446" x2="157.73333333333332" y2="254.69444444444446" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<line x1="245.46666666666664" y1="174.51111111111112" x2="245.46666666666664" y2="303" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="245.46666666666664" cy="174.51111111111112" r="4.5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="245.46666666666664" cy="303" r="3" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="245.46666666666664" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">2</text>
+<line x1="333.19999999999993" y1="158.45000000000002" x2="333.19999999999993" y2="303" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="333.19999999999993" cy="158.45000000000002" r="4.5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="333.19999999999993" cy="303" r="3" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="333.19999999999993" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">3</text>
+<line x1="333.19999999999993" y1="158.45000000000002" x2="385.8399999999999" y2="158.45" stroke="#15803D" stroke-width="2.7" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="333.19999999999993" y1="158.45000000000002" x2="385.8399999999999" y2="158.45000000000002" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="385.8399999999999" y1="158.45000000000002" x2="385.8399999999999" y2="158.45" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="333.19999999999993" y1="158.45000000000002" x2="333.19999999999993" y2="190.45000000000002" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<line x1="420.9333333333333" y1="174.5111111111111" x2="420.9333333333333" y2="303" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="420.9333333333333" cy="174.5111111111111" r="4.5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="420.9333333333333" cy="303" r="3" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="420.9333333333333" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">4</text>
+<line x1="508.6666666666667" y1="222.6944444444444" x2="508.6666666666667" y2="303" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="508.6666666666667" cy="222.6944444444444" r="4.5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="508.6666666666667" cy="303" r="3" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="508.6666666666667" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">5</text>
+<line x1="508.6666666666667" y1="222.6944444444444" x2="561.3066666666667" y2="261.2411111111111" stroke="#15803D" stroke-width="2.7" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="508.6666666666667" y1="222.6944444444444" x2="561.3066666666667" y2="222.6944444444444" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="561.3066666666667" y1="222.6944444444444" x2="561.3066666666667" y2="261.2411111111111" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="508.6666666666667" y1="222.6944444444444" x2="508.6666666666667" y2="254.6944444444444" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<line x1="596.3999999999999" y1="302.9999999999999" x2="596.3999999999999" y2="303" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="596.3999999999999" cy="302.9999999999999" r="4.5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="596.3999999999999" cy="303" r="3" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="596.3999999999999" y="323" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#64748B" text-anchor="middle" font-weight="400">6</text>
+<line x1="70" y1="349" x2="596.4" y2="349" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="333" y="370" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#2563EB" text-anchor="middle" font-weight="700">Espacements horizontaux égaux : vₓ est constante</text>
+<line x1="89" y1="405" x2="126" y2="405" stroke="#15803D" stroke-width="3" stroke-linecap="round" marker-end="url(#v)"/>
+<text x="136" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#15803D" text-anchor="start" font-weight="400">vitesse</text>
+<line x1="262" y1="405" x2="299" y2="405" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="309" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#7C3AED" text-anchor="start" font-weight="400">accélération</text>
+<text x="530" y="410" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">Dates : t₀ à t₆</text>
+<text x="360" y="437" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">Au sommet, vᵧ = 0 mais aᵧ = −g ; échelles x et y différentes.</text>
+</svg>

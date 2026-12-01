@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="490" viewBox="0 0 720 490" role="img" aria-labelledby="titre desc"><title id="titre">Chute libre sans vitesse initiale</title><desc id="desc">Exemple : g = 10 m/s² ; positions relevées toutes les 0,25 s.</desc><defs>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="490" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="466" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="39" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="47.5" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">09</text>
+<text x="80" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Chute libre sans vitesse initiale</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">Exemple : g = 10 m/s² ; positions relevées toutes les 0,25 s.</text>
+<line x1="101" y1="113" x2="101" y2="413" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="82" y="425" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#64748B" text-anchor="start" font-weight="400">z</text>
+<text x="83" y="117" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#64748B" text-anchor="end" font-weight="400">O</text>
+<line x1="101" y1="113" x2="418" y2="113" stroke="#64748B" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="110" y1="113" x2="394" y2="113" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="191" cy="113" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="112" y="107" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">0,00 s</text>
+<text x="380" y="118" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="end" font-weight="400">0,00 m</text>
+<line x1="110" y1="128.625" x2="394" y2="128.625" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="191" cy="128.625" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="112" y="122.625" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">0,25 s</text>
+<text x="380" y="133.625" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="end" font-weight="400">0,31 m</text>
+<line x1="213" y1="128.625" x2="213" y2="138.625" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="110" y1="175.5" x2="394" y2="175.5" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="191" cy="175.5" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="112" y="169.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">0,50 s</text>
+<text x="380" y="180.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="end" font-weight="400">1,25 m</text>
+<line x1="213" y1="175.5" x2="213" y2="195.5" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="110" y1="253.625" x2="394" y2="253.625" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="191" cy="253.625" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="112" y="247.625" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">0,75 s</text>
+<text x="380" y="258.625" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="end" font-weight="400">2,81 m</text>
+<line x1="213" y1="253.625" x2="213" y2="283.625" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="110" y1="363" x2="394" y2="363" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 5"/>
+<circle cx="191" cy="363" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="112" y="357" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" fill="#64748B" text-anchor="start" font-weight="400">1,00 s</text>
+<text x="380" y="368" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="end" font-weight="400">5,00 m</text>
+<line x1="213" y1="363" x2="213" y2="403" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="237" y1="156" x2="237" y2="208" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="248" y="183" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#7C3AED" text-anchor="start" font-weight="400">a⃗ = g⃗</text>
+<text x="211" y="100" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#15803D" text-anchor="start" font-weight="400">v₀ = 0</text>
+<rect x="442" y="125" width="226" height="196" rx="10" fill="#F4F8FD" stroke="#CBD5E1"/>
+<text x="459" y="154" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="start" font-weight="700">Axe orienté vers le bas</text>
+<text x="459" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#2563EB" text-anchor="start" font-weight="700">z(t) = ½gt²</text>
+<text x="459" y="228" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#15803D" text-anchor="start" font-weight="700">v(t) = gt</text>
+<text x="459" y="266" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#7C3AED" text-anchor="start" font-weight="700">a = g</text>
+<text x="459" y="303" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">vitesse croissante</text>
+<line x1="92" y1="363" x2="404" y2="363" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+<text x="270" y="425" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172B46" text-anchor="middle" font-weight="400">Sol à z = 5 m</text>
+<text x="360" y="462" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">Les distances parcourues entre deux dates successives augmentent.</text>
+</svg>

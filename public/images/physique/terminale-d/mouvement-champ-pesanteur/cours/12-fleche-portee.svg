@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="titre desc"><title id="titre">Flèche, portée et sommet</title><desc id="desc">Exemple : v₀ = 20 m/s, α = 30°, g = 10 m/s².</desc><defs>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="440" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="416" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="39" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="47.5" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">12</text>
+<text x="80" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Flèche, portée et sommet</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">Exemple : v₀ = 20 m/s, α = 30°, g = 10 m/s².</text>
+<line x1="83" y1="312" x2="668" y2="312" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="83" y1="312" x2="83" y2="100" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="678" y="317" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">x</text>
+<text x="68" y="105" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">y</text>
+<path d="M83.000 312.000 L88.265 305.466 L93.531 299.064 L98.796 292.794 L104.062 286.656 L109.327 280.650 L114.593 274.776 L119.858 269.034 L125.123 263.424 L130.389 257.946 L135.654 252.600 L140.920 247.386 L146.185 242.304 L151.451 237.354 L156.716 232.536 L161.982 227.850 L167.247 223.296 L172.512 218.874 L177.778 214.584 L183.043 210.426 L188.309 206.400 L193.574 202.506 L198.840 198.744 L204.105 195.114 L209.370 191.616 L214.636 188.250 L219.901 185.016 L225.167 181.914 L230.432 178.944 L235.698 176.106 L240.963 173.400 L246.228 170.826 L251.494 168.384 L256.759 166.074 L262.025 163.896 L267.290 161.850 L272.556 159.936 L277.821 158.154 L283.087 156.504 L288.352 154.986 L293.617 153.600 L298.883 152.346 L304.148 151.224 L309.414 150.234 L314.679 149.376 L319.945 148.650 L325.210 148.056 L330.475 147.594 L335.741 147.264 L341.006 147.066 L346.272 147.000 L351.537 147.066 L356.803 147.264 L362.068 147.594 L367.333 148.056 L372.599 148.650 L377.864 149.376 L383.130 150.234 L388.395 151.224 L393.661 152.346 L398.926 153.600 L404.192 154.986 L409.457 156.504 L414.722 158.154 L419.988 159.936 L425.253 161.850 L430.519 163.896 L435.784 166.074 L441.050 168.384 L446.315 170.826 L451.580 173.400 L456.846 176.106 L462.111 178.944 L467.377 181.914 L472.642 185.016 L477.908 188.250 L483.173 191.616 L488.438 195.114 L493.704 198.744 L498.969 202.506 L504.235 206.400 L509.500 210.426 L514.766 214.584 L520.031 218.874 L525.296 223.296 L530.562 227.850 L535.827 232.536 L541.093 237.354 L546.358 242.304 L551.624 247.386 L556.889 252.600 L562.155 257.946 L567.420 263.424 L572.685 269.034 L577.951 274.776 L583.216 280.650 L588.482 286.656 L593.747 292.794 L599.013 299.064 L604.278 305.466 L609.543 312.000" stroke="#2563EB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="83" cy="312" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="346.27172275046934" cy="147.0" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<circle cx="609.5434455009387" cy="312.0" r="5" fill="#2563EB" stroke="none" stroke-width="2"/>
+<text x="67" y="333" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="start" font-weight="400">O</text>
+<text x="346.27172275046934" y="130.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#2563EB" text-anchor="middle" font-weight="700">S (17,3 m ; 5 m)</text>
+<text x="612.5434455009387" y="336.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="start" font-weight="400">P</text>
+<line x1="346.27172275046934" y1="147.0" x2="346.27172275046934" y2="312" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="83" y1="147.0" x2="346.27172275046934" y2="147.0" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="59" y1="312" x2="59" y2="147.0" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" marker-end="url(#o)"/>
+<line x1="59" y1="147.0" x2="59" y2="312" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" marker-end="url(#o)"/>
+<text x="96" y="172.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#C2410C" text-anchor="start" font-weight="700">Flèche = 5 m</text>
+<line x1="83" y1="351" x2="609.5434455009387" y2="351" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="83" y1="344" x2="83" y2="358" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<line x1="609.5434455009387" y1="344" x2="609.5434455009387" y2="358" stroke="#C2410C" stroke-width="2" stroke-linecap="round"/>
+<text x="346.27172275046934" y="378" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#C2410C" text-anchor="middle" font-weight="700">Portée = 34,6 m</text>
+<line x1="346.27172275046934" y1="147.0" x2="424.27172275046934" y2="147.0" stroke="#15803D" stroke-width="3" stroke-linecap="round" marker-end="url(#v)"/>
+<text x="436.27172275046934" y="152.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#15803D" text-anchor="start" font-weight="400">v⃗</text>
+<line x1="346.27172275046934" y1="147.0" x2="346.27172275046934" y2="196.0" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="355.27172275046934" y="193.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#7C3AED" text-anchor="start" font-weight="400">a⃗</text>
+<text x="360" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">Retour au niveau de lancement. Les échelles x et y sont différentes.</text>
+</svg>

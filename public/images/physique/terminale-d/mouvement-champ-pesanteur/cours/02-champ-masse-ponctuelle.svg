@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="410" viewBox="0 0 720 410" role="img" aria-labelledby="titre desc"><title id="titre">Champ de gravitation d’une masse</title><desc id="desc">Le champ est radial, orienté vers M ; sa norme décroît avec r.</desc><defs>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="410" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="386" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="39" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="47.5" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">02</text>
+<text x="80" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Champ de gravitation d’une masse</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">Le champ est radial, orienté vers M ; sa norme décroît avec r.</text>
+<circle cx="285" cy="218" r="29" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+<circle cx="285" cy="218" r="3" fill="#172B46" stroke="none" stroke-width="2"/>
+<text x="285" y="238" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="middle" font-weight="700">A</text>
+<circle cx="343.68986283848346" cy="276.68986283848346" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="343.68986283848346" y1="276.68986283848346" x2="316.81980515339467" y2="249.81980515339467" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="376.9238815542512" cy="309.9238815542512" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="376.9238815542512" y1="309.9238815542512" x2="365.97075567303364" y2="298.97075567303364" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="285.0" cy="301.0" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="285.0" y1="301.0" x2="285.0" y2="263.0" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="285.0" cy="348.0" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="285.0" y1="348.0" x2="285.0" y2="332.50994082840236" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="226.31013716151656" cy="276.68986283848346" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="226.31013716151656" y1="276.68986283848346" x2="253.18019484660536" y2="249.81980515339467" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="193.07611844574882" cy="309.9238815542512" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="193.07611844574882" y1="309.9238815542512" x2="204.02924432696636" y2="298.97075567303364" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="202.0" cy="218.0" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="202.0" y1="218.0" x2="240.0" y2="218.0" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="155.0" cy="218.00000000000003" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="155.0" y1="218.00000000000003" x2="170.49005917159764" y2="218.00000000000003" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="226.31013716151654" cy="159.31013716151656" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="226.31013716151654" y1="159.31013716151656" x2="253.18019484660536" y2="186.18019484660536" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="193.07611844574882" cy="126.07611844574883" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="193.07611844574882" y1="126.07611844574883" x2="204.0292443269664" y2="137.0292443269664" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="285.0" cy="135.0" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="285.0" y1="135.0" x2="285.0" y2="173.0" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="285.0" cy="88.0" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="285.0" y1="88.0" x2="285.0" y2="103.49005917159764" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="343.6898628384834" cy="159.31013716151654" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="343.6898628384834" y1="159.31013716151654" x2="316.8198051533946" y2="186.18019484660536" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="376.9238815542511" cy="126.0761184457488" r="2" fill="#64748B" stroke="none" stroke-width="2"/>
+<line x1="376.9238815542511" y1="126.0761184457488" x2="365.9707556730336" y2="137.02924432696636" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a)"/>
+<line x1="285" y1="218" x2="415" y2="218" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="415" cy="218" r="4" fill="#172B46" stroke="none" stroke-width="2"/>
+<line x1="415" y1="218" x2="399.50994082840236" y2="218" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="426" y="207" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#172B46" text-anchor="start" font-weight="400">P</text>
+<text x="428" y="225" font-family="FreeSerif" font-size="19" fill="#7C3AED" text-anchor="start" font-weight="400">𝒢⃗(P)</text>
+<text x="363" y="206" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748B" text-anchor="middle" font-weight="400">r = AP</text>
+<rect x="490" y="126" width="178" height="151" rx="10" fill="#F4F8FD" stroke="#CBD5E1"/>
+<text x="505" y="153" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#7C3AED" text-anchor="start" font-weight="700">Vecteur champ</text>
+<text x="505" y="183" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="start" font-weight="400">Direction : AP</text>
+<text x="505" y="209" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="start" font-weight="400">Sens : vers A</text>
+<text x="505" y="235" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="start" font-weight="400">Norme : GM/r²</text>
+<text x="505" y="259" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#172B46" text-anchor="start" font-weight="400">Unité : N/kg</text>
+<text x="360" y="382" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">Les flèches représentent le champ en différents points, sans masse test.</text>
+</svg>

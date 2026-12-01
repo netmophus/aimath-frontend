@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-labelledby="titre desc"><title id="titre">Décomposer la vitesse initiale</title><desc id="desc">Le repère est orthonormé ; l’angle α est mesuré depuis Ox.</desc><defs>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="400" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="376" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="39" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="47.5" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#FFFFFF" text-anchor="middle" font-weight="700">10</text>
+<text x="80" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Décomposer la vitesse initiale</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="start" font-weight="400">Le repère est orthonormé ; l’angle α est mesuré depuis Ox.</text>
+<line x1="70" y1="307" x2="465" y2="307" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="147" y1="337" x2="147" y2="105" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="475" y="312" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#64748B" text-anchor="start" font-weight="400">x</text>
+<text x="133" y="105" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#64748B" text-anchor="start" font-weight="400">y</text>
+<text x="127" y="327" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#172B46" text-anchor="start" font-weight="400">O</text>
+<line x1="400" y1="161" x2="400" y2="307" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="400" y1="161" x2="147" y2="161" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="147" y1="307" x2="400" y2="307" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#b)"/>
+<line x1="147" y1="307" x2="147" y2="161" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#b)"/>
+<line x1="147" y1="307" x2="400" y2="161" stroke="#15803D" stroke-width="3.5" stroke-linecap="round" marker-end="url(#v)"/>
+<text x="332" y="188" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#15803D" text-anchor="start" font-weight="700">v⃗₀</text>
+<text x="275" y="332" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#2563EB" text-anchor="middle" font-weight="700">v₀ₓ</text>
+<text x="123" y="234" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" fill="#2563EB" text-anchor="end" font-weight="700">v₀ᵧ</text>
+<path d="M205 307 A58 58 0 0 0 197.23 278" stroke="#C2410C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="211" y="288" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#C2410C" text-anchor="start" font-weight="400">α</text>
+<rect x="484" y="151" width="199" height="130" rx="10" fill="#F4F8FD" stroke="#CBD5E1"/>
+<text x="500" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#2563EB" text-anchor="start" font-weight="700">v₀ₓ = v₀ cos α</text>
+<text x="500" y="232" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#2563EB" text-anchor="start" font-weight="700">v₀ᵧ = v₀ sin α</text>
+<text x="360" y="372" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">La somme vectorielle des deux composantes redonne la vitesse initiale.</text>
+</svg>
