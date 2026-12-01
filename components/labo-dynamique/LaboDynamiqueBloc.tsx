@@ -25,7 +25,7 @@ class Garde extends Component<{ children: ReactNode }, { erreur: boolean }> {
 }
 
 function Rendu({ d }: { d: DonneesDynamique }) {
-  if (d.kind === "labo") return <LaboDynamique onglet={d.onglet} />;
+  if (d.kind === "labo") return <LaboDynamique onglet={d.onglet} initial={"initial" in d ? d.initial : undefined} enrichi={"enrichi" in d} initialApp={"initialApp" in d ? d.initialApp : undefined} />;
   const initial = { [d.kind]: d.params } as InitialDynamique;
   return <LaboDynamiqueSimple onglet={d.kind} initial={initial} />;
 }

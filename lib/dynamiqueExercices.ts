@@ -52,6 +52,11 @@ const UNITES: Record<string, string[]> = {
   N: ["n", "newton", "newtons"],
   m: ["m", "metre", "mètre", "metres", "mètres"],
   "rad/s": ["rad/s", "rad.s-1", "rad·s-1", "rad.s^-1", "rad·s⁻¹", "rad.s⁻¹"],
+  "kg·m/s": ["kg·m/s", "kg.m/s", "kgm/s", "kg.m.s-1", "kg·m·s-1", "kg.m.s^-1", "kg·m·s⁻¹", "kg.m.s⁻¹", "n.s", "n·s"],
+  J: ["j", "joule", "joules"],
+  "°": ["°", "deg", "degre", "degres", "degré", "degrés"],
+  s: ["s", "seconde", "secondes"],
+  kg: ["kg"],
 };
 export function uniteAcceptee(reste: string, unite: string): boolean {
   const r = reste.replace(/\s+/g, "").toLowerCase();

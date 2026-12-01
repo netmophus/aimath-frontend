@@ -148,7 +148,7 @@ export function Etapes({ etapes }: { etapes: Etape[] }) {
 
 // --- Exercices --------------------------------------------------------------------------------------------------------
 
-function CarteQuestion({ q, numero }: { q: Question; numero: number }) {
+export function CarteQuestion({ q, numero }: { q: Question; numero: number }) {
   const id = useId();
   const [saisie, setSaisie] = useState("");
   const [choisi, setChoisi] = useState<number | null>(null);

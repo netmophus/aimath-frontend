@@ -235,6 +235,7 @@ export function Graphique({
   onT,
   reperes = [],
   compact = false,
+  adaptatif = false,
 }: {
   titre: string;
   unite: string;
@@ -245,10 +246,27 @@ export function Graphique({
   reperes?: Array<{ t: number; libelle: string }>;
   /** Cadre plus étroit (440 × 250) et police plus grande : lisible sur téléphone quand le graphique occupe toute la largeur. */
   compact?: boolean;
+  /**
+   * Composition adaptée à la largeur réellement disponible : le cadre est dessiné à l'échelle 1:1 (aucune réduction du
+   * dessin), donc les graduations gardent leur taille réelle de 13 px, y compris sur smartphone.
+   */
+  adaptatif?: boolean;
 }) {
-  const W = compact ? 440 : 560;
-  const H = compact ? 250 : 230;
-  const FS = compact ? 15 : 14;
+  const figRef = useRef<HTMLElement>(null);
+  const [mesure, setMesure] = useState(0);
+  useEffect(() => {
+    const el = figRef.current;
+    if (!adaptatif || !el || typeof ResizeObserver === "undefined") return;
+    const maj = (w: number) => setMesure(Math.round(w));
+    maj(el.getBoundingClientRect().width);
+    const ro = new ResizeObserver(([e]) => maj(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [adaptatif]);
+  const exact = adaptatif && mesure > 0;
+  const W = exact ? Math.min(720, Math.max(236, mesure)) : compact ? 440 : 560;
+  const H = exact ? (W < 420 ? 210 : 240) : compact ? 250 : 230;
+  const FS = exact ? 13 : compact ? 15 : 14;
   const ML = 56;
   const MR = 14;
   const MT = 14;
@@ -291,7 +309,7 @@ export function Graphique({
     onT?.(Math.min(duree, Math.max(0, v)));
   }
   return (
-    <figure className="m-0 flex min-w-0 flex-col gap-1">
+    <figure ref={figRef} className="m-0 flex min-w-0 flex-col gap-1">
       <figcaption className="flex flex-wrap items-center gap-x-3 text-xs font-bold text-[#102A66]">
         <span>{titre}</span>
         {series.map((s) => (
