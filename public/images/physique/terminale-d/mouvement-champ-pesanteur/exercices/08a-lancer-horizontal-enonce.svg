@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="titre desc"><title id="titre">Lancer horizontal depuis une terrasse</title><desc id="desc">Deux billes quittent le même point A : l'une est lancée horizontalement, l'autre est lâchée sans vitesse.</desc><defs>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="440" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="416" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="58" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="57" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Ex 8</text>
+<text x="99" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Lancer horizontal depuis une terrasse</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="start" font-weight="400">v₀ = 15 m·s⁻¹ horizontale, H = 28,8 m, g = 10 m·s⁻². Échelle identique sur x et y.</text>
+<rect x="60" y="114.6" width="60" height="230.4" fill="#E2E8F0" stroke="#94A3B8"/>
+<line x1="50" y1="345" x2="465" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="465" y1="345" x2="480" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="120" y1="355" x2="120" y2="84.6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="488" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">x</text>
+<text x="112" y="86.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="end" font-weight="400">y</text>
+<text x="110" y="365" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="end" font-weight="400">O</text>
+<text x="108" y="120.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="end" font-weight="700">A</text>
+<line x1="150" y1="114.6" x2="150" y2="345" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" marker-end="url(#o)"/>
+<line x1="150" y1="345" x2="150" y2="114.6" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" marker-end="url(#o)"/>
+<text x="160" y="235.8" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#C2410C" text-anchor="start" font-weight="700">H = 28,8 m</text>
+<circle cx="120" cy="114.6" r="6" fill="#2563EB" stroke="none"/>
+<line x1="120" y1="114.6" x2="165" y2="114.6" stroke="#15803D" stroke-width="3" stroke-linecap="round" marker-end="url(#v)"/>
+<text x="173" y="106.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#15803D" text-anchor="start" font-weight="400">v⃗₀</text>
+<path d="M120 114.6 L123.6 114.64 L127.2 114.74 L130.8 114.92 L134.4 115.18 L138 115.5 L141.6 115.9 L145.2 116.36 L148.8 116.9 L152.4 117.52 L156 118.2 L159.6 118.96 L163.2 119.78 L166.8 120.68 L170.4 121.66 L174 122.7 L177.6 123.82 L181.2 125 L184.8 126.26 L188.4 127.6 L192 129 L195.6 130.48 L199.2 132.02 L202.8 133.64 L206.4 135.34 L210 137.1 L213.6 138.94 L217.2 140.84 L220.8 142.82 L224.4 144.88 L228 147 L231.6 149.2 L235.2 151.46 L238.8 153.8 L242.4 156.22 L246 158.7 L249.6 161.26 L253.2 163.88 L256.8 166.58 L260.4 169.36 L264 172.2 L267.6 175.12 L271.2 178.1 L274.8 181.16 L278.4 184.3 L282 187.5 L285.6 190.78 L289.2 194.12 L292.8 197.54 L296.4 201.04 L300 204.6 L303.6 208.24 L307.2 211.94 L310.8 215.72 L314.4 219.58 L318 223.5 L321.6 227.5 L325.2 231.56 L328.8 235.7 L332.4 239.92 L336 244.2 L339.6 248.56 L343.2 252.98 L346.8 257.48 L350.4 262.06 L354 266.7 L357.6 271.42 L361.2 276.2 L364.8 281.06 L368.4 286 L372 291 L375.6 296.08 L379.2 301.22 L382.8 306.44 L386.4 311.74 L390 317.1 L393.6 322.54 L397.2 328.04 L400.8 333.62 L404.4 339.28 L408 345" stroke="#2563EB" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="310" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#2563EB" text-anchor="start" font-weight="700">trajectoire à déterminer</text>
+<circle cx="408" cy="345" r="5.5" fill="#2563EB" stroke="none"/>
+<text x="408" y="367" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#2563EB" text-anchor="middle" font-weight="700">P (impact)</text>
+<text x="360" y="418" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400">Une seconde bille est lâchée du même point A, au même instant, sans vitesse initiale.</text>
+</svg>

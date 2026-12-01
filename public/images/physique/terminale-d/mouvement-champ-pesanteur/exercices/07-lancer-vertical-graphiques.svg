@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="titre desc"><title id="titre">Lancer vertical : y(t) et v(t)</title><desc id="desc">Graphiques de la position et de la vitesse d'une balle lancée verticalement vers le haut.</desc><defs>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="440" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="416" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="58" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="57" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Ex 7</text>
+<text x="99" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Lancer vertical : y(t) et v(t)</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="start" font-weight="400">v₀ = 18 m·s⁻¹ vers le haut, g = 10 m·s⁻², origine au point de lancement.</text>
+<line x1="70" y1="330" x2="332" y2="330" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="70" y1="338" x2="70" y2="116" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="338" y="336" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748B" text-anchor="start" font-weight="400">t (s)</text>
+<text x="78" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748B" text-anchor="start" font-weight="400">y (m)</text>
+<path d="M70 330 L72.61 321.81 L75.22 313.81 L77.83 305.99 L80.44 298.35 L83.06 290.9 L85.67 283.63 L88.28 276.55 L90.89 269.65 L93.5 262.93 L96.11 256.4 L98.72 250.05 L101.33 243.89 L103.94 237.91 L106.56 232.11 L109.17 226.5 L111.78 221.07 L114.39 215.83 L117 210.77 L119.61 205.89 L122.22 201.2 L124.83 196.69 L127.44 192.37 L130.06 188.23 L132.67 184.27 L135.28 180.5 L137.89 176.91 L140.5 173.51 L143.11 170.29 L145.72 167.25 L148.33 164.4 L150.94 161.73 L153.56 159.25 L156.17 156.95 L158.78 154.83 L161.39 152.9 L164 151.15 L166.61 149.59 L169.22 148.21 L171.83 147.01 L174.44 146 L177.06 145.17 L179.67 144.53 L182.28 144.07 L184.89 143.79 L187.5 143.7 L190.11 143.79 L192.72 144.07 L195.33 144.53 L197.94 145.17 L200.56 146 L203.17 147.01 L205.78 148.21 L208.39 149.59 L211 151.15 L213.61 152.9 L216.22 154.83 L218.83 156.95 L221.44 159.25 L224.06 161.73 L226.67 164.4 L229.28 167.25 L231.89 170.29 L234.5 173.51 L237.11 176.91 L239.72 180.5 L242.33 184.27 L244.94 188.23 L247.56 192.37 L250.17 196.69 L252.78 201.2 L255.39 205.89 L258 210.77 L260.61 215.83 L263.22 221.07 L265.83 226.5 L268.44 232.11 L271.06 237.91 L273.67 243.89 L276.28 250.05 L278.89 256.4 L281.5 262.93 L284.11 269.65 L286.72 276.55 L289.33 283.63 L291.94 290.9 L294.56 298.35 L297.17 305.99 L299.78 313.81 L302.39 321.81 L305 330" stroke="#2563EB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="187.5" y1="143.7" x2="187.5" y2="330" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="70" y1="143.7" x2="187.5" y2="143.7" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<circle cx="187.5" cy="143.7" r="5.5" fill="#2563EB" stroke="none"/>
+<text x="195.5" y="133.7" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.5" fill="#2563EB" text-anchor="start" font-weight="700">S : 1,8 s ; 16,2 m</text>
+<line x1="70" y1="164.4" x2="226.67" y2="164.4" stroke="#C2410C" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="148.33" cy="164.4" r="5" fill="#C2410C" stroke="none"/>
+<line x1="148.33" y1="164.4" x2="148.33" y2="330" stroke="#C2410C" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="148.33" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C2410C" text-anchor="middle" font-weight="700">1,2</text>
+<circle cx="226.67" cy="164.4" r="5" fill="#C2410C" stroke="none"/>
+<line x1="226.67" y1="164.4" x2="226.67" y2="330" stroke="#C2410C" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="226.67" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C2410C" text-anchor="middle" font-weight="700">2,4</text>
+<text x="62" y="169.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C2410C" text-anchor="end" font-weight="700">14,4</text>
+<text x="187.5" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">1,8</text>
+<text x="305" y="350" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">3,6</text>
+<text x="62" y="335" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="end" font-weight="400">0</text>
+<circle cx="305" cy="330" r="5" fill="#2563EB" stroke="none"/>
+<text x="205" y="104" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172B46" text-anchor="middle" font-weight="700">Position y(t)</text>
+<line x1="415" y1="225" x2="660" y2="225" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="415" y1="340" x2="415" y2="116" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="666" y="231" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748B" text-anchor="start" font-weight="400">t (s)</text>
+<text x="423" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748B" text-anchor="start" font-weight="400">v (m/s)</text>
+<line x1="415" y1="131.4" x2="650" y2="318.6" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+<text x="532.5" y="213" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">1,8</text>
+<text x="650" y="213" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">3,6</text>
+<text x="407" y="136.4" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="end" font-weight="400">18</text>
+<text x="407" y="323.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="end" font-weight="400">−18</text>
+<circle cx="493.33" cy="193.8" r="5" fill="#C2410C" stroke="none"/>
+<line x1="415" y1="193.8" x2="493.33" y2="193.8" stroke="#C2410C" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="407" y="198.8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C2410C" text-anchor="end" font-weight="700">6</text>
+<circle cx="571.67" cy="256.2" r="5" fill="#C2410C" stroke="none"/>
+<line x1="415" y1="256.2" x2="571.67" y2="256.2" stroke="#C2410C" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="407" y="261.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C2410C" text-anchor="end" font-weight="700">−6</text>
+<circle cx="532.5" cy="225" r="5.5" fill="#15803D" stroke="none"/>
+<text x="546.5" y="195" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#15803D" text-anchor="start" font-weight="700">v = 0 au sommet</text>
+<text x="550" y="104" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#172B46" text-anchor="middle" font-weight="700">Vitesse v(t)</text>
+<line x1="439" y1="275" x2="439" y2="322" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<text x="451" y="298" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#7C3AED" text-anchor="start" font-weight="700">a = −g = −10 m/s²</text>
+<text x="451" y="316" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#7C3AED" text-anchor="start" font-weight="400">(constante)</text>
+<text x="360" y="388" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400">Même durée 1,2 s de part et d'autre du sommet : montée et descente sont symétriques.</text>
+</svg>

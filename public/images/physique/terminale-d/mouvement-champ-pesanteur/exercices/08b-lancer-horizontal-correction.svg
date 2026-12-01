@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="titre desc"><title id="titre">Lancer horizontal depuis une terrasse</title><desc id="desc">Deux billes quittent le même point A : l'une est lancée horizontalement, l'autre est lâchée sans vitesse.</desc><defs>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="440" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="416" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="58" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="57" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Ex 8</text>
+<text x="99" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Lancer horizontal depuis une terrasse</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="start" font-weight="400">v₀ = 15 m·s⁻¹ horizontale, H = 28,8 m, g = 10 m·s⁻². Échelle identique sur x et y.</text>
+<rect x="60" y="114.6" width="60" height="230.4" fill="#E2E8F0" stroke="#94A3B8"/>
+<line x1="50" y1="345" x2="465" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="465" y1="345" x2="480" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="120" y1="355" x2="120" y2="84.6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="488" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">x</text>
+<text x="112" y="86.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="end" font-weight="400">y</text>
+<text x="110" y="365" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="end" font-weight="400">O</text>
+<text x="108" y="120.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="end" font-weight="700">A</text>
+<line x1="150" y1="114.6" x2="150" y2="345" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" marker-end="url(#o)"/>
+<line x1="150" y1="345" x2="150" y2="114.6" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" marker-end="url(#o)"/>
+<text x="160" y="235.8" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#C2410C" text-anchor="start" font-weight="700">H = 28,8 m</text>
+<path d="M120 114.6 L123.6 114.64 L127.2 114.74 L130.8 114.92 L134.4 115.18 L138 115.5 L141.6 115.9 L145.2 116.36 L148.8 116.9 L152.4 117.52 L156 118.2 L159.6 118.96 L163.2 119.78 L166.8 120.68 L170.4 121.66 L174 122.7 L177.6 123.82 L181.2 125 L184.8 126.26 L188.4 127.6 L192 129 L195.6 130.48 L199.2 132.02 L202.8 133.64 L206.4 135.34 L210 137.1 L213.6 138.94 L217.2 140.84 L220.8 142.82 L224.4 144.88 L228 147 L231.6 149.2 L235.2 151.46 L238.8 153.8 L242.4 156.22 L246 158.7 L249.6 161.26 L253.2 163.88 L256.8 166.58 L260.4 169.36 L264 172.2 L267.6 175.12 L271.2 178.1 L274.8 181.16 L278.4 184.3 L282 187.5 L285.6 190.78 L289.2 194.12 L292.8 197.54 L296.4 201.04 L300 204.6 L303.6 208.24 L307.2 211.94 L310.8 215.72 L314.4 219.58 L318 223.5 L321.6 227.5 L325.2 231.56 L328.8 235.7 L332.4 239.92 L336 244.2 L339.6 248.56 L343.2 252.98 L346.8 257.48 L350.4 262.06 L354 266.7 L357.6 271.42 L361.2 276.2 L364.8 281.06 L368.4 286 L372 291 L375.6 296.08 L379.2 301.22 L382.8 306.44 L386.4 311.74 L390 317.1 L393.6 322.54 L397.2 328.04 L400.8 333.62 L404.4 339.28 L408 345" stroke="#2563EB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="120" cy="114.6" r="5.5" fill="#2563EB" stroke="none"/>
+<line x1="120" y1="114.6" x2="157.5" y2="114.6" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#v)"/>
+<text x="130" y="102.6" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#2563EB" text-anchor="start" font-weight="700">t = 0</text>
+<circle cx="216" cy="140.2" r="5.5" fill="#2563EB" stroke="none"/>
+<line x1="216" y1="140.2" x2="253.5" y2="160.2" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="120" y1="140.2" x2="216" y2="140.2" stroke="#64748B" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="120" cy="140.2" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="226" y="128.2" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#2563EB" text-anchor="start" font-weight="700">t = 0,8 s</text>
+<circle cx="312" cy="217" r="5.5" fill="#2563EB" stroke="none"/>
+<line x1="312" y1="217" x2="349.5" y2="257" stroke="#15803D" stroke-width="2.6" stroke-linecap="round" marker-end="url(#v)"/>
+<line x1="120" y1="217" x2="312" y2="217" stroke="#64748B" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="120" cy="217" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="322" y="205" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#2563EB" text-anchor="start" font-weight="700">t = 1,6 s</text>
+<circle cx="408" cy="345" r="5.5" fill="#2563EB" stroke="none"/>
+<line x1="120" y1="345" x2="408" y2="345" stroke="#64748B" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 4"/>
+<circle cx="120" cy="345" r="5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<line x1="408" y1="345" x2="445.5" y2="405" stroke="#15803D" stroke-width="3" stroke-linecap="round" marker-end="url(#v)"/>
+<text x="453.5" y="401" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#15803D" text-anchor="start" font-weight="400">v⃗ₚ</text>
+<line x1="445.5" y1="345" x2="445.5" y2="405" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="408" y1="405" x2="445.5" y2="405" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M438 345 L437.99 345.76 L437.96 346.52 L437.91 347.28 L437.85 348.03 L437.76 348.79 L437.65 349.54 L437.53 350.29 L437.39 351.03 L437.23 351.77 L437.04 352.51 L436.85 353.24 L436.63 353.97 L436.39 354.69 L436.14 355.41 L435.86 356.12 L435.57 356.82 L435.27 357.51 L434.94 358.2 L434.6 358.87 L434.24 359.54 L433.86 360.2 L433.47 360.85 L433.06 361.49 L432.64 362.12 L432.19 362.74 L431.74 363.34 L431.27 363.94 L430.78 364.52 L430.28 365.09 L429.76 365.65 L429.23 366.19 L428.69 366.72 L428.13 367.24 L427.56 367.74 L426.98 368.23 L426.39 368.7 L425.78 369.16 L425.17 369.6 L424.54 370.03 L423.9 370.44" stroke="#C2410C" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="444" y="363" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.5" fill="#C2410C" text-anchor="start" font-weight="700">β = 58,0°</text>
+<text x="418" y="315" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#2563EB" text-anchor="start" font-weight="700">P (36 m ; 0)</text>
+<text x="418" y="333" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" fill="#2563EB" text-anchor="start" font-weight="700">t = 2,4 s</text>
+<text x="360" y="420" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400">Cercles blancs : bille lâchée en A. À chaque instant, les deux billes sont à la même altitude.</text>
+</svg>

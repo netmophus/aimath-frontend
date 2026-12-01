@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="titre desc"><title id="titre">Portée en fonction de l'angle de lancement</title><desc id="desc">Courbe de la portée en fonction de l'angle, maximale à 45° et symétrique par rapport à 45°.</desc><defs>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="440" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="416" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="58" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="57" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Ex 9</text>
+<text x="99" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Portée en fonction de l'angle de lancement</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="start" font-weight="400">R(α) = (v₀²/g)·sin 2α avec v₀²/g = 90 m ; départ et arrivée à la même hauteur.</text>
+<line x1="90" y1="340" x2="650" y2="340" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="90" y1="346" x2="90" y2="92" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="656" y="346" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748B" text-anchor="start" font-weight="400">α (°)</text>
+<text x="98" y="100" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#64748B" text-anchor="start" font-weight="400">R (m)</text>
+<path d="M90 340 L96 332.15 L102 324.3 L108 316.48 L114 308.69 L120 300.93 L126 293.22 L132 285.57 L138 277.98 L144 270.47 L150 263.05 L156 255.71 L162 248.48 L168 241.37 L174 234.37 L180 227.5 L186 220.77 L192 214.18 L198 207.75 L204 201.48 L210 195.37 L216 189.45 L222 183.7 L228 178.15 L234 172.79 L240 167.64 L246 162.7 L252 157.97 L258 153.47 L264 149.19 L270 145.14 L276 141.34 L282 137.77 L288 134.45 L294 131.38 L300 128.57 L306 126.01 L312 123.72 L318 121.68 L324 119.92 L330 118.42 L336 117.19 L342 116.23 L348 115.55 L354 115.14 L360 115 L366 115.14 L372 115.55 L378 116.23 L384 117.19 L390 118.42 L396 119.92 L402 121.68 L408 123.72 L414 126.01 L420 128.57 L426 131.38 L432 134.45 L438 137.77 L444 141.34 L450 145.14 L456 149.19 L462 153.47 L468 157.97 L474 162.7 L480 167.64 L486 172.79 L492 178.15 L498 183.7 L504 189.45 L510 195.37 L516 201.48 L522 207.75 L528 214.18 L534 220.77 L540 227.5 L546 234.37 L552 241.37 L558 248.48 L564 255.71 L570 263.05 L576 270.47 L582 277.98 L588 285.57 L594 293.22 L600 300.93 L606 308.69 L612 316.48 L618 324.3 L624 332.15 L630 340" stroke="#2563EB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="90" y1="336" x2="90" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="90" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">0</text>
+<line x1="180" y1="336" x2="180" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="180" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">15</text>
+<line x1="270" y1="336" x2="270" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="270" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">30</text>
+<line x1="360" y1="336" x2="360" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="360" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">45</text>
+<line x1="450" y1="336" x2="450" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="450" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">60</text>
+<line x1="540" y1="336" x2="540" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="540" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">75</text>
+<line x1="630" y1="336" x2="630" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="630" y="362" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="middle" font-weight="400">90</text>
+<line x1="85" y1="227.5" x2="95" y2="227.5" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="232.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="end" font-weight="400">45</text>
+<line x1="85" y1="115" x2="95" y2="115" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="end" font-weight="400">90</text>
+<line x1="360" y1="115" x2="360" y2="340" stroke="#C2410C" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="90" y1="115" x2="360" y2="115" stroke="#C2410C" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="180" y1="227.5" x2="540" y2="227.5" stroke="#C2410C" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="90" y1="190" x2="630" y2="190" stroke="#64748B" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="3 5"/>
+<circle cx="180" cy="227.5" r="5.5" fill="#C2410C" stroke="none"/>
+<circle cx="270" cy="145.14" r="5.5" fill="#C2410C" stroke="none"/>
+<circle cx="360" cy="115" r="5.5" fill="#2563EB" stroke="none"/>
+<circle cx="450" cy="145.14" r="5.5" fill="#C2410C" stroke="none"/>
+<circle cx="540" cy="227.5" r="5.5" fill="#C2410C" stroke="none"/>
+<text x="370" y="107" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#2563EB" text-anchor="start" font-weight="700">maximum : 90 m à 45°</text>
+<text x="360" y="251.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15.5" fill="#C2410C" text-anchor="middle" font-weight="700">15° et 75° : 45 m</text>
+<text x="626" y="183" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#64748B" text-anchor="end" font-weight="400">cible à 60 m</text>
+<circle cx="215.43" cy="190" r="5" fill="#C2410C" stroke="none"/>
+<line x1="215.43" y1="190" x2="215.43" y2="340" stroke="#C2410C" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="215.43" y="382" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C2410C" text-anchor="middle" font-weight="700">20,9°</text>
+<circle cx="504.57" cy="190" r="5" fill="#C2410C" stroke="none"/>
+<line x1="504.57" y1="190" x2="504.57" y2="340" stroke="#C2410C" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="504.57" y="382" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#C2410C" text-anchor="middle" font-weight="700">69,1°</text>
+<text x="360" y="412" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400">Portée inférieure au maximum : deux angles complémentaires, α et 90° − α.</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="titre desc"><title id="titre">Lancer oblique depuis un balcon</title><desc id="desc">Projectile lancé du point A situé à 15 m au-dessus du sol horizontal.</desc><defs>
+<marker id="r" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#DC2626"/></marker>
+<marker id="v" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#15803D"/></marker>
+<marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#7C3AED"/></marker>
+<marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#2563EB"/></marker>
+<marker id="o" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#C2410C"/></marker>
+<marker id="g" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+<rect x="0" y="0" width="720" height="440" rx="18" fill="#F2F7FC" stroke="none"/>
+<rect x="12" y="12" width="696" height="416" rx="14" fill="#FFFFFF" stroke="#CBD5E1"/>
+<rect x="28" y="25" width="69" height="34" rx="8" fill="#172B46" stroke="none"/>
+<text x="62.5" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Ex 10</text>
+<text x="110" y="49" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#172B46" text-anchor="start" font-weight="700">Lancer oblique depuis un balcon</text>
+<text x="30" y="76" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="start" font-weight="400">v₀ = 10 m·s⁻¹, α = 30°, h₀ = 15 m, g = 10 m·s⁻². Échelle identique sur x et y.</text>
+<rect x="58" y="127.5" width="52" height="217.5" fill="#E2E8F0" stroke="#94A3B8"/>
+<line x1="58" y1="345" x2="510" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="510" y1="345" x2="526" y2="345" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<line x1="110" y1="355" x2="110" y2="100" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" marker-end="url(#g)"/>
+<text x="534" y="351" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">x</text>
+<text x="118" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#64748B" text-anchor="start" font-weight="400">y</text>
+<text x="100" y="365" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="end" font-weight="400">O</text>
+<circle cx="110" cy="127.5" r="6" fill="#2563EB" stroke="none"/>
+<text x="98" y="133.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" fill="#172B46" text-anchor="end" font-weight="700">A</text>
+<line x1="140" y1="127.5" x2="140" y2="345" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" marker-end="url(#o)"/>
+<line x1="140" y1="345" x2="140" y2="127.5" stroke="#C2410C" stroke-width="2.2" stroke-linecap="round" marker-end="url(#o)"/>
+<text x="150" y="242.25" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" fill="#C2410C" text-anchor="start" font-weight="700">h₀ = 15 m</text>
+<line x1="110" y1="127.5" x2="144.64" y2="107.5" stroke="#15803D" stroke-width="3" stroke-linecap="round" marker-end="url(#v)"/>
+<text x="104" y="103.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" fill="#15803D" text-anchor="end" font-weight="400">v⃗₀</text>
+<line x1="110" y1="127.5" x2="180" y2="127.5" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<path d="M154 127.5 L154 126.92 L153.98 126.35 L153.97 125.77 L153.94 125.2 L153.91 124.62 L153.86 124.05 L153.82 123.47 L153.76 122.9 L153.7 122.33 L153.62 121.76 L153.54 121.19 L153.46 120.62 L153.36 120.05 L153.26 119.48 L153.15 118.92 L153.04 118.35 L152.92 117.79 L152.78 117.23 L152.65 116.67 L152.5 116.11 L152.35 115.56 L152.19 115 L152.02 114.45 L151.85 113.9 L151.66 113.36 L151.48 112.81 L151.28 112.27 L151.08 111.73 L150.87 111.2 L150.65 110.66 L150.43 110.13 L150.2 109.6 L149.96 109.08 L149.71 108.56 L149.46 108.04 L149.2 107.52 L148.94 107.01 L148.67 106.51 L148.39 106 L148.11 105.5" stroke="#C2410C" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="160" y="147.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#C2410C" text-anchor="start" font-weight="700">α = 30°</text>
+<path d="M110 127.5 L112.89 125.87 L115.78 124.31 L118.68 122.84 L121.57 121.44 L124.46 120.11 L127.35 118.87 L130.24 117.7 L133.13 116.6 L136.03 115.59 L138.92 114.65 L141.81 113.79 L144.7 113 L147.59 112.29 L150.48 111.66 L153.38 111.11 L156.27 110.63 L159.16 110.23 L162.05 109.9 L164.94 109.66 L167.83 109.49 L170.73 109.39 L173.62 109.38 L176.51 109.44 L179.4 109.58 L182.29 109.79 L185.18 110.08 L188.08 110.45 L190.97 110.89 L193.86 111.42 L196.75 112.02 L199.64 112.69 L202.53 113.44 L205.43 114.27 L208.32 115.18 L211.21 116.16 L214.1 117.22 L216.99 118.36 L219.88 119.57 L222.78 120.86 L225.67 122.23 L228.56 123.68 L231.45 125.2 L234.34 126.8 L237.23 128.47 L240.13 130.22 L243.02 132.05 L245.91 133.96 L248.8 135.94 L251.69 138 L254.58 140.14 L257.48 142.35 L260.37 144.64 L263.26 147.01 L266.15 149.45 L269.04 151.97 L271.93 154.57 L274.83 157.25 L277.72 160 L280.61 162.83 L283.5 165.73 L286.39 168.71 L289.28 171.77 L292.18 174.91 L295.07 178.12 L297.96 181.41 L300.85 184.78 L303.74 188.22 L306.63 191.74 L309.53 195.34 L312.42 199.02 L315.31 202.77 L318.2 206.59 L321.09 210.5 L323.98 214.48 L326.88 218.54 L329.77 222.68 L332.66 226.89 L335.55 231.18 L338.44 235.54 L341.33 239.99 L344.23 244.51 L347.12 249.1 L350.01 253.78 L352.9 258.53 L355.79 263.36 L358.68 268.26 L361.58 273.24 L364.47 278.3 L367.36 283.44 L370.25 288.65 L373.14 293.94 L376.03 299.3 L378.93 304.75 L381.82 310.27 L384.71 315.86 L387.6 321.54 L390.49 327.29 L393.38 333.11 L396.28 339.02 L399.17 345" stroke="#2563EB" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<text x="300" y="170" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#2563EB" text-anchor="start" font-weight="700">trajectoire à déterminer</text>
+<circle cx="399.17" cy="345" r="5.5" fill="#2563EB" stroke="none"/>
+<text x="399.17" y="367" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" fill="#2563EB" text-anchor="middle" font-weight="700">P (impact)</text>
+<text x="360" y="418" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5" fill="#64748B" text-anchor="middle" font-weight="400">Le sol est horizontal ; l'origine O est au pied de la verticale de A, sur le sol.</text>
+</svg>
