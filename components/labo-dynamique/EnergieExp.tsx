@@ -243,8 +243,61 @@ function SceneCirculaire({ W, p, e, o, kV, kF }: { W: number; p: ParamsCirculair
 // Diagramme en cascade
 // ===========================================================================================================================
 
+/** Disposition horizontale pour les écrans étroits : un libellé par ligne (à gauche), la barre à droite, la valeur signée au bout. */
+function CascadeEtroite({ W, barres }: { W: number; barres: ReturnType<typeof cascadeEnergie> }) {
+  const LX = 112;
+  const VR = 74;
+  const LH = 34;
+  const MT = 10;
+  const H = MT + barres.length * LH + 30;
+  const vals = barres.flatMap((b) => [b.y0, b.y1]).concat(0);
+  const vmax = Math.max(...vals, 1e-9);
+  const vmin = Math.min(...vals, 0);
+  const etendue = vmax - vmin < 1e-9 ? 1 : vmax - vmin;
+  const X = (v: number) => LX + ((v - vmin) / etendue) * (W - LX - VR);
+  const idMotif = "hachures-negatif-etroit";
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={`Diagramme énergétique en cascade : ${barres.map((b) => `${b.libelle} ${fmt(b.type === "energie" ? b.y1 : b.y1 - b.y0, 2)} joules`).join(", ")}`} className="block h-auto w-full max-w-full select-none rounded-xl border border-[#dbe7ff] bg-white">
+      <defs>
+        <pattern id={idMotif} width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width={7} height={7} fill="#fecaca" />
+          <line x1={0} y1={0} x2={0} y2={7} stroke={CS.force} strokeWidth={3} />
+        </pattern>
+      </defs>
+      <line x1={X(0)} y1={MT - 4} x2={X(0)} y2={MT + barres.length * LH} stroke="#334155" strokeWidth={1.6} />
+      {barres.map((b, i) => {
+        const y = MT + i * LH;
+        const delta = b.y1 - b.y0;
+        const negatif = b.type === "travail" && delta < 0;
+        const x0 = Math.min(X(b.y0), X(b.y1));
+        const larg = Math.max(Math.abs(X(b.y1) - X(b.y0)), 2);
+        const symbole = b.type === "energie" ? "" : negatif ? " ▼" : delta > 1e-9 ? " ▲" : " =";
+        const lbl = b.type === "energie" ? `${fmt(b.y1, 1)} J` : `${delta >= 0 ? "+" : "−"}${fmt(Math.abs(delta), 1)} J`;
+        const finLbl = x0 + larg + 6;
+        const aGauche = finLbl > W - VR + 8;
+        return (
+          <g key={b.id}>
+            <text x={6} y={y + LH / 2 + 4} fontSize={13} fontWeight={600} fill="#334155">
+              {b.libelle}
+              {symbole}
+            </text>
+            <rect x={x0} y={y + 6} width={larg} height={LH - 12} rx={2} fill={b.type === "energie" ? "#94a3b8" : negatif ? `url(#${idMotif})` : "#fca5a5"} stroke={b.type === "energie" ? "#475569" : CS.force} strokeWidth={1.8} />
+            <text x={aGauche ? x0 - 6 : finLbl} y={y + LH / 2 + 4} fontSize={13} fontWeight={700} fill={b.type === "energie" ? "#334155" : CS.force} textAnchor={aGauche ? "end" : "start"}>
+              {lbl}
+            </text>
+          </g>
+        );
+      })}
+      <text x={6} y={H - 9} fontSize={13} fill="#475569">
+        ▲ moteur · ▼ résistant · = nul
+      </text>
+    </svg>
+  );
+}
+
 function Cascade({ W, e, ids }: { W: number; e: EtatEnergie; ids: IdForce[] }) {
   const barres = cascadeEnergie(e).filter((b) => b.type === "energie" || ids.includes(b.id as IdForce));
+  if (W < 460) return <CascadeEtroite W={W} barres={barres} />;
   const H = 250;
   const ML = 62;
   const MR = 10;
