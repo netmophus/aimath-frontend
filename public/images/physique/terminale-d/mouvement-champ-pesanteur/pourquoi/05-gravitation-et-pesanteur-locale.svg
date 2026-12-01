@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="332" viewBox="0 0 360 332" role="img" aria-labelledby="titre description">
+<title id="titre">Figure 5. Deux échelles, deux champs</title><desc id="description">Le champ central s’affaiblit avec la distance. Dans le modèle local, les flèches sont verticales et égales.</desc>
+<style>text{font-family:Segoe UI, Arial, sans-serif}</style>
+<rect x="0" y="0" width="360" height="332" rx="0" fill="#F2F7FC" stroke="none"/>
+<rect x="10" y="10" width="340" height="312" rx="16" fill="white" stroke="#C7D8E8"/>
+<rect x="23" y="22" width="28" height="26" rx="8" fill="#172B46" stroke="none"/>
+<text x="37" y="39.42" text-anchor="middle" font-size="13" font-weight="700" fill="white">5</text>
+<text x="61" y="39.78" text-anchor="start" font-size="17" font-weight="700" fill="#172B46">Deux échelles, deux champs</text>
+<text x="24" y="71.46" text-anchor="start" font-size="11" font-weight="400" fill="#445870">Modèles de la Terre et de son voisinage</text>
+<rect x="24" y="82" width="312" height="132" rx="10" fill="#F4F8FD" stroke="#C7D8E8"/>
+<circle cx="91" cy="149" r="28" fill="#DAEBFA" stroke="#175DB0"/>
+<circle cx="91" cy="149" r="3" fill="#172B46" stroke="none"/>
+<polyline points="130.00000,149.00000 118.00000,149.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="118.00000,149.00000 124.33326,146.01842 124.33326,151.98158" fill="#7435A0"/>
+<polyline points="153.00000,149.00000 148.25182,149.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="148.25182,149.00000 154.58508,146.01842 154.58508,151.98158" fill="#7435A0"/>
+<polyline points="91.00000,188.00000 91.00000,176.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="91.00000,176.00000 93.98158,182.33326 88.01842,182.33326" fill="#7435A0"/>
+<polyline points="91.00000,211.00000 91.00000,206.25182" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="91.00000,206.25182 93.98158,212.58508 88.01842,212.58508" fill="#7435A0"/>
+<polyline points="52.00000,149.00000 64.00000,149.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="64.00000,149.00000 57.66674,151.98158 57.66674,146.01842" fill="#7435A0"/>
+<polyline points="29.00000,149.00000 33.74818,149.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="33.74818,149.00000 27.41492,151.98158 27.41492,146.01842" fill="#7435A0"/>
+<polyline points="91.00000,110.00000 91.00000,122.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="91.00000,122.00000 88.01842,115.66674 93.98158,115.66674" fill="#7435A0"/>
+<polyline points="91.00000,87.00000 91.00000,91.74818" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="91.00000,91.74818 88.01842,85.41492 93.98158,85.41492" fill="#7435A0"/>
+<text x="165" y="127.03999999999999" text-anchor="start" font-size="14" font-weight="700" fill="#172B46">Champ de gravitation</text>
+<text x="165" y="151.32" text-anchor="start" font-size="12" font-weight="400" fill="#445870">Vers le centre de la Terre.</text>
+<text x="165" y="171.32" text-anchor="start" font-size="12" font-weight="400" fill="#445870">Plus faible en altitude.</text>
+<rect x="24" y="215" width="312" height="86" rx="10" fill="#F4F8FD" stroke="#C7D8E8"/>
+<polyline points="48.00000,235.00000 48.00000,268.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="48.00000,268.00000 45.01842,261.66674 50.98158,261.66674" fill="#7435A0"/>
+<polyline points="81.00000,235.00000 81.00000,268.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="81.00000,268.00000 78.01842,261.66674 83.98158,261.66674" fill="#7435A0"/>
+<polyline points="114.00000,235.00000 114.00000,268.00000" fill="none" stroke="#7435A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="114.00000,268.00000 111.01842,261.66674 116.98158,261.66674" fill="#7435A0"/>
+<polyline points="34.00000,278.00000 128.00000,278.00000" fill="none" stroke="#445870" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="151" y="243.04" text-anchor="start" font-size="14" font-weight="700" fill="#172B46">Pesanteur près du sol</text>
+<text x="151" y="266.32" text-anchor="start" font-size="12" font-weight="400" fill="#445870">Vecteurs verticaux égaux</text>
+<text x="151" y="283.32" text-anchor="start" font-size="12" font-weight="400" fill="#445870">dans le modèle uniforme.</text>
+</svg>
