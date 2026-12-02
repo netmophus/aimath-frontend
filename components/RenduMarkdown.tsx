@@ -22,6 +22,7 @@ import { remarkLaboMoivre } from "@/lib/remarkLaboMoivre";
 import { remarkLaboEquations } from "@/lib/remarkLaboEquations";
 import { remarkLaboCinematique } from "@/lib/remarkLaboCinematique";
 import { remarkLaboDynamique } from "@/lib/remarkLaboDynamique";
+import { remarkLaboPesanteur } from "@/lib/remarkLaboPesanteur";
 import { remarkLaboChimieEau } from "@/lib/remarkLaboChimieEau";
 import { remarkBinaire } from "@/lib/remarkBinaire";
 import { remarkCercleTrigo } from "@/lib/remarkCercleTrigo";
@@ -45,6 +46,7 @@ import LaboMoivreBloc from "@/components/labo-moivre/LaboMoivreBloc";
 import LaboEquationsBloc from "@/components/labo-equations/LaboEquationsBloc";
 import LaboCinematiqueBloc from "@/components/labo-cinematique/LaboCinematiqueBloc";
 import LaboDynamiqueBloc from "@/components/labo-dynamique/LaboDynamiqueBloc";
+import LaboPesanteurBloc from "@/components/labo-pesanteur/LaboPesanteurBloc";
 import LaboChimieEauBloc from "@/components/labo-chimie-eau/LaboChimieEauBloc";
 import ConvertisseurBinaireBloc from "@/components/ConvertisseurBinaireBloc";
 import CercleTrigonometriqueBloc from "@/components/CercleTrigonometriqueBloc";
@@ -90,6 +92,7 @@ interface PropsFigureCourbe {
   "data-labomoivre-source"?: string;
   "data-laboequations-source"?: string;
   "data-labocinematique-source"?: string;
+  "data-labopesanteur-source"?: string;
   "data-labodynamique-lang"?: string;
   "data-labodynamique-source"?: string;
   "data-labochimieeau-source"?: string;
@@ -123,7 +126,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboChimieEau, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboChimieEau, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
@@ -141,6 +144,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
               "data-labomoivre-source": sourceLaboMoivre,
               "data-laboequations-source": sourceLaboEquations,
               "data-labocinematique-source": sourceLaboCinematique,
+              "data-labopesanteur-source": sourceLaboPesanteur,
               "data-labodynamique-lang": langLaboDynamique,
               "data-labodynamique-source": sourceLaboDynamique,
               "data-labochimieeau-source": sourceLaboChimieEau,
@@ -172,6 +176,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
             if (sourceLaboEquations !== undefined) return <LaboEquationsBloc source={sourceLaboEquations} />;
             if (sourceLaboCinematique !== undefined) return <LaboCinematiqueBloc source={sourceLaboCinematique} />;
             if (sourceLaboDynamique !== undefined) return <LaboDynamiqueBloc langage={langLaboDynamique ?? ""} source={sourceLaboDynamique} />;
+            if (sourceLaboPesanteur !== undefined) return <LaboPesanteurBloc source={sourceLaboPesanteur} />;
             if (sourceLaboChimieEau !== undefined) return <LaboChimieEauBloc source={sourceLaboChimieEau} />;
             if (sourceBinaire !== undefined) return <ConvertisseurBinaireBloc source={sourceBinaire} />;
             if (sourceCercleTrigo !== undefined) return <CercleTrigonometriqueBloc source={sourceCercleTrigo} />;

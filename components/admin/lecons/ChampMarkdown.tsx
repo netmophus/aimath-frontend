@@ -13,6 +13,7 @@ import { SQUELETTE_LABO_LOGARITHME, contientLaboLogarithme } from "@/lib/laboLog
 import { SQUELETTE_LABO_MOIVRE, contientLaboMoivre } from "@/lib/laboMoivre";
 import { SQUELETTE_LABO_EQUATIONS, contientLaboEquations } from "@/lib/laboEquations";
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
+import { SQUELETTE_LABO_PESANTEUR, contientLaboPesanteur } from "@/lib/laboPesanteur";
 
 interface ChampMarkdownProps {
   /** Omis quand le champ vit déjà sous un titre de section porteur du même sens. */
@@ -59,6 +60,8 @@ interface ChampMarkdownProps {
   avecInsertionLaboEquations?: boolean;
   /** Affiche "+ Insérer le labo Cinématique" (rubrique « Simuler pour comprendre »). */
   avecInsertionLaboCinematique?: boolean;
+  /** Affiche "+ Insérer le labo Pesanteur" (rubrique « Simuler pour comprendre », leçon « Mouvement dans le champ de pesanteur terrestre »). */
+  avecInsertionLaboPesanteur?: boolean;
   /** Affiche "+ Insérer un convertisseur binaire" : insère un squelette de
    * bloc ```binaire pré-rempli (voir docs/syntaxe-binaire.md). */
   avecInsertionBinaire?: boolean;
@@ -252,6 +255,7 @@ export default function ChampMarkdown({
   avecInsertionLaboMoivre = false,
   avecInsertionLaboEquations = false,
   avecInsertionLaboCinematique = false,
+  avecInsertionLaboPesanteur = false,
   avecInsertionBinaire = false,
   avecInsertionCercleTrigo = false,
   avecInsertionRacines = false,
@@ -302,6 +306,7 @@ export default function ChampMarkdown({
         avecInsertionLaboMoivre ||
         avecInsertionLaboEquations ||
         avecInsertionLaboCinematique ||
+        avecInsertionLaboPesanteur ||
         avecInsertionBinaire ||
         avecInsertionCercleTrigo ||
         avecInsertionRacines ||
@@ -505,6 +510,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Cinématique
+              </button>
+            )}
+            {avecInsertionLaboPesanteur && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboPesanteur(valeur)) {
+                    setMessageToast("Le laboratoire Pesanteur est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_PESANTEUR, "Laboratoire Pesanteur inséré — choisis l'expérience affichée à l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif de pesanteur (six expériences)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Pesanteur
               </button>
             )}
             {avecInsertionBinaire && (
