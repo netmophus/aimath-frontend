@@ -654,6 +654,7 @@ export default function LeconEditeurPage() {
           avecInsertionLaboCinematique
           avecInsertionLaboPesanteur
           avecInsertionLaboSolutionsAqueuses
+          avecInsertionLaboGenetique
           avecInsertionBinaire
           avecInsertionCercleTrigo
           avecInsertionRacines

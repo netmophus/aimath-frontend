@@ -15,6 +15,7 @@ import { SQUELETTE_LABO_EQUATIONS, contientLaboEquations } from "@/lib/laboEquat
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
 import { SQUELETTE_LABO_PESANTEUR, contientLaboPesanteur } from "@/lib/laboPesanteur";
 import { SQUELETTE_LABO_SOLUTIONS_AQUEUSES, contientLaboSolutionsAqueuses } from "@/lib/laboSolutionsAqueuses";
+import { SQUELETTE_LABO_GENETIQUE, contientLaboGenetique } from "@/lib/laboGenetique";
 
 interface ChampMarkdownProps {
   /** Omis quand le champ vit déjà sous un titre de section porteur du même sens. */
@@ -64,6 +65,7 @@ interface ChampMarkdownProps {
   /** Affiche "+ Insérer le labo Pesanteur" (rubrique « Simuler pour comprendre », leçon « Mouvement dans le champ de pesanteur terrestre »). */
   avecInsertionLaboPesanteur?: boolean;
   avecInsertionLaboSolutionsAqueuses?: boolean;
+  avecInsertionLaboGenetique?: boolean;
   /** Affiche "+ Insérer un convertisseur binaire" : insère un squelette de
    * bloc ```binaire pré-rempli (voir docs/syntaxe-binaire.md). */
   avecInsertionBinaire?: boolean;
@@ -259,6 +261,7 @@ export default function ChampMarkdown({
   avecInsertionLaboCinematique = false,
   avecInsertionLaboPesanteur = false,
   avecInsertionLaboSolutionsAqueuses = false,
+  avecInsertionLaboGenetique = false,
   avecInsertionBinaire = false,
   avecInsertionCercleTrigo = false,
   avecInsertionRacines = false,
@@ -311,6 +314,7 @@ export default function ChampMarkdown({
         avecInsertionLaboCinematique ||
         avecInsertionLaboPesanteur ||
         avecInsertionLaboSolutionsAqueuses ||
+        avecInsertionLaboGenetique ||
         avecInsertionBinaire ||
         avecInsertionCercleTrigo ||
         avecInsertionRacines ||
@@ -546,6 +550,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Solutions aqueuses
+              </button>
+            )}
+            {avecInsertionLaboGenetique && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboGenetique(valeur)) {
+                    setMessageToast("Le laboratoire de l'information génétique est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_GENETIQUE, "Laboratoire de l'information génétique inséré — choisis la simulation affichée à l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif de l'information génétique (quatre simulations)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Information génétique
               </button>
             )}
             {avecInsertionBinaire && (
