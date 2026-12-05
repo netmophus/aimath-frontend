@@ -24,6 +24,7 @@ import { remarkLaboCinematique } from "@/lib/remarkLaboCinematique";
 import { remarkLaboDynamique } from "@/lib/remarkLaboDynamique";
 import { remarkLaboPesanteur } from "@/lib/remarkLaboPesanteur";
 import { remarkLaboGenetique } from "@/lib/remarkLaboGenetique";
+import { remarkLaboAdn } from "@/lib/remarkLaboAdn";
 import { remarkLaboSolutionsAqueuses } from "@/lib/remarkLaboSolutionsAqueuses";
 import { remarkLaboChimieEau } from "@/lib/remarkLaboChimieEau";
 import { remarkBinaire } from "@/lib/remarkBinaire";
@@ -50,6 +51,7 @@ import LaboCinematiqueBloc from "@/components/labo-cinematique/LaboCinematiqueBl
 import LaboDynamiqueBloc from "@/components/labo-dynamique/LaboDynamiqueBloc";
 import LaboPesanteurBloc from "@/components/labo-pesanteur/LaboPesanteurBloc";
 import LaboGenetiqueBloc from "@/components/labo-genetique/LaboGenetiqueBloc";
+import LaboAdnBloc from "@/components/labo-adn/LaboAdnBloc";
 import LaboChimieEauBloc from "@/components/labo-chimie-eau/LaboChimieEauBloc";
 import LaboSolutionsAqueusesBloc from "@/components/labo-solutions-aqueuses/LaboSolutionsAqueusesBloc";
 import ConvertisseurBinaireBloc from "@/components/ConvertisseurBinaireBloc";
@@ -85,6 +87,7 @@ interface PropsDfnTerme {
 interface PropsFigureCourbe {
   "data-labosolutionsaqueuses-source"?: string;
   "data-labogenetique-source"?: string;
+  "data-laboadn-source"?: string;
   "data-courbe-source"?: string;
   "data-horloge-source"?: string;
   "data-congruence-source"?: string;
@@ -132,7 +135,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
@@ -156,6 +159,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
               "data-labochimieeau-source": sourceLaboChimieEau,
               "data-labosolutionsaqueuses-source": sourceLaboSolutionsAqueuses,
               "data-labogenetique-source": sourceLaboGenetique,
+              "data-laboadn-source": sourceLaboAdn,
               "data-binaire-source": sourceBinaire,
               "data-cercletrigo-source": sourceCercleTrigo,
               "data-racines-source": sourceRacines,
@@ -187,6 +191,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
             if (sourceLaboPesanteur !== undefined) return <LaboPesanteurBloc source={sourceLaboPesanteur} />;
             if (sourceLaboChimieEau !== undefined) return <LaboChimieEauBloc source={sourceLaboChimieEau} />;
             if (sourceLaboGenetique !== undefined) return <LaboGenetiqueBloc source={sourceLaboGenetique} />;
+            if (sourceLaboAdn !== undefined) return <LaboAdnBloc source={sourceLaboAdn} />;
             if (sourceLaboSolutionsAqueuses !== undefined) return <LaboSolutionsAqueusesBloc source={sourceLaboSolutionsAqueuses} />;
             if (sourceBinaire !== undefined) return <ConvertisseurBinaireBloc source={sourceBinaire} />;
             if (sourceCercleTrigo !== undefined) return <CercleTrigonometriqueBloc source={sourceCercleTrigo} />;
