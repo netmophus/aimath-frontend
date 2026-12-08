@@ -137,7 +137,7 @@ const nomsDe = (separation: boolean): Noms => ({
   nom: (cote) => (separation ? (cote === 0 ? "B" : "A") : cote === 0 ? "1" : "2"),
 });
 
-export default function QuantiteMouvement({ initial = CHOC_DEFAUT }: { initial?: ParamsChoc }) {
+export default function QuantiteMouvement({ initial = CHOC_DEFAUT, plage = { v: 6, ecart: 5 } }: { initial?: ParamsChoc; plage?: { v: number; ecart: number } }) {
   const [p, setP] = useState<ParamsChoc>(initial);
   const [scen, setScen] = useState<string | null>(null);
   const [o, setO] = useState<Opts>({ vitesses: true, quantites: true, total: true });
@@ -282,10 +282,10 @@ export default function QuantiteMouvement({ initial = CHOC_DEFAUT }: { initial?:
             </>
           ) : (
             <>
-              <Curseur etiquette="Vitesse v₁ avant le choc" valeur={p.v1} min={-6} max={6} pas={0.5} onChange={(v) => maj({ v1: v })} unite="m/s" decimales={1} />
-              <Curseur etiquette="Vitesse v₂ avant le choc" valeur={p.v2} min={-6} max={6} pas={0.5} onChange={(v) => maj({ v2: v })} unite="m/s" decimales={1} />
+              <Curseur etiquette="Vitesse v₁ avant le choc" valeur={p.v1} min={-plage.v} max={plage.v} pas={0.5} onChange={(v) => maj({ v1: v })} unite="m/s" decimales={1} />
+              <Curseur etiquette="Vitesse v₂ avant le choc" valeur={p.v2} min={-plage.v} max={plage.v} pas={0.5} onChange={(v) => maj({ v2: v })} unite="m/s" decimales={1} />
               <Curseur etiquette="Coefficient de restitution e" valeur={p.e} min={0} max={1} pas={0.05} onChange={(v) => maj({ e: v })} decimales={2} />
-              <Curseur etiquette="Distance initiale" valeur={p.ecart} min={0.5} max={5} pas={0.5} onChange={(v) => maj({ ecart: v })} unite="m" decimales={1} />
+              <Curseur etiquette="Distance initiale" valeur={p.ecart} min={0.5} max={plage.ecart} pas={0.5} onChange={(v) => maj({ ecart: v })} unite="m" decimales={1} />
             </>
           )}
         </>
