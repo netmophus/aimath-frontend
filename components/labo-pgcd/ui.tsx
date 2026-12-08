@@ -274,7 +274,7 @@ export function Onglets({
     document.getElementById(`${prefixe}-onglet-${onglets[cible].id}`)?.focus();
   }
   // Colonnes sur grand écran : une rangée si possible (jusqu'à 6), sinon on équilibre.
-  const colonnes = Math.min(onglets.length, 6);
+  const colonnes = onglets.length === 8 ? 4 : Math.min(onglets.length, 6);
   const colsGrand = ["", "md:grid-cols-1", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-4", "md:grid-cols-5", "md:grid-cols-6"][colonnes];
   return (
     <div role="tablist" aria-label={etiquette} className={`grid grid-cols-2 gap-1.5 min-[360px]:grid-cols-3 sm:gap-2 ${colsGrand}`}>

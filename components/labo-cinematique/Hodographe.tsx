@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 
 import {
-  EXEMPLES_HODOGRAPHE,
   fr,
   mouvementHodographe,
   natureHodographe,
@@ -15,13 +14,21 @@ import {
   rayonHodographeMCU,
   type ParamsHodographe,
 } from "@/lib/cinematique";
+import QuizCin from "./QuizCin";
 import { BarreLecture, Bouton, CI, Curseur, Etiquette, FlechePx, Graphique, Interrupteur, Mobile, Panneau, Pastille, PlanPhysique, Tex, Trace, Valeur, cadreOrthonorme, useHorloge } from "./ui";
 
 interface Etat extends ParamsHodographe {
   duree: number;
 }
 
-const D0 = EXEMPLES_HODOGRAPHE[1];
+/** Modèles de la simulation : MRU (3 ; 2), MRUV (x = t + t²), parabolique (x = 3t, y = t²), MCU (R et ω réglables). */
+const EXEMPLES_HODOGRAPHE: Array<ParamsHodographe & { id: string; libelle: string; duree: number }> = [
+  { id: "mru", libelle: "MRU", mode: "mru", v: Math.hypot(3, 2), angleV: Math.atan2(2, 3), a: 0, angleA: 0, R: 2, omega: 1, duree: 6 },
+  { id: "mruv", libelle: "MRUV", mode: "mruv", v: 1, angleV: 0, a: 2, angleA: 0, R: 2, omega: 1, duree: 4 },
+  { id: "parabole", libelle: "Parabolique", mode: "mruv", v: 3, angleV: 0, a: 2, angleA: Math.PI / 2, R: 2, omega: 1, duree: 4 },
+  { id: "mcu", libelle: "MCU", mode: "mcu", v: 2, angleV: 0, a: 0, angleA: 0, R: 2, omega: 1, duree: 2 * Math.PI },
+];
+const D0 = EXEMPLES_HODOGRAPHE[2];
 const DEPART: Etat = { ...D0 };
 const NATURES = { point: "un point", segment: "un segment de droite", cercle: "un cercle", arc: "un arc de cercle" } as const;
 const deg = (r: number) => (r * 180) / Math.PI;
@@ -38,6 +45,9 @@ export default function Hodographe() {
   const [calculs, setCalculs] = useState(true);
   const h = useHorloge(p.duree);
   const t = h.t;
+  const [t1, setT1] = useState(1);
+  const [ecartT, setEcartT] = useState(1);
+  const [construction, setConstruction] = useState(true);
   const modifier = (m: Partial<Etat>) => {
     setP((q) => ({ ...q, ...m }));
     setExemple(null);
@@ -74,6 +84,17 @@ export default function Hodographe() {
   const kaT = amax > 1e-9 ? (0.2 * tailleT) / amax : 1;
   const kaH = amax > 1e-9 ? (0.2 * tailleH) / amax : 1;
   const pf = p.mode === "mcu" ? periodeEtFrequence(p.omega) : null;
+  // Construction de Δv = v(t2) − v(t1) et accélération moyenne (t1 < t2 ≤ durée).
+  const t1c = Math.min(t1, Math.max(0, p.duree - 0.05));
+  const t2c = Math.min(p.duree, t1c + ecartT);
+  const dt = t2c - t1c;
+  const v1 = m.vitesse(t1c);
+  const v2 = m.vitesse(t2c);
+  const dv = { x: v2.x - v1.x, y: v2.y - v1.y };
+  const amoy = dt > 1e-9 ? { x: dv.x / dt, y: dv.y / dt } : { x: 0, y: 0 };
+  const ainst = m.acceleration(t1c);
+  const cosAng = norme(amoy) > 1e-9 && norme(ainst) > 1e-9 ? (amoy.x * ainst.x + amoy.y * ainst.y) / (norme(amoy) * norme(ainst)) : null;
+  const angleEcart = cosAng === null ? null : deg(Math.acos(Math.max(-1, Math.min(1, cosAng))));
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -186,6 +207,16 @@ export default function Hodographe() {
                     </Etiquette>
                   </g>
                 )}
+                {construction && dt > 1e-9 && (
+                  <g>
+                    <FlechePx x1={o.X(0)} y1={o.Y(0)} x2={o.X(v1.x)} y2={o.Y(v1.y)} couleur="#047857" epaisseur={2} pointille />
+                    <FlechePx x1={o.X(0)} y1={o.Y(0)} x2={o.X(v2.x)} y2={o.Y(v2.y)} couleur="#047857" epaisseur={2} pointille />
+                    <FlechePx x1={o.X(v1.x)} y1={o.Y(v1.y)} x2={o.X(v2.x)} y2={o.Y(v2.y)} couleur={CI.alerte} epaisseur={3.4} />
+                    <Etiquette x={o.X(v1.x)} y={o.Y(v1.y) - 8} couleur="#047857" ancre="middle">v₁</Etiquette>
+                    <Etiquette x={o.X(v2.x)} y={o.Y(v2.y) - 8} couleur="#047857" ancre="middle">v₂</Etiquette>
+                    <Etiquette x={(o.X(v1.x) + o.X(v2.x)) / 2 + 8} y={(o.Y(v1.y) + o.Y(v2.y)) / 2 + 16} couleur={CI.alerte}>Δv</Etiquette>
+                  </g>
+                )}
                 <Mobile o={o} p={v} couleur={CI.vitesse} nom="V" />
               </g>
             )}
@@ -199,6 +230,29 @@ export default function Hodographe() {
           <Valeur etiquette="Vitesse (vₓ ; vᵧ)">({fr(v.x, 2)} ; {fr(v.y, 2)}) m/s</Valeur>
           <Valeur etiquette="Norme |v|">{fr(norme(v), 3)} m/s</Valeur>
           <Valeur etiquette="Accélération |a|">{fr(norme(a), 3)} m/s²</Valeur>
+        </div>
+      </Panneau>
+      <Panneau titre="Construction de Δv et accélération moyenne">
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap gap-3">
+            <Curseur etiquette="Instant t₁" valeur={t1c} min={0} max={Math.max(0.1, p.duree - 0.05)} pas={0.05} onChange={(x) => setT1(x)} unite="s" />
+            <Curseur etiquette="Intervalle t₂ − t₁" valeur={dt} min={0.01} max={Math.max(0.02, p.duree - t1c)} pas={0.01} onChange={(x) => setEcartT(x)} unite="s" />
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Bouton onClick={() => setEcartT(Math.max(0.01, dt / 2))}>Réduire l&apos;intervalle (÷ 2)</Bouton>
+            <Interrupteur etiquette="Afficher la construction sur l'hodographe" coche={construction} onChange={setConstruction} />
+          </div>
+          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+            <Valeur etiquette="v⃗₁ à t₁">({fr(v1.x, 3)} ; {fr(v1.y, 3)}) m/s</Valeur>
+            <Valeur etiquette="v⃗₂ à t₂">({fr(v2.x, 3)} ; {fr(v2.y, 3)}) m/s</Valeur>
+            <Valeur etiquette="Δv⃗ = v⃗₂ − v⃗₁">({fr(dv.x, 3)} ; {fr(dv.y, 3)}) m/s</Valeur>
+            <Valeur etiquette="Accélération moyenne a⃗moy = Δv⃗/Δt">({fr(amoy.x, 3)} ; {fr(amoy.y, 3)}) m/s²</Valeur>
+            <Valeur etiquette="Accélération instantanée a⃗(t₁)">({fr(ainst.x, 3)} ; {fr(ainst.y, 3)}) m/s²</Valeur>
+            <Valeur etiquette="Angle entre a⃗moy et a⃗(t₁)">{angleEcart === null ? "non défini (accélération nulle)" : `${fr(angleEcart, 2)} °`}</Valeur>
+          </div>
+          <p className="text-sm text-fh-ardoise">
+            L&apos;accélération moyenne n&apos;est pas l&apos;accélération instantanée : quand l&apos;intervalle diminue, a⃗moy tend vers a⃗(t₁), tangente à l&apos;hodographe (si a⃗ ≠ 0⃗). Pour le mouvement parabolique, t₁ = 1 s et t₂ = 2 s donnent Δv⃗ = (0 ; 2) m/s et a⃗moy = (0 ; 2) m/s².
+          </p>
         </div>
       </Panneau>
       <Panneau titre="Vitesse en fonction du temps">
@@ -237,6 +291,7 @@ export default function Hodographe() {
           </div>
         </Panneau>
       )}
+      <QuizCin id="hodographe" />
     </div>
   );
 }

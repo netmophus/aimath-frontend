@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 import { EXEMPLES_REFERENTIELS, etatReferentiels, fr, type ParamsReferentiels } from "@/lib/cinematique";
-import { BarreLecture, CI, Curseur, DeuxColonnes, FlechePx, Interrupteur, Panneau, Pastille, Tex, Valeur, ticksNets, useHorloge } from "./ui";
+import QuizCin from "./QuizCin";
+import { BarreLecture, Bouton, CI, Curseur, DeuxColonnes, FlechePx, Interrupteur, Panneau, Pastille, Tex, Valeur, ticksNets, useHorloge } from "./ui";
 
 type Referentiel = "terre" | "vehicule";
 
@@ -143,6 +144,12 @@ function SchemaReferentiels() {
   );
 }
 
+const REFERENTIELS_PROGRAMME = {
+  terrestre: { nom: "Terrestre", origine: "un point lié au sol (la Terre est supposée immobile)", principe: "Ses axes sont liés à la surface de la Terre.", exemple: "Mouvement d'un véhicule entre Niamey et Dosso, d'une bille sur une table, d'un projectile de courte portée." },
+  geocentrique: { nom: "Géocentrique", origine: "le centre de la Terre", principe: "Ses axes sont dirigés vers des étoiles lointaines pratiquement fixes : il ne tourne pas avec la Terre.", exemple: "Mouvement d'un satellite artificiel ou de la Lune autour de la Terre." },
+  copernic: { nom: "De Copernic", origine: "le centre du Soleil", principe: "Ses axes sont dirigés vers trois étoiles lointaines pratiquement fixes.", exemple: "Mouvement de la Terre ou de la planète Mars autour du Soleil." },
+} as const;
+
 /** Référentiels : même mobile, mouvements différents selon le référentiel d'observation. */
 export default function Referentiels() {
   const [p, setP] = useState<Etat>(DEPART);
@@ -150,6 +157,7 @@ export default function Referentiels() {
   const [ref_, setRef] = useState<Referentiel>("terre");
   const [vecteurs, setVecteurs] = useState(true);
   const [calculs, setCalculs] = useState(true);
+  const [astro, setAstro] = useState<keyof typeof REFERENTIELS_PROGRAMME>("terrestre");
   const h = useHorloge(p.duree);
   const t = h.t;
   const modifier = (m: Partial<Etat>) => {
@@ -196,10 +204,13 @@ export default function Referentiels() {
                 </Pastille>
               </div>
               <div className="flex flex-col gap-3">
-                <Curseur etiquette="Vitesse du véhicule (par rapport à la Terre)" valeur={p.vv} min={-30} max={30} pas={0.5} onChange={(v) => modifier({ vv: v })} unite="m/s" />
+                <Curseur etiquette="Vitesse du véhicule (par rapport à la Terre)" valeur={p.vv} min={-20} max={20} pas={0.5} onChange={(v) => modifier({ vv: v })} unite="m/s" />
                 <Curseur etiquette="Position initiale du véhicule" valeur={p.xv0} min={-60} max={20} pas={1} decimales={0} onChange={(v) => modifier({ xv0: v })} unite="m" />
-                <Curseur etiquette="Vitesse du passager (par rapport au véhicule)" valeur={p.up} min={-5} max={5} pas={0.5} onChange={(v) => modifier({ up: v })} unite="m/s" />
+                <Curseur etiquette="Vitesse du passager (par rapport au véhicule)" valeur={p.up} min={-3} max={3} pas={0.5} onChange={(v) => modifier({ up: v })} unite="m/s" />
                 <Curseur etiquette="Durée de la simulation" valeur={p.duree} min={1} max={20} pas={0.5} onChange={(v) => modifier({ duree: v })} unite="s" />
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Bouton onClick={() => modifier({ up: 0 })}>Placer le passager au repos dans le véhicule</Bouton>
               </div>
               <div className="flex flex-wrap gap-x-5">
                 <Interrupteur etiquette="Afficher les vecteurs" coche={vecteurs} onChange={setVecteurs} />
@@ -242,7 +253,19 @@ export default function Referentiels() {
           </div>
         </Panneau>
       )}
-      <Panneau titre="Quelques référentiels usuels" ton="explication">
+      <Panneau titre="Les trois référentiels du programme" ton="explication">
+        <div role="radiogroup" aria-label="Référentiel du programme" className="flex flex-wrap gap-2">
+          {(Object.keys(REFERENTIELS_PROGRAMME) as Array<keyof typeof REFERENTIELS_PROGRAMME>).map((k) => (
+            <Pastille key={k} actif={astro === k} onClick={() => setAstro(k)}>
+              {REFERENTIELS_PROGRAMME[k].nom}
+            </Pastille>
+          ))}
+        </div>
+        <dl className="grid gap-2 text-sm text-fh-ardoise sm:grid-cols-3">
+          <div className="rounded-lg border border-[#dbe7ff] bg-white px-3 py-2"><dt className="text-xs font-bold text-fh-ardoise/70">Origine</dt><dd className="m-0">{REFERENTIELS_PROGRAMME[astro].origine}</dd></div>
+          <div className="rounded-lg border border-[#dbe7ff] bg-white px-3 py-2"><dt className="text-xs font-bold text-fh-ardoise/70">Principe</dt><dd className="m-0">{REFERENTIELS_PROGRAMME[astro].principe}</dd></div>
+          <div className="rounded-lg border border-[#dbe7ff] bg-white px-3 py-2"><dt className="text-xs font-bold text-fh-ardoise/70">Exemple d&apos;utilisation</dt><dd className="m-0">{REFERENTIELS_PROGRAMME[astro].exemple}</dd></div>
+        </dl>
         <div className="w-0 min-w-full overflow-x-auto">
           <div className="min-w-[34rem]">
             <SchemaReferentiels />
@@ -250,6 +273,7 @@ export default function Referentiels() {
         </div>
         <p className="text-xs text-fh-ardoise/80">Présentation pédagogique simplifiée : ce schéma n&apos;est pas une simulation astronomique ; il situe seulement l&apos;origine et la direction des axes de chaque référentiel.</p>
       </Panneau>
+      <QuizCin id="referentiels" />
     </div>
   );
 }

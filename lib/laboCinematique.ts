@@ -1,13 +1,13 @@
 /**
- * Bloc ```labo-cinematique : Laboratoire de cinématique (Terminale C). Une seule directive facultative :
- * "onglet: mru | circulaire | frenet | hodographe | chronophoto | referentiels" (simulation affichée à l'ouverture,
- * « mru » par défaut). Même principe que lib/laboEquations.ts ; les blocs ```mouvement, ```circulaire et ```courbe
+ * Bloc ```labo-cinematique : Laboratoire de cinématique (Terminale C, huit simulations). Une seule directive facultative :
+ * "onglet: referentiels | vecteurs | hodographe | frenet | mru | mruv | circulaire | chronophoto" (simulation affichée à l'ouverture,
+ * « referentiels » par défaut). Même principe que lib/laboEquations.ts ; les blocs ```mouvement, ```circulaire et ```courbe
  * existants ne sont pas concernés.
  */
 
 export class LaboCinematiqueSyntaxeError extends Error {}
 
-export const ONGLETS_CINEMATIQUE = ["mru", "circulaire", "frenet", "hodographe", "chronophoto", "referentiels"] as const;
+export const ONGLETS_CINEMATIQUE = ["referentiels", "vecteurs", "hodographe", "frenet", "mru", "mruv", "circulaire", "chronophoto"] as const;
 export type OngletCinematique = (typeof ONGLETS_CINEMATIQUE)[number];
 
 export interface LaboCinematiqueData {
@@ -15,7 +15,7 @@ export interface LaboCinematiqueData {
 }
 
 export function parserBlocLaboCinematique(source: string): LaboCinematiqueData {
-  let onglet: OngletCinematique = "mru";
+  let onglet: OngletCinematique = "referentiels";
   for (const ligneBrute of source.split("\n")) {
     const ligne = ligneBrute.trim();
     if (!ligne || ligne.startsWith("#")) continue;
@@ -33,7 +33,7 @@ export function parserBlocLaboCinematique(source: string): LaboCinematiqueData {
 }
 
 /** Gabarit inséré par « + Insérer le labo Cinématique » (éditeur d'administration, rubrique « Simuler pour comprendre »). */
-export const SQUELETTE_LABO_CINEMATIQUE = "\n\n```labo-cinematique\nonglet: mru\n```\n\n";
+export const SQUELETTE_LABO_CINEMATIQUE = "\n\n```labo-cinematique\nonglet: referentiels\n```\n\n";
 
 /** Le champ contient-il déjà un bloc ```labo-cinematique ? (évite l'insertion en double). */
 export function contientLaboCinematique(valeur: string): boolean {

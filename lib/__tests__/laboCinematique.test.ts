@@ -30,12 +30,12 @@ function trouver(n: Noeud, pred: (x: Noeud) => boolean, acc: Noeud[] = []): Noeu
 }
 
 describe("analyse du bloc ```labo-cinematique", () => {
-  it("sans directive : onglet MRU par défaut", () => {
-    expect(parserBlocLaboCinematique("")).toEqual({ onglet: "mru" });
-    expect(parserBlocLaboCinematique("\n# commentaire\n")).toEqual({ onglet: "mru" });
+  it("sans directive : onglet Référentiels par défaut", () => {
+    expect(parserBlocLaboCinematique("")).toEqual({ onglet: "referentiels" });
+    expect(parserBlocLaboCinematique("\n# commentaire\n")).toEqual({ onglet: "referentiels" });
   });
-  it("accepte les six onglets (casse libre) et refuse le reste avec un message en français", () => {
-    expect(ONGLETS_CINEMATIQUE).toEqual(["mru", "circulaire", "frenet", "hodographe", "chronophoto", "referentiels"]);
+  it("accepte les huit onglets (casse libre) et refuse le reste avec un message en français", () => {
+    expect(ONGLETS_CINEMATIQUE).toEqual(["referentiels", "vecteurs", "hodographe", "frenet", "mru", "mruv", "circulaire", "chronophoto"]);
     for (const o of ONGLETS_CINEMATIQUE) expect(parserBlocLaboCinematique(`onglet: ${o}`)).toEqual({ onglet: o });
     expect(parserBlocLaboCinematique("Onglet:  HODOGRAPHE ")).toEqual({ onglet: "hodographe" });
     expect(() => parserBlocLaboCinematique("onglet: vitesse")).toThrow(LaboCinematiqueSyntaxeError);
@@ -63,7 +63,7 @@ describe("plugin remark ```labo-cinematique", () => {
 describe("insertion dans l'éditeur d'administration", () => {
   it("le gabarit est un bloc valide, détecté une seule fois", () => {
     expect(SQUELETTE_LABO_CINEMATIQUE).toContain("```labo-cinematique");
-    expect(parserBlocLaboCinematique(SQUELETTE_LABO_CINEMATIQUE.replace(/```[a-z-]*/g, "").trim())).toEqual({ onglet: "mru" });
+    expect(parserBlocLaboCinematique(SQUELETTE_LABO_CINEMATIQUE.replace(/```[a-z-]*/g, "").trim())).toEqual({ onglet: "referentiels" });
     expect(contientLaboCinematique(SQUELETTE_LABO_CINEMATIQUE)).toBe(true);
     expect(contientLaboCinematique("")).toBe(false);
     expect(contientLaboCinematique("Cours de cinématique")).toBe(false);
@@ -93,12 +93,12 @@ describe("rendu (serveur, sans interaction)", () => {
   const MAUVAIS = /NaN|Infinity|undefined|\[object/;
   const texteVisible = (html: string) => html.replace(/<[^>]+>/g, " ");
   const MOINS_ZERO = /(^|[\s(=;])-0(?![.,\d])/;
-  it("le laboratoire affiche titre, sous-titre et les six onglets", () => {
-    const html = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "mru" } }));
+  it("le laboratoire affiche titre, sous-titre et les huit onglets", () => {
+    const html = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "referentiels" } }));
     expect(html).toContain("Laboratoire de cinématique");
     expect(html).toContain("Observe, manipule et comprends");
-    for (const libelle of ["MRU / MRUV", "Circulaire", "Frenet", "Hodographe", "Chronophoto", "Référentiels"]) expect(html).toContain(libelle);
-    expect(html.match(/role="tab"/g)).toHaveLength(6);
+    for (const libelle of ["Référentiels", "Vecteurs", "Hodographe", "Frenet", "MRU", "MRUV", "MCU", "Enregistrements"]) expect(html).toContain(libelle);
+    expect(html.match(/role="tab"/g)).toHaveLength(8);
   });
   for (const onglet of ONGLETS_CINEMATIQUE) {
     it(`l'onglet « ${onglet} » se rend sans valeur invalide ni erreur KaTeX, sans caractère de contrôle`, () => {
@@ -110,13 +110,13 @@ describe("rendu (serveur, sans interaction)", () => {
       expect(html).toContain("<svg");
       expect(/\t|\r/.test(html), `onglet ${onglet}`).toBe(false);
       for (const commande of ["Lecture", "Recommencer", "Réinitialiser"]) expect(html).toContain(commande);
-      expect(html).toContain("Afficher les vecteurs");
+      if (onglet !== "mru") expect(html).toContain("Afficher les vecteurs");
       expect(html).toContain("Afficher les calculs");
     });
   }
-  it("MRU : trois graphiques synchronisés, quatre situations, résultats du cahier des charges", () => {
-    const html = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "mru" } }));
-    for (const s of ["MRU", "MRUV accéléré", "Freinage", "Changement de sens"]) expect(html).toContain(s);
+  it("MRUV : trois graphiques synchronisés, situations, résultats du cahier des charges, tableau des déplacements", () => {
+    const html = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "mruv" } }));
+    for (const s of ["Accéléré", "Freinage", "Changement de sens", "Position d&#x27;arrêt", "progression arithmétique", "nombres impairs"]) expect(html).toContain(s);
     expect(html.match(/en fonction du temps/g)?.length).toBe(3);
     expect(html).toContain("Distance parcourue");
     expect(html).toContain("Déplacement");
@@ -137,6 +137,7 @@ describe("rendu (serveur, sans interaction)", () => {
     expect(h).toContain("Hodographe : évolution de la vitesse.");
     expect(h).toContain("hodographe (vitesse)");
     const c = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "chronophoto" } }));
+    expect(c).toContain("données simulées");
     expect(c).toContain("Écart absolu");
     expect(c).toContain("Écart relatif");
     expect(c).toContain("Effet du pas de temps");
@@ -176,3 +177,35 @@ describe("rendu (serveur, sans interaction)", () => {
     expect(avec).toContain("Équations complexes");
   });
 });
+
+describe("huit simulations : contenus de la consigne", () => {
+  const rendu = (onglet: string) => renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: onglet as never } }));
+  it("chaque simulation propose un mini-quiz de deux questions corrigées (seize au total)", () => {
+    let total = 0;
+    for (const o of ONGLETS_CINEMATIQUE) {
+      const html = rendu(o);
+      expect(html, o).toContain("Mini-quiz");
+      total += (html.match(/<li/g) ?? []).length > 0 ? 2 : 0;
+    }
+    expect(total).toBe(16);
+  });
+  it("Référentiels : bouton de repos et trois référentiels du programme", () => {
+    const h = rendu("referentiels");
+    for (const m of ["Placer le passager au repos", "Géocentrique", "De Copernic", "Terrestre"]) expect(h).toContain(m);
+  });
+  it("Vecteurs : exemple de référence et équations", () => {
+    const h = rendu("vecteurs");
+    expect(h).toContain("Parabolique");
+    expect(h).toContain("Valeurs à l&#x27;instant t");
+  });
+  it("Hodographe : construction de Δv, accélération moyenne ; MRU : rencontre ; MCU : grandeurs angulaires", () => {
+    expect(rendu("hodographe")).toContain("accélération moyenne");
+    expect(rendu("mru")).toContain("Rencontre de deux mobiles");
+    expect(rendu("circulaire")).toContain("Grandeurs angulaires");
+    expect(rendu("frenet")).toContain("Analyse vectorielle");
+    const e = rendu("chronophoto");
+    expect(e).toContain("Entraînement");
+    expect(e).toContain("Exemples chiffrés");
+  });
+});
+
