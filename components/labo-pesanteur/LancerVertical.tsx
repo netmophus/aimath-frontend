@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { PESANTEURS, etatVertical, lancerVertical } from "@/lib/pesanteur";
+import { MODELE_TD, type ModeleTerre, etatVertical, lancerVertical } from "@/lib/pesanteur";
 import { Activites, Bouton, Case, Choix, Commandes, Curseur, Etiquette, FlechePx, Graphique, MiseEnPage, Mesures, Objectif, PZ, Panneau, Repliable, Tex, Valeur, n2, ticksNets, useHorloge } from "./ui";
 
 const W = 380;
@@ -16,7 +16,7 @@ const N_POS = 12;
 const LIB_PHASE = { montee: "Montée", sommet: "Sommet", descente: "Descente", sol: "Au sol" } as const;
 
 /** Expérience 5 : lancer vertical vers le haut (axe ascendant, sol en y = 0). */
-export default function LancerVertical() {
+export default function LancerVertical({ modele = MODELE_TD }: { modele?: ModeleTerre }) {
   const [v0, setV0] = useState(20);
   const [g, setG] = useState(10);
   const [h0, setH0] = useState(0);
@@ -138,7 +138,7 @@ export default function LancerVertical() {
       <Curseur etiquette="Hauteur initiale y₀" valeur={h0} min={0} max={30} pas={0.5} decimales={1} unite="m" onChange={(v) => { setH0(v); horloge.arreter(); }} />
       <Curseur etiquette="Intensité de la pesanteur g" valeur={g} min={1} max={25} pas={0.01} decimales={2} unite="m/s²" onChange={(v) => { setG(v); horloge.arreter(); }} />
       <div role="group" aria-label="Valeurs de g prédéfinies" className="flex flex-wrap gap-2">
-        {PESANTEURS.map((p) => (
+        {modele.pesanteurs.map((p) => (
           <Choix key={p.id} actif={Math.abs(g - p.g) < 1e-9} onClick={() => { setG(p.g); horloge.arreter(); }}>
             {p.libelle} {n2(p.g, 2)}
           </Choix>

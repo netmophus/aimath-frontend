@@ -260,8 +260,8 @@ describe("constantes et formatage", () => {
 
 describe("directive Markdown labo-pesanteur", () => {
   it("défaut et onglets valides", () => {
-    expect(parserBlocLaboPesanteur("")).toEqual({ onglet: "gravitation" });
-    for (const o of ONGLETS_PESANTEUR) expect(parserBlocLaboPesanteur(`onglet: ${o}`)).toEqual({ onglet: o });
+    expect(parserBlocLaboPesanteur("")).toEqual({ onglet: "gravitation", constantes: "td" });
+    for (const o of ONGLETS_PESANTEUR) expect(parserBlocLaboPesanteur(`onglet: ${o}`)).toEqual({ onglet: o, constantes: "td" });
   });
   it("erreurs en français", () => {
     expect(() => parserBlocLaboPesanteur("onglet: xyz")).toThrow(LaboPesanteurSyntaxeError);
@@ -272,7 +272,7 @@ describe("directive Markdown labo-pesanteur", () => {
     expect(contientLaboPesanteur(SQUELETTE_LABO_PESANTEUR)).toBe(true);
     expect(contientLaboPesanteur("Cours")).toBe(false);
     expect(contientLaboPesanteur("```labo-cinematique\nonglet: mru\n```")).toBe(false);
-    expect(parserBlocLaboPesanteur(SQUELETTE_LABO_PESANTEUR.replace(/```[a-z-]*/g, "").trim())).toEqual({ onglet: "gravitation" });
+    expect(parserBlocLaboPesanteur(SQUELETTE_LABO_PESANTEUR.replace(/```[a-z-]*/g, "").trim())).toEqual({ onglet: "gravitation", constantes: "td" });
   });
 });
 

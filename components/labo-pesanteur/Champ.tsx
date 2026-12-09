@@ -2,7 +2,7 @@
 
 import { useState, type PointerEvent } from "react";
 
-import { R_TERRE, altitudePourFractionChamp, champGravitation, champSol, rapportChamp, rayonOrbital, texSci } from "@/lib/pesanteur";
+import { MODELE_TD, altitudePourFractionChamp, champGravitation, champSol, rapportChamp, rayonOrbital, texSci, type ModeleTerre } from "@/lib/pesanteur";
 import { Activites, Bouton, Choix, Curseur, Etiquette, FlechePx, GraphiqueXY, MiseEnPage, Mesures, Objectif, PZ, Panneau, Repliable, Tex, Valeur, n2, useLargeur } from "./ui";
 
 const H = 300;
@@ -13,7 +13,8 @@ const PRESETS = [0, 400, 800, 3200, 35800];
 const nombre = (s: string) => Number(s.replace(",", ".").replace(/\s/g, ""));
 
 /** Expérience 2 : champ de gravitation terrestre en fonction de l'altitude. */
-export default function Champ() {
+export default function Champ({ modele = MODELE_TD }: { modele?: ModeleTerre }) {
+  const R_TERRE = modele.R;
   const [h, setH] = useState(800); // km
   const [glisse, setGlisse] = useState(false);
   const [prediction, setPrediction] = useState("");
@@ -25,12 +26,12 @@ export default function Champ() {
   const RE = (R_TERRE / 1e3) * PX_KM; // rayon de la Terre dessiné (px)
 
   const hm = h * 1e3;
-  const G = champGravitation(hm);
-  const G0 = champSol();
-  const rapport = rapportChamp(hm);
-  const rKm = rayonOrbital(hm) / 1e3;
+  const G = champGravitation(hm, modele);
+  const G0 = champSol(modele);
+  const rapport = rapportChamp(hm, modele);
+  const rKm = rayonOrbital(hm, modele) / 1e3;
   const xp = CX + rKm * PX_KM;
-  const hMoitie = altitudePourFractionChamp(0.5) / 1e3;
+  const hMoitie = altitudePourFractionChamp(0.5, modele) / 1e3;
   const long = Math.max(6, 40 * rapport);
 
   const depuis = (ev: PointerEvent<SVGSVGElement>) => {
@@ -43,12 +44,12 @@ export default function Champ() {
   const echelle = Array.from({ length: 6 }, (_, i) => i * 10000);
   const courbe: Array<[number, number]> = Array.from({ length: 101 }, (_, i) => {
     const hh = (H_MAX * i) / 100;
-    return [hh / 1000, champGravitation(hh * 1e3)];
+    return [hh / 1000, champGravitation(hh * 1e3, modele)];
   });
 
   const pred = nombre(prediction);
   const predValide = prediction.trim() !== "" && Number.isFinite(pred) && pred >= 0 && pred <= H_MAX;
-  const ratioPred = predValide ? rapportChamp(pred * 1e3) : NaN;
+  const ratioPred = predValide ? rapportChamp(pred * 1e3, modele) : NaN;
 
   const simulation = (
     <Panneau titre="La Terre et son champ de gravitation">
@@ -219,7 +220,7 @@ export default function Champ() {
         </div>
         {predValide && solution && (
           <p className="rounded-lg bg-white px-3 py-2 text-sm text-fh-ardoise">
-            À {n2(pred, 0)} km, 𝒢 = {n2(champGravitation(pred * 1e3))} N/kg, soit {n2(ratioPred * 100, 1)} % de 𝒢₀. Valeur exacte du demi-champ : <strong>h ≈ {n2(hMoitie, 0)} km</strong> (écart : {n2(Math.abs(pred - hMoitie), 0)} km).
+            À {n2(pred, 0)} km, 𝒢 = {n2(champGravitation(pred * 1e3, modele))} N/kg, soit {n2(ratioPred * 100, 1)} % de 𝒢₀. Valeur exacte du demi-champ : <strong>h ≈ {n2(hMoitie, 0)} km</strong> (écart : {n2(Math.abs(pred - hMoitie), 0)} km).
           </p>
         )}
         {solution && (

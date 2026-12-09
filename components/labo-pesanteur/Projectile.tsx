@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { PESANTEURS, angleDePorteeMaximale, bilanProjectile, composantesInitiales, etatProjectile, pointsTrajectoire, poids, type ParamsProjectile } from "@/lib/pesanteur";
+import { MODELE_TD, type ModeleTerre, angleDePorteeMaximale, bilanProjectile, composantesInitiales, etatProjectile, pointsTrajectoire, poids, type ParamsProjectile } from "@/lib/pesanteur";
 import { Activites, Bouton, Case, Choix, Commandes, Curseur, Etiquette, FlechePx, Graphique, GraphiqueXY, MiseEnPage, Mesures, Objectif, PZ, Panneau, Repliable, Tex, Valeur, n2, ticksNets, useHorloge, useLargeur } from "./ui";
 
 type Mode = "horizontal" | "oblique" | "comparaison";
@@ -43,7 +43,7 @@ interface Trajet {
 }
 
 /** Expérience 6 : mouvement parabolique d'un projectile (lancer horizontal, oblique, comparaison). */
-export default function Projectile() {
+export default function Projectile({ modele = MODELE_TD }: { modele?: ModeleTerre }) {
   const [s, setS] = useState<Etat>(DEPART);
   const [chrono, setChrono] = useState(true);
   const [vecteurs, setVecteurs] = useState(true);
@@ -286,7 +286,7 @@ export default function Projectile() {
       <Curseur etiquette={s.mode === "horizontal" ? "Hauteur de lancement y₀" : "Hauteur initiale y₀"} valeur={s.h0} min={0} max={50} pas={0.5} decimales={1} unite="m" onChange={(v) => appliquer({ h0: v })} />
       <Curseur etiquette="Intensité de la pesanteur g" valeur={s.g} min={1} max={25} pas={0.01} decimales={2} unite="m/s²" onChange={(v) => appliquer({ g: v })} />
       <div role="group" aria-label="Valeurs de g prédéfinies" className="flex flex-wrap gap-2">
-        {PESANTEURS.map((p) => (
+        {modele.pesanteurs.map((p) => (
           <Choix key={p.id} actif={Math.abs(s.g - p.g) < 1e-9} onClick={() => appliquer({ g: p.g })}>
             {p.libelle} {n2(p.g, 2)}
           </Choix>

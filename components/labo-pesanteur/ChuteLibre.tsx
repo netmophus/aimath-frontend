@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { PESANTEURS, chuteLibre, etatChute, poids } from "@/lib/pesanteur";
+import { MODELE_TD, type ModeleTerre, chuteLibre, etatChute, poids } from "@/lib/pesanteur";
 import { Activites, Bouton, Case, Choix, Commandes, Curseur, Etiquette, FlechePx, Graphique, MiseEnPage, Mesures, Objectif, PZ, Panneau, Repliable, Tex, Valeur, n2, ticksNets, useHorloge } from "./ui";
 
 const W = 380;
@@ -16,7 +16,7 @@ const N_CHRONO = 10;
 const rayon = (m: number) => 9 + 9 * Math.cbrt(m / 20);
 
 /** Expérience 4 : chute libre de deux corps de masses différentes. */
-export default function ChuteLibre() {
+export default function ChuteLibre({ modele = MODELE_TD }: { modele?: ModeleTerre }) {
   const [hc, setHc] = useState(80);
   const [m1, setM1] = useState(1);
   const [m2, setM2] = useState(10);
@@ -133,7 +133,7 @@ export default function ChuteLibre() {
       <Curseur etiquette="Masse du corps 2" valeur={m2} min={0.1} max={20} pas={0.1} decimales={1} unite="kg" onChange={setM2} />
       <Curseur etiquette="Intensité de la pesanteur g" valeur={g} min={1} max={25} pas={0.01} decimales={2} unite="m/s²" onChange={(v) => { setG(v); horloge.arreter(); }} />
       <div role="group" aria-label="Valeurs de g prédéfinies" className="flex flex-wrap gap-2">
-        {PESANTEURS.map((p) => (
+        {modele.pesanteurs.map((p) => (
           <Choix key={p.id} actif={Math.abs(g - p.g) < 1e-9} onClick={() => { setG(p.g); horloge.arreter(); }}>
             {p.libelle} {n2(p.g, 2)}
           </Choix>

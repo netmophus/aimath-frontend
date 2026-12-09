@@ -5,6 +5,7 @@ import { IconArrowBigDown, IconArrowBigUp, IconAtom2, IconPlanet, IconSatellite,
 
 import CadreLabo from "@/components/labo-commun/CadreLabo";
 import type { LaboPesanteurData, OngletPesanteur } from "@/lib/laboPesanteur";
+import { modeleTerre, type ModeleTerre } from "@/lib/pesanteur";
 import Gravitation from "./Gravitation";
 import Champ from "./Champ";
 import Satellites from "./Satellites";
@@ -23,20 +24,20 @@ const EXPERIENCES: Array<{ id: OngletPesanteur; libelle: string; icone: ReactNod
   { id: "projectile", libelle: "Projectile", icone: <IconTargetArrow size={TAILLE} aria-hidden="true" className="text-violet-600" /> },
 ];
 
-function Experience({ id }: { id: OngletPesanteur }) {
+function Experience({ id, modele }: { id: OngletPesanteur; modele: ModeleTerre }) {
   switch (id) {
     case "gravitation":
-      return <Gravitation />;
+      return <Gravitation modele={modele} />;
     case "champ":
-      return <Champ />;
+      return <Champ modele={modele} />;
     case "satellites":
-      return <Satellites />;
+      return <Satellites modele={modele} />;
     case "chute":
-      return <ChuteLibre />;
+      return <ChuteLibre modele={modele} />;
     case "vertical":
-      return <LancerVertical />;
+      return <LancerVertical modele={modele} />;
     default:
-      return <Projectile />;
+      return <Projectile modele={modele} />;
   }
 }
 
@@ -75,7 +76,7 @@ export default function LaboPesanteur({ data }: { data: LaboPesanteurData }) {
       </nav>
       <div id="pesanteur-experience" className="min-w-0">
         <MemoireMesures.Provider value={{ valeurs: mesures, maj: setMesures }}>
-          <Experience id={actif} />
+          <Experience id={actif} modele={modeleTerre(data.constantes)} />
         </MemoireMesures.Provider>
       </div>
     </CadreLabo>

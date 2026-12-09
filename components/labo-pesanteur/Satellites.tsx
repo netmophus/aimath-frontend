@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { GM_TERRE, G_UNIV, M_TERRE, R_TERRE, T_SIDERALE, constanteKepler, orbiteCirculaire, orbiteGeostationnaire, positionOrbitale, sci } from "@/lib/pesanteur";
+import { MODELE_TD, constanteKepler, orbiteCirculaire, orbiteGeostationnaire, positionOrbitale, sci, type ModeleTerre } from "@/lib/pesanteur";
 import { Activites, Bouton, Case, Choix, Commandes, Curseur, Etiquette, FlechePx, GraphiqueXY, MiseEnPage, Mesures, Objectif, PZ, Panneau, Repliable, Tex, Valeur, n2, useHorloge } from "./ui";
 
 const TAILLE = 420;
@@ -17,7 +17,8 @@ const H_MAX = 50000;
 const dureeLisible = (s: number) => (s >= 7200 ? `${n2(s / 3600, 2)} h` : `${n2(s / 60, 1)} min`);
 
 /** Expérience 3 : satellites en orbite circulaire, troisième loi de Kepler, orbite géostationnaire. */
-export default function Satellites() {
+export default function Satellites({ modele = MODELE_TD }: { modele?: ModeleTerre }) {
+  const { GM: GM_TERRE, G: G_UNIV, M: M_TERRE, R: R_TERRE, Tsid: T_SIDERALE } = modele;
   const [h, setH] = useState(600); // km
   const [hB, setHB] = useState(3200);
   const [m, setM] = useState(1000);
@@ -25,9 +26,9 @@ export default function Satellites() {
   const [geo, setGeo] = useState(false);
   const [comparer, setComparer] = useState(false);
 
-  const geoOrb = orbiteGeostationnaire();
-  const A = orbiteCirculaire(geo ? geoOrb.h : h * 1e3);
-  const B = orbiteCirculaire(hB * 1e3);
+  const geoOrb = orbiteGeostationnaire(modele);
+  const A = orbiteCirculaire(geo ? geoOrb.h : h * 1e3, modele);
+  const B = orbiteCirculaire(hB * 1e3, modele);
   const hAff = A.h / 1e3;
 
   const horloge = useHorloge(DUREE_ANIM);
@@ -217,7 +218,7 @@ export default function Satellites() {
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Valeur etiquette="Force gravitationnelle F (A)">{n2(FA, 0)} N</Valeur>
-        <Valeur etiquette="4π² / (G M_T)">{sci(constanteKepler(), 4)} s²/m³</Valeur>
+        <Valeur etiquette="4π² / (G M_T)">{sci(constanteKepler(modele), 4)} s²/m³</Valeur>
       </div>
       <Tex bloc expr={`v=\\sqrt{\\dfrac{G\\,M_T}{r}}=\\sqrt{\\dfrac{${n2(GM_TERRE / 1e14, 5)}\\times10^{14}}{${n2(A.r / 1e6, 3)}\\times10^{6}}}=${n2(A.v, 0)}\\ \\text{m·s}^{-1}`} />
       <Tex bloc expr={`T=2\\pi\\sqrt{\\dfrac{r^3}{G\\,M_T}}=${n2(A.T, 0)}\\ \\text{s}`} />
@@ -233,7 +234,7 @@ export default function Satellites() {
           titre="Vitesse"
           xLabel="r (10³ km)"
           yLabel="v (km/s)"
-          series={[{ pts: rangee.map((r): [number, number] => [r / 1e6, orbiteCirculaire(r - R_TERRE).v / 1e3]), couleur: PZ.vitesse, libelle: "v(r)" }]}
+          series={[{ pts: rangee.map((r): [number, number] => [r / 1e6, orbiteCirculaire(r - R_TERRE, modele).v / 1e3]), couleur: PZ.vitesse, libelle: "v(r)" }]}
           marqueurs={marq((o) => ({ x: o.r / 1e6, y: o.v / 1e3 }))}
           xmin={6}
           xmax={57}
@@ -243,7 +244,7 @@ export default function Satellites() {
           titre="Période"
           xLabel="r (10³ km)"
           yLabel="T (h)"
-          series={[{ pts: rangee.map((r): [number, number] => [r / 1e6, orbiteCirculaire(r - R_TERRE).T / 3600]), couleur: PZ.trajectoire, libelle: "T(r)" }]}
+          series={[{ pts: rangee.map((r): [number, number] => [r / 1e6, orbiteCirculaire(r - R_TERRE, modele).T / 3600]), couleur: PZ.trajectoire, libelle: "T(r)" }]}
           marqueurs={marq((o) => ({ x: o.r / 1e6, y: o.T / 3600 }))}
           xmin={6}
           xmax={57}
@@ -254,7 +255,7 @@ export default function Satellites() {
             titre="Troisième loi de Kepler : T² en fonction de r³ (droite)"
             xLabel="r³ (10²² m³)"
             yLabel="T² (10⁸ s²)"
-            series={[{ pts: rangee.map((r): [number, number] => [r ** 3 / 1e22, orbiteCirculaire(r - R_TERRE).T ** 2 / 1e8]), couleur: PZ.geometrie, libelle: "T² = (4π²/GM) r³" }]}
+            series={[{ pts: rangee.map((r): [number, number] => [r ** 3 / 1e22, orbiteCirculaire(r - R_TERRE, modele).T ** 2 / 1e8]), couleur: PZ.geometrie, libelle: "T² = (4π²/GM) r³" }]}
             marqueurs={marq((o) => ({ x: o.r ** 3 / 1e22, y: o.T ** 2 / 1e8 }))}
             xmin={0}
             xmax={18}

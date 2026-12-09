@@ -2,7 +2,7 @@
 
 import { useState, type PointerEvent } from "react";
 
-import { forceGravitation, sci, texSci } from "@/lib/pesanteur";
+import { MODELE_TD, forceGravitation, sci, texSci, type ModeleTerre } from "@/lib/pesanteur";
 import { Activites, Bouton, Case, Curseur, Etiquette, FlechePx, GraphiqueXY, MiseEnPage, Mesures, Objectif, PZ, Panneau, Repliable, Tex, Valeur, n2, useLargeur, type SerieXY } from "./ui";
 
 interface Etat {
@@ -10,7 +10,8 @@ interface Etat {
   m2: number;
   r: number;
 }
-const DEPART: Etat = { m1: 2, m2: 3, r: 1 };
+const DEPART_TD: Etat = { m1: 2, m2: 3, r: 1 };
+const DEPART_TC: Etat = { m1: 100, m2: 200, r: 2 };
 const H = 270;
 const Y0 = 135;
 const LONG_FLECHE = 66;
@@ -20,7 +21,11 @@ const puissance = (x: number) => (x > 0 ? Math.floor(Math.log10(x)) : 0);
 const sup = (n: number) => String(n).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]);
 
 /** Expérience 1 : gravitation universelle (loi de Newton, actions réciproques). */
-export default function Gravitation() {
+export default function Gravitation({ modele = MODELE_TD }: { modele?: ModeleTerre }) {
+  const tc = modele.id === "tc";
+  const DEPART = tc ? DEPART_TC : DEPART_TD;
+  const [MMIN, MMAX, PASM] = tc ? [10, 1000, 10] : [1, 100, 1];
+  const [RMIN, RMAX] = tc ? [1, 20] : [0.5, 10];
   const [e, setE] = useState<Etat>(DEPART);
   const [ref, setRef] = useState<Etat>(DEPART);
   const [comparer, setComparer] = useState(true);
@@ -28,10 +33,12 @@ export default function Gravitation() {
   const [refScene, largeur] = useLargeur();
   const W = largeur > 0 ? Math.min(700, Math.max(300, largeur)) : 560;
   const X1 = W < 420 ? 52 : 90;
-  const PX_M = (W - X1 - (W < 420 ? 36 : 60)) / 10; // pixels par mètre (10 m occupent toute la largeur)
+  const PX_M = (W - X1 - (W < 420 ? 36 : 60)) / RMAX; // pixels par mètre (RMAX m occupent toute la largeur)
 
-  const F = forceGravitation(e.m1, e.m2, e.r);
-  const Fref = forceGravitation(ref.m1, ref.m2, ref.r);
+  const F = forceGravitation(e.m1, e.m2, e.r, modele);
+  const Fref = forceGravitation(ref.m1, ref.m2, ref.r, modele);
+  const a1 = e.m1 > 0 ? F / e.m1 : 0; // accélération du corps 1 due à la force mutuelle
+  const a2 = e.m2 > 0 ? F / e.m2 : 0;
   const rapport = Fref > 0 ? F / Fref : NaN;
   const x2 = X1 + e.r * PX_M;
   const maj = (m: Partial<Etat>) => setE((s) => ({ ...s, ...m }));
@@ -40,14 +47,14 @@ export default function Gravitation() {
     const rect = ev.currentTarget.getBoundingClientRect();
     if (rect.width === 0) return;
     const px = ((ev.clientX - rect.left) * W) / rect.width;
-    maj({ r: Math.min(10, Math.max(0.5, Math.round(((px - X1) / PX_M) * 100) / 100)) });
+    maj({ r: Math.min(RMAX, Math.max(RMIN, Math.round(((px - X1) / PX_M) * 100) / 100)) });
   };
 
-  const exp = puissance(forceGravitation(Math.max(e.m1, ref.m1), Math.max(e.m2, ref.m2), 0.5));
+  const exp = puissance(forceGravitation(Math.max(e.m1, ref.m1), Math.max(e.m2, ref.m2), RMIN, modele));
   const echelle = 10 ** exp;
   const courbe = (m1: number, m2: number): Array<[number, number]> => Array.from({ length: 96 }, (_, i) => {
-    const r = 0.5 + (9.5 * i) / 95;
-    return [r, forceGravitation(m1, m2, r) / echelle];
+    const r = RMIN + ((RMAX - RMIN) * i) / 95;
+    return [r, forceGravitation(m1, m2, r, modele) / echelle];
   });
   const series: SerieXY[] = [{ pts: courbe(e.m1, e.m2), couleur: PZ.force, libelle: "F(r) actuelle" }];
   if (comparer) series.push({ pts: courbe(ref.m1, ref.m2), couleur: PZ.axe, libelle: "référence", pointille: true });
@@ -111,9 +118,9 @@ export default function Gravitation() {
 
   const parametres = (
     <Repliable titre="Paramètres">
-      <Curseur etiquette="Masse m₁" valeur={e.m1} min={1} max={100} pas={1} decimales={0} unite="kg" onChange={(v) => maj({ m1: v })} />
-      <Curseur etiquette="Masse m₂" valeur={e.m2} min={1} max={100} pas={1} decimales={0} unite="kg" onChange={(v) => maj({ m2: v })} />
-      <Curseur etiquette="Distance r entre les centres" valeur={e.r} min={0.5} max={10} pas={0.05} decimales={2} unite="m" onChange={(v) => maj({ r: v })} />
+      <Curseur etiquette="Masse m₁" valeur={e.m1} min={MMIN} max={MMAX} pas={PASM} decimales={0} unite="kg" onChange={(v) => maj({ m1: v })} />
+      <Curseur etiquette="Masse m₂" valeur={e.m2} min={MMIN} max={MMAX} pas={PASM} decimales={0} unite="kg" onChange={(v) => maj({ m2: v })} />
+      <Curseur etiquette="Distance r entre les centres" valeur={e.r} min={RMIN} max={RMAX} pas={tc ? 0.1 : 0.05} decimales={tc ? 1 : 2} unite="m" onChange={(v) => maj({ r: v })} />
       <div className="flex flex-wrap gap-2">
         <Bouton onClick={() => setRef(e)}>Fixer comme référence</Bouton>
         <Bouton onClick={() => { setE(DEPART); setRef(DEPART); }}>Réinitialiser</Bouton>
@@ -134,8 +141,12 @@ export default function Gravitation() {
           {n2(e.m1, 0)} kg ; {n2(e.m2, 0)} kg
         </Valeur>
         <Valeur etiquette="Rapport F / F de référence">{n2(rapport, 3)}</Valeur>
+        {tc && <Valeur etiquette="Accélération du corps 1 : a₁ = F / m₁">{sci(a1)} m/s²</Valeur>}
+        {tc && <Valeur etiquette="Accélération du corps 2 : a₂ = F / m₂">{sci(a2)} m/s²</Valeur>}
+        {tc && <Valeur etiquette="Rapport a₁ / a₂ (= m₂ / m₁)">{n2(a2 > 0 ? a1 / a2 : NaN, 3)}</Valeur>}
       </div>
-      <Tex bloc expr={`F = G\\,\\dfrac{m_1\\,m_2}{r^2} = \\dfrac{6{,}67\\times10^{-11}\\times ${n2(e.m1, 0)}\\times ${n2(e.m2, 0)}}{${n2(e.r)}^2} = ${texSci(F)}\\ \\text{N}`} />
+      {tc && <p className="text-xs text-fh-ardoise/70">Les deux forces ont la même intensité, mais les accélérations dues à cette force mutuelle diffèrent si les masses diffèrent. Les positions des corps sont imposées pour cette étude paramétrique de l&apos;interaction.</p>}
+      <Tex bloc expr={`F = G\\,\\dfrac{m_1\\,m_2}{r^2} = \\dfrac{${texSci(modele.G, 4)}\\times ${n2(e.m1, 0)}\\times ${n2(e.m2, 0)}}{${n2(e.r)}^2} = ${texSci(F)}\\ \\text{N}`} />
       <p className="text-sm text-fh-ardoise">
         Par rapport à la référence : m₁ × {n2(q(e.m1, ref.m1), 2)}, m₂ × {n2(q(e.m2, ref.m2), 2)}, r × {n2(q(e.r, ref.r), 2)} ⇒ F × {n2(q(q(e.m1, ref.m1) * q(e.m2, ref.m2), q(e.r, ref.r) ** 2), 3)}.
       </p>
@@ -151,14 +162,41 @@ export default function Gravitation() {
         series={series}
         marqueurs={[{ x: e.r, y: F / echelle, couleur: PZ.force, libelle: "" }]}
         xmin={0}
-        xmax={10}
-        onX={(x) => maj({ r: Math.min(10, Math.max(0.5, Math.round(x * 20) / 20)) })}
+        xmax={RMAX}
+        onX={(x) => maj({ r: Math.min(RMAX, Math.max(RMIN, Math.round(x * 20) / 20)) })}
       />
       <p className="text-xs text-fh-ardoise/70">F est proportionnelle à 1/r² : quand r double, F est divisée par 4. Clique sur la courbe pour changer r.</p>
     </Panneau>
   );
 
-  const activites = (
+  const activitesTC = (
+    <Activites
+      liste={[
+        {
+          consigne: <>Prédis la valeur de F si on <strong>double m₁</strong> (m₁ = 100 kg → 200 kg, m₂ = 200 kg, r = 2 m), puis vérifie.</>,
+          action: { libelle: "Appliquer : m₁ = 200 kg", onClick: () => setE({ m1: 200, m2: 200, r: 2 }) },
+          reponse: <>F est proportionnelle à m₁ : elle est <strong>doublée</strong> (6,674×10⁻⁷ N, contre 3,337×10⁻⁷ N au départ).</>,
+        },
+        {
+          consigne: <>Conserve les masses et fais passer la distance de <strong>2 m à 4 m</strong>. La force est-elle divisée par 2 ou par 4 ?</>,
+          action: { libelle: "Appliquer : r = 4 m", onClick: () => setE({ m1: 100, m2: 200, r: 4 }) },
+          reponse: <>Elle est divisée par 2² = <strong>4</strong> : 8,3425×10⁻⁸ N (loi en inverse du carré de la distance).</>,
+        },
+        {
+          consigne: <>Choisis des masses très différentes (m₁ = 10 kg, m₂ = 1000 kg, r = 2 m). Le corps le plus massif exerce-t-il une force plus intense ?</>,
+          action: { libelle: "Appliquer : m₁ = 10 kg, m₂ = 1000 kg", onClick: () => setE({ m1: 10, m2: 1000, r: 2 }) },
+          reponse: <>Non : d&apos;après le principe des interactions, F⃗₁→₂ = −F⃗₂→₁ ; les deux forces ont la même intensité et des sens opposés.</>,
+        },
+        {
+          consigne: <>Avec m₁ = 100 kg et m₂ = 200 kg, compare les accélérations a₁ et a₂ dues à la force mutuelle.</>,
+          action: { libelle: "Appliquer : 100 kg, 200 kg, 2 m", onClick: () => setE({ m1: 100, m2: 200, r: 2 }) },
+          reponse: <>a₁ = F / m₁ = 3,337×10⁻⁹ m/s² et a₂ = F / m₂ = 1,6685×10⁻⁹ m/s² : <strong>a₁ = 2 a₂</strong>, car m₂ = 2 m₁.</>,
+        },
+      ]}
+    />
+  );
+
+  const activites = tc ? activitesTC : (
     <Activites
       liste={[
         {

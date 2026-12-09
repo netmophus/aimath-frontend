@@ -19,41 +19,84 @@ export const PESANTEURS = [
   { id: "mars", libelle: "Mars", g: 3.71 },
 ] as const;
 
+/**
+ * Jeu de constantes du laboratoire. « td » (par défaut) = valeurs historiques de la leçon 71 (Terminale D), inchangées ;
+ * « tc » = valeurs du cours de Terminale C (leçon 96) : G = 6,674×10⁻¹¹, M_T = 5,972×10²⁴ kg, R_T = 6371 km,
+ * paramètre gravitationnel conventionnel μ_T = G M_T = 3,986×10¹⁴ m³/s², rayon équatorial 6378 km, g = 10 ou 9,81 m/s².
+ */
+export interface ModeleTerre {
+  id: "td" | "tc";
+  /** constante de gravitation (N·m²·kg⁻²) */
+  G: number;
+  /** masse de la Terre (kg) */
+  M: number;
+  /** rayon terrestre moyen (m) */
+  R: number;
+  /** rayon équatorial (m), utilisé pour l'altitude géostationnaire conventionnelle */
+  Req: number;
+  /** paramètre gravitationnel μ = G M (m³/s²) */
+  GM: number;
+  /** période sidérale (s) */
+  Tsid: number;
+  /** pesanteurs proposées aux expériences locales */
+  pesanteurs: ReadonlyArray<{ id: string; libelle: string; g: number }>;
+}
+
+export const MODELE_TD: ModeleTerre = { id: "td", G: G_UNIV, M: M_TERRE, R: R_TERRE, Req: R_TERRE, GM: GM_TERRE, Tsid: T_SIDERALE, pesanteurs: PESANTEURS };
+
+export const MODELE_TC: ModeleTerre = {
+  id: "tc",
+  G: 6.674e-11,
+  M: 5.972e24,
+  R: 6.371e6,
+  Req: 6.378e6,
+  GM: 3.986e14,
+  Tsid: 86164,
+  pesanteurs: [
+    { id: "scolaire", libelle: "Terre (10 m/s²)", g: 10 },
+    { id: "terre", libelle: "Terre (9,81 m/s²)", g: 9.81 },
+    { id: "lune", libelle: "Lune", g: 1.62 },
+    { id: "mars", libelle: "Mars", g: 3.71 },
+  ],
+};
+
+export const modeleTerre = (id: "td" | "tc"): ModeleTerre => (id === "tc" ? MODELE_TC : MODELE_TD);
+
 const fini = (x: number, repli = 0) => (Number.isFinite(x) ? x : repli);
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
 // --- 1. Gravitation universelle ----------------------------------------------------------------------------------------
 
 /** Intensité de la force gravitationnelle entre deux masses ponctuelles : F = G m₁ m₂ / r² (N). */
-export function forceGravitation(m1: number, m2: number, r: number): number {
-  if (!(r > 0)) return 0;
-  return fini((G_UNIV * m1 * m2) / (r * r));
+export function forceGravitation(m1: number, m2: number, r: number, mod: ModeleTerre = MODELE_TD): number {
+  if (!(r > 0) || !(m1 > 0) || !(m2 > 0)) return 0;
+  return fini((mod.G * m1 * m2) / (r * r));
 }
 
 // --- 2. Champ de gravitation terrestre ------------------------------------------------------------------------------
 
 /** Distance au centre de la Terre pour une altitude h (m). */
-export const rayonOrbital = (h: number) => R_TERRE + Math.max(0, h);
+export const rayonOrbital = (h: number, mod: ModeleTerre = MODELE_TD) => mod.R + Math.max(0, h);
 
 /** Norme du champ de gravitation à l'altitude h (m) : 𝒢(h) = G M_T / (R_T + h)² (N·kg⁻¹). */
-export function champGravitation(h: number): number {
-  const r = rayonOrbital(h);
-  return fini(GM_TERRE / (r * r));
+export function champGravitation(h: number, mod: ModeleTerre = MODELE_TD): number {
+  const r = rayonOrbital(h, mod);
+  return fini(mod.GM / (r * r));
 }
 
 /** 𝒢₀ : champ à la surface de la Terre. */
-export const champSol = () => champGravitation(0);
+export const champSol = (mod: ModeleTerre = MODELE_TD) => champGravitation(0, mod);
 
 /** Rapport 𝒢(h)/𝒢₀ = (R_T / (R_T + h))². */
-export function rapportChamp(h: number): number {
-  const q = R_TERRE / rayonOrbital(h);
+export function rapportChamp(h: number, mod: ModeleTerre = MODELE_TD): number {
+  const q = mod.R / rayonOrbital(h, mod);
   return q * q;
 }
 
 /** Altitude (m) à laquelle 𝒢 vaut la fraction `f` de 𝒢₀ (0 < f ≤ 1) : h = R_T (1/√f − 1). */
-export function altitudePourFractionChamp(f: number): number {
+export function altitudePourFractionChamp(f: number, mod: ModeleTerre = MODELE_TD): number {
   if (!(f > 0 && f <= 1)) return NaN;
-  return R_TERRE * (1 / Math.sqrt(f) - 1);
+  return mod.R * (1 / Math.sqrt(f) - 1);
 }
 
 // --- 3. Satellites ---------------------------------------------------------------------------------------------------
@@ -76,23 +119,26 @@ export interface Orbite {
 }
 
 /** Orbite circulaire d'altitude h (m). La masse du satellite n'intervient pas. */
-export function orbiteCirculaire(h: number): Orbite {
-  const r = rayonOrbital(h);
-  const v = Math.sqrt(GM_TERRE / r);
-  const T = 2 * Math.PI * Math.sqrt((r * r * r) / GM_TERRE);
-  return { h: r - R_TERRE, r, v, T, a: GM_TERRE / (r * r), omega: (2 * Math.PI) / T, kepler: (T * T) / (r * r * r) };
+export function orbiteCirculaire(h: number, mod: ModeleTerre = MODELE_TD): Orbite {
+  const r = rayonOrbital(h, mod);
+  const v = Math.sqrt(mod.GM / r);
+  const T = 2 * Math.PI * Math.sqrt((r * r * r) / mod.GM);
+  return { h: r - mod.R, r, v, T, a: mod.GM / (r * r), omega: (2 * Math.PI) / T, kepler: (T * T) / (r * r * r) };
 }
 
 /** Constante théorique de la troisième loi de Kepler : 4π² / (G M_T). */
-export const constanteKepler = () => (4 * Math.PI * Math.PI) / GM_TERRE;
+export const constanteKepler = (mod: ModeleTerre = MODELE_TD) => (4 * Math.PI * Math.PI) / mod.GM;
 
 /** Rayon de l'orbite de période T (s) : r = (G M_T T² / 4π²)^(1/3). */
-export function rayonPourPeriode(T: number): number {
-  return Math.cbrt((GM_TERRE * T * T) / (4 * Math.PI * Math.PI));
+export function rayonPourPeriode(T: number, mod: ModeleTerre = MODELE_TD): number {
+  return Math.cbrt((mod.GM * T * T) / (4 * Math.PI * Math.PI));
 }
 
 /** Orbite géostationnaire (période sidérale). */
-export const orbiteGeostationnaire = (): Orbite => orbiteCirculaire(rayonPourPeriode(T_SIDERALE) - R_TERRE);
+export const orbiteGeostationnaire = (mod: ModeleTerre = MODELE_TD): Orbite => orbiteCirculaire(rayonPourPeriode(mod.Tsid, mod) - mod.R, mod);
+
+/** Altitude géostationnaire conventionnelle, comptée depuis le rayon équatorial (m). */
+export const altitudeGeostationnaireEquatoriale = (mod: ModeleTerre = MODELE_TD): number => rayonPourPeriode(mod.Tsid, mod) - mod.Req;
 
 /** Position d'un satellite en orbite circulaire dans son plan : x = r cos(ωt + θ₀), y = r sin(ωt + θ₀). */
 export function positionOrbitale(o: Orbite, t: number, theta0 = 0): { x: number; y: number; theta: number } {
