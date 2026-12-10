@@ -8,7 +8,7 @@ import Deviation from "@/components/labo-champ-electrique/Deviation";
 import Ecran from "@/components/labo-champ-electrique/Ecran";
 import Force from "@/components/labo-champ-electrique/Force";
 import Oscillographe from "@/components/labo-champ-electrique/Oscillographe";
-import type { Preset } from "@/components/labo-champ-electrique/commun";
+import { fmtTex, type Preset } from "@/components/labo-champ-electrique/commun";
 import { EXPERIENCES, type ModuleId } from "@/components/labo-champ-electrique/experiences";
 import { QUESTIONS } from "@/components/labo-champ-electrique/questions";
 import {
@@ -91,5 +91,15 @@ describe("rendu des modules (valeurs de cours)", () => {
     expect(brut(rendre("ecran", { part: "neutron" }))).toMatch(/neutre/);
     expect(brut(rendre("acceleration", { part: "neutron", mode: "B" }))).toMatch(/neutre/);
     expect(brut(rendre("oscillographe", { type: "constant", cy: 0.1 }))).not.toMatch(/NaN/);
+  });
+});
+
+describe("fmtTex (formules KaTeX)", () => {
+  it("n'émet aucun caractère Unicode hors LaTeX", () => {
+    for (const x of [2000, 12345.6, 1.87e7, -4e-5, 0.0123, 0]) expect(fmtTex(x)).toMatch(/^[0-9A-Za-z{},\\^.\-]+$/);
+  });
+  it("écrit l'espace fine, la virgule et la puissance de dix en LaTeX", () => {
+    expect(fmtTex(2000)).toBe("2\\,000");
+    expect(fmtTex(1.87e7)).toBe("1{,}87\\times10^{7}");
   });
 });

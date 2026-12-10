@@ -48,6 +48,15 @@ export function fmt(x: number, d = 3): string {
   return `${Number(mant.toFixed(d - 1)).toString().replace(".", ",")}×10${String(e).split("").map((c) => SUP[c] ?? c).join("")}`;
 }
 
+/** Même nombre que `fmt`, écrit en LaTeX (espace fine `\,`, virgule décimale `{,}`, puissance de dix) pour une formule KaTeX. */
+export function fmtTex(x: number, d = 3): string {
+  const INV: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+  return fmt(x, d)
+    .replace(",", "{,}")
+    .replace(/\u202f/g, "\\,")
+    .replace(/×10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)/, (_m, sup: string) => "\\times10^{" + sup.split("").map((c) => INV[c]).join("") + "}");
+}
+
 /** Préfixe SI adapté à l'ordre de grandeur de `maxAbs` : { k, u } avec valeur affichée = valeur SI × k, unité u. */
 export function prefixe(maxAbs: number, unite: string): { k: number; u: string } {
   const a = Math.abs(maxAbs);

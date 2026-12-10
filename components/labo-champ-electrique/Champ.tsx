@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { champY } from "@/lib/champElectrique";
 import { Bouton, Case, Choix, Curseur, FlechePx, GraphiqueXY, MiseEnPage, Objectif, Panneau, Repliable, Tex, Valeur } from "../labo-pesanteur/ui";
-import { Alerte, COL, fmt, num, str, type Preset } from "./commun";
+import { Alerte, COL, fmt, fmtTex, num, str, type Preset } from "./commun";
 
 const W = 420;
 const H = 300;
@@ -122,7 +122,7 @@ export default function Champ({ init }: { init?: Preset }) {
         <Valeur etiquette="Norme |E|">{fmt(Math.abs(E))} V/m</Valeur>
         <Valeur etiquette="Sens">{E > 0 ? "vers +y (haut)" : E < 0 ? "vers −y (bas)" : "aucun champ"}</Valeur>
       </div>
-      <Tex bloc expr={`E_y=\\dfrac{U_d}{d}=\\dfrac{${fmt(U)}}{${fmt(d)}}=${fmt(E)}\\ \\text{V·m}^{-1}`} />
+      <Tex bloc expr={`E_y=\\dfrac{U_d}{d}=\\dfrac{${fmtTex(U)}}{${fmtTex(d)}}=${fmtTex(E)}\\ \\text{V·m}^{-1}`} />
     </Panneau>
   );
 
