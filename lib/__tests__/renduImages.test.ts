@@ -17,9 +17,16 @@ describe("images dans le Markdown des leçons", () => {
     expect(html).toContain("Les massifs rocheux sont transformés.");
   });
 
-  it("reste dans le flux : pas de carrousel, de modale, de bouton ni d'animation", () => {
+  it("reste dans le flux : pas de carrousel ni d'animation, et la vue agrandie n'est pas rendue avant le clic", () => {
     const html = rendre(md);
-    expect(html).not.toMatch(/<button|role="dialog"|animate|carousel/i);
+    expect(html).not.toMatch(/role="dialog"|animate|carousel/i);
+  });
+
+  it("l'image est agrandissable : un seul bouton accessible, avec le texte alternatif dans son nom", () => {
+    const html = rendre(md);
+    expect(html.match(/<button/g)).toHaveLength(1);
+    expect(html).toContain("Agrandir la figure");
+    expect(html).toContain("Paysage de l&#x27;Aïr");
   });
 
   it("proportions préservées (hauteur auto, object-contain) et jamais plus large que l'écran", () => {

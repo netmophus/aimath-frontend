@@ -1,6 +1,6 @@
 "use client";
 
-import { IconBook, IconCreditCard, IconHelp, IconHome, IconUser, type TablerIcon } from "@tabler/icons-react";
+import { BookOpen, CircleHelp, CreditCard, LayoutDashboard, UserRound, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,27 +10,24 @@ interface Onglet {
   cle: RubriqueNav;
   label: string;
   href: string;
-  icone: TablerIcon;
+  icone: LucideIcon;
 }
 
 /**
- * Barre de navigation basse, fixe, commune à tout l'espace élève (rendue une
- * seule fois par EleveLayoutClient) — persiste du dashboard aux pages
- * programme/leçon/profil. Barre blanche arrondie et flottante (ombre légère), icônes
- * bleu foncé ; la rubrique active (celle de la page réellement affichée) est en capsule bleu pâle.
+ * Navigation basse de l'espace élève sur téléphone et tablette (masquée à partir de 1024 px, où la barre latérale
+ * prend le relais — voir BarreLateraleEleve). Barre compacte fixée au bord inférieur, qui respecte la zone de
+ * sécurité des téléphones ; la rubrique active est en bleu teinté, graisse renforcée.
  *
- * Routes : « Accueil » → /eleve (tableau de bord de l'espace élève, actif
- * uniquement dessus) ; « Cours » → /eleve#mes-matieres (seule page qui liste
- * les matières), actif sur programmes/leçons/résolution ; « Abonnement » → /eleve/abonnement (actif aussi sur
- * /eleve/mes-cartes). La détection de la rubrique active est dans
- * lib/navEleve.ts (par segment de chemin, sous-pages incluses).
+ * Routes : « Accueil » → /eleve (actif uniquement dessus) ; « Cours » → /eleve#mes-matieres (actif sur programmes,
+ * leçons et résolution) ; « Abonnement » → /eleve/abonnement (actif aussi sur /eleve/mes-cartes). La détection de la
+ * rubrique active est dans lib/navEleve.ts (par segment de chemin, sous-pages incluses).
  */
 const ONGLETS: Onglet[] = [
-  { cle: "accueil", label: "Accueil", href: "/eleve", icone: IconHome },
-  { cle: "cours", label: "Cours", href: "/eleve#mes-matieres", icone: IconBook },
-  { cle: "abonnement", label: "Abo", href: "/eleve/abonnement", icone: IconCreditCard },
-  { cle: "aide", label: "Aide", href: "/eleve/aide", icone: IconHelp },
-  { cle: "profil", label: "Profil", href: "/eleve/profil", icone: IconUser },
+  { cle: "accueil", label: "Accueil", href: "/eleve", icone: LayoutDashboard },
+  { cle: "cours", label: "Cours", href: "/eleve#mes-matieres", icone: BookOpen },
+  { cle: "abonnement", label: "Abonnement", href: "/eleve/abonnement", icone: CreditCard },
+  { cle: "aide", label: "Aide", href: "/eleve/aide", icone: CircleHelp },
+  { cle: "profil", label: "Profil", href: "/eleve/profil", icone: UserRound },
 ];
 
 export default function BarreNavBasse() {
@@ -38,28 +35,29 @@ export default function BarreNavBasse() {
   const active = rubriqueActive(pathname);
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-4">
-      <nav
-        className="pointer-events-auto mx-auto flex max-w-[1100px] items-stretch gap-1 rounded-[24px] border border-[#102A66]/10 bg-white p-1.5 shadow-[0_4px_18px_rgba(16,42,102,0.12)] sm:gap-2 sm:rounded-[28px] sm:p-2"
-        aria-label="Navigation principale"
-      >
+    <nav
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-ac-bord bg-ac-lateral px-1 pb-[env(safe-area-inset-bottom)] lg:hidden"
+      aria-label="Navigation principale"
+    >
+      <ul className="mx-auto flex max-w-[640px] items-stretch py-1.5">
         {ONGLETS.map(({ cle, label, href, icone: Icone }) => {
           const estActif = cle === active;
           return (
-            <Link
-              key={cle}
-              href={href}
-              aria-current={estActif ? "page" : undefined}
-              className={`flex min-h-[52px] min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-[18px] px-1 py-1.5 text-[#102A66] transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#102A66] motion-reduce:transition-none sm:min-h-[60px] sm:rounded-3xl ${
-                estActif ? "bg-[#E4ECFF] shadow-[inset_0_0_0_1.5px_rgba(16,42,102,0.28)]" : "hover:bg-[#F1F5FF]"
-              }`}
-            >
-              <Icone className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" stroke={estActif ? 2.25 : 1.75} aria-hidden="true" />
-              <span className={`text-[11px] leading-tight sm:text-sm ${estActif ? "font-extrabold" : "font-medium"}`}>{label}</span>
-            </Link>
+            <li key={cle} className="min-w-0 flex-1">
+              <Link
+                href={href}
+                aria-current={estActif ? "page" : undefined}
+                className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-lg px-0.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ac-bleu ${
+                  estActif ? "bg-ac-teinte-bleue text-ac-bleu" : "text-ac-texte-2 hover:bg-ac-carte-douce"
+                }`}
+              >
+                <Icone className="h-5 w-5 shrink-0" strokeWidth={estActif ? 2.25 : 1.9} aria-hidden="true" />
+                <span className={`max-w-full truncate text-[10px] leading-tight sm:text-[11px] ${estActif ? "font-bold" : "font-medium"}`}>{label}</span>
+              </Link>
+            </li>
           );
         })}
-      </nav>
-    </div>
+      </ul>
+    </nav>
   );
 }

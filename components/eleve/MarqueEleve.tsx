@@ -13,14 +13,20 @@ const LOGO_FILENAME = "fahimta.png";
  * son texte n'est pas personnalisable en deux teintes sans changer un
  * composant partagé par d'autres pages (admin, public).
  */
-export default function MarqueEleve() {
+interface MarqueEleveProps {
+  /** « entete » : sur fond bleu (texte blanc). « lateral » : sur la barre latérale claire ou sombre (couleurs du thème). */
+  variante?: "entete" | "lateral";
+}
+
+export default function MarqueEleve({ variante = "entete" }: MarqueEleveProps) {
+  const lateral = variante === "lateral";
   const logoPath = path.join(process.cwd(), "public", LOGO_FILENAME);
   const aLeLogo = fs.existsSync(logoPath);
 
   return (
     <span className="inline-flex items-center gap-2">
       {aLeLogo && (
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 p-1">
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-1 ${lateral ? "bg-ac-teinte-bleue" : "bg-white/90"}`}>
           <Image
             src={`/${LOGO_FILENAME}`}
             alt="Fahimta"
@@ -31,7 +37,7 @@ export default function MarqueEleve() {
           />
         </span>
       )}
-      <span className="text-xl font-bold tracking-tight text-white">
+      <span className={`text-xl font-bold tracking-tight ${lateral ? "text-ac-texte" : "text-white"}`}>
         Fahimta
       </span>
     </span>

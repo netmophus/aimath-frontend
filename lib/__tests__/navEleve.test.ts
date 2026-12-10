@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { rubriqueActive } from "@/lib/navEleve";
+import { rubriqueActive, rubriqueActiveLaterale } from "@/lib/navEleve";
 
 describe("rubriqueActive : barre de navigation basse de l'élève", () => {
   it("Accueil : le tableau de bord /eleve (et non la page publique)", () => {
@@ -28,5 +28,34 @@ describe("rubriqueActive : barre de navigation basse de l'élève", () => {
     expect(rubriqueActive("/eleve/aidexyz")).toBeNull();
     expect(rubriqueActive("/eleve/resoudre-autre")).toBeNull();
     expect(rubriqueActive("/eleve/videos")).toBeNull();
+  });
+});
+
+describe("rubriqueActiveLaterale : barre latérale de l'élève (ordinateur)", () => {
+  it("Accueil n'est actif que sur le tableau de bord", () => {
+    expect(rubriqueActiveLaterale("/eleve")).toBe("accueil");
+    for (const p of ["/eleve/programmes/3", "/eleve/lecons/16", "/eleve/aide"]) {
+      expect(rubriqueActiveLaterale(p)).not.toBe("accueil");
+    }
+  });
+
+  it("Mes cours : programmes et leçons ; Résoudre et Hors-ligne ont leur propre entrée", () => {
+    expect(rubriqueActiveLaterale("/eleve/programmes/3")).toBe("cours");
+    expect(rubriqueActiveLaterale("/eleve/lecons/16")).toBe("cours");
+    expect(rubriqueActiveLaterale("/eleve/resoudre")).toBe("resoudre");
+    expect(rubriqueActiveLaterale("/eleve/telechargees")).toBe("hors-ligne");
+  });
+
+  it("Abonnement (avec mes cartes), Aide et Profil", () => {
+    expect(rubriqueActiveLaterale("/eleve/abonnement")).toBe("abonnement");
+    expect(rubriqueActiveLaterale("/eleve/mes-cartes")).toBe("abonnement");
+    expect(rubriqueActiveLaterale("/eleve/aide/nouvelle")).toBe("aide");
+    expect(rubriqueActiveLaterale("/eleve/profil")).toBe("profil");
+  });
+
+  it("aucune entrée active pour un faux préfixe ou une page inconnue", () => {
+    expect(rubriqueActiveLaterale("/eleve/resoudre-autre")).toBeNull();
+    expect(rubriqueActiveLaterale("/eleve/telechargeesxyz")).toBeNull();
+    expect(rubriqueActiveLaterale("/")).toBeNull();
   });
 });

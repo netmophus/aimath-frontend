@@ -9,5 +9,7 @@ import EleveLayoutClient from "@/components/eleve/EleveLayoutClient";
  * fichier "use client" (voir app/admin/layout.tsx pour le même motif).
  */
 export default function EleveLayout({ children }: { children: ReactNode }) {
-  return <EleveLayoutClient logo={<MarqueEleve />}>{children}</EleveLayoutClient>;
+  return <EleveLayoutClient logo={<MarqueEleve />} logoLateral={<MarqueEleve variante="lateral" />}>
+      {children}
+    </EleveLayoutClient>;
 }

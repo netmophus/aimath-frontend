@@ -27,3 +27,21 @@ export function rubriqueActive(pathname: string): RubriqueNav | null {
   if (sousChemin(pathname, "/eleve/profil")) return "profil";
   return null;
 }
+
+/**
+ * Rubrique active de la barre LATÉRALE (ordinateur) : plus fine que celle de la barre basse mobile,
+ * car « Résoudre un exercice » et « Hors-ligne » y ont leur propre entrée.
+ * « Accueil » n'est actif que sur /eleve ; « Mes cours » sur programmes et leçons.
+ */
+export type RubriqueLaterale = "accueil" | "cours" | "resoudre" | "hors-ligne" | "abonnement" | "aide" | "profil";
+
+export function rubriqueActiveLaterale(pathname: string): RubriqueLaterale | null {
+  if (pathname === "/eleve") return "accueil";
+  if (sousChemin(pathname, "/eleve/resoudre")) return "resoudre";
+  if (sousChemin(pathname, "/eleve/telechargees")) return "hors-ligne";
+  if (["/eleve/programmes", "/eleve/lecons"].some((b) => sousChemin(pathname, b))) return "cours";
+  if (BASES_ABONNEMENT.some((b) => sousChemin(pathname, b))) return "abonnement";
+  if (sousChemin(pathname, "/eleve/aide")) return "aide";
+  if (sousChemin(pathname, "/eleve/profil")) return "profil";
+  return null;
+}

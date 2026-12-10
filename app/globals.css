@@ -25,12 +25,92 @@
    * marque des pages d'authentification) — plus lisible que fh-orange sur
    * fh-bleu/fh-bleu-charbon, distinct de fh-accent (pensé pour fond clair). */
   --color-fh-orange-clair: #f0955a;
+
+  /* Tableau de bord élève : voir les variables --ac-* plus bas. */
+  --color-ac-fond: var(--ac-fond);
+  --color-ac-lateral: var(--ac-lateral);
+  --color-ac-carte: var(--ac-carte);
+  --color-ac-carte-douce: var(--ac-carte-douce);
+  --color-ac-bord: var(--ac-bord);
+  --color-ac-texte: var(--ac-texte);
+  --color-ac-texte-2: var(--ac-texte-2);
+  --color-ac-bleu: var(--ac-bleu);
+  --color-ac-bleu-profond: var(--ac-bleu-profond);
+  --color-ac-bleu-nuit: var(--ac-bleu-nuit);
+  --color-ac-reprise-a: var(--ac-reprise-a);
+  --color-ac-reprise-b: var(--ac-reprise-b);
+  --color-ac-reprise-c: var(--ac-reprise-c);
+  --color-ac-teinte-bleue: var(--ac-teinte-bleue);
+  --color-ac-abo-fond: var(--ac-abo-fond);
+  --color-ac-abo-bord: var(--ac-abo-bord);
+  --color-ac-abo-texte: var(--ac-abo-texte);
+  --color-ac-orange: var(--ac-orange);
+  --color-ac-orange-bouton: var(--ac-orange-bouton);
+  --color-ac-orange-bouton-survol: var(--ac-orange-bouton-survol);
+  --color-ac-maths-a: var(--ac-maths-a);
+  --color-ac-maths-b: var(--ac-maths-b);
+  --color-ac-physique-a: var(--ac-physique-a);
+  --color-ac-physique-b: var(--ac-physique-b);
+  --color-ac-chimie-a: var(--ac-chimie-a);
+  --color-ac-chimie-b: var(--ac-chimie-b);
+  --color-ac-svt-a: var(--ac-svt-a);
+  --color-ac-svt-b: var(--ac-svt-b);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+  }
+}
+
+/* Palette du tableau de bord élève (/eleve) : variables CSS à deux jeux de valeurs (clair / sombre,
+   selon prefers-color-scheme), exposées ci-dessous comme couleurs Tailwind « ac-* ».
+   Le reste de l'espace élève garde ses couleurs actuelles. */
+:root {
+  --ac-fond: #f4f6fb;
+  --ac-lateral: #ffffff;
+  --ac-carte: #ffffff;
+  --ac-carte-douce: #f8faff;
+  --ac-bord: #e2e8f0;
+  --ac-texte: #172554;
+  --ac-texte-2: #64748b;
+  --ac-bleu: #2448d8;
+  --ac-bleu-profond: #182b70;
+  --ac-bleu-nuit: #172554;
+  --ac-reprise-a: #2448d8;
+  --ac-reprise-b: #182b70;
+  --ac-reprise-c: #172554;
+  --ac-teinte-bleue: #e8eeff;
+  --ac-abo-fond: #fff4ec;
+  --ac-abo-bord: #fed7aa;
+  --ac-abo-texte: #9a3412;
+  --ac-orange: #ea580c;
+  --ac-orange-bouton: #c2410c;
+  --ac-orange-bouton-survol: #9a3412;
+  --ac-maths-a: #ea580c;
+  --ac-maths-b: #c2410c;
+  --ac-physique-a: #0891b2;
+  --ac-physique-b: #155e75;
+  --ac-chimie-a: #7c3aed;
+  --ac-chimie-b: #5b21b6;
+  --ac-svt-a: #059669;
+  --ac-svt-b: #047857;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ac-fond: #0b1120;
+    --ac-lateral: #0f1628;
+    --ac-carte: #121a2e;
+    --ac-carte-douce: #17213a;
+    --ac-bord: #243049;
+    --ac-texte: #e8edfb;
+    --ac-texte-2: #9fb0cc;
+    --ac-bleu: #8fa8ff;
+    --ac-teinte-bleue: rgba(79, 110, 255, 0.18);
+    --ac-abo-fond: #2b1a10;
+    --ac-abo-bord: #7c3a12;
+    --ac-abo-texte: #fdba74;
   }
 }
 

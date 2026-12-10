@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { Hourglass } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { type Role, type Statut } from "@/lib/api";
 import { useAuth, type AuthUser } from "@/lib/auth";
 import BandeauHorsLigne from "./BandeauHorsLigne";
+import BarreLateraleEleve from "./BarreLateraleEleve";
 import BarreNavBasse from "./BarreNavBasse";
 
 interface EleveLayoutClientProps {
   children: ReactNode;
   /** Logo pré-rendu par un composant serveur — voir app/eleve/layout.tsx. */
   logo: ReactNode;
+  /** Variante du logo pour la barre latérale (couleurs du thème), pré-rendue de la même façon. */
+  logoLateral: ReactNode;
 }
 
 const REDIRECTION_AUTRE_ROLE: Partial<Record<Role, string>> = {
@@ -63,9 +67,7 @@ function EcranAttente({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-fh-creme px-6 text-center">
-      <span className="text-4xl" aria-hidden="true">
-        ⏳
-      </span>
+      <Hourglass className="h-10 w-10 text-fh-bleu" aria-hidden="true" />
       <h1 className="text-lg font-bold text-fh-bleu">{info.titre}</h1>
       <p className="max-w-sm text-sm text-fh-ardoise">{info.texte}</p>
       {classe && <p className="text-xs text-fh-ardoise/70">Classe : {classe}</p>}
@@ -81,21 +83,18 @@ function EcranAttente({
 }
 
 /**
- * Garde d'accès élève + barre supérieure simple (pas de sidebar : l'élève
- * est surtout sur téléphone). Le vrai rempart reste l'API (JWT +
+ * Garde d'accès élève + structure de l'espace : barre latérale à partir de 1024 px, navigation basse en dessous,
+ * barre supérieure bleue sur les pages hors accueil des petits écrans. Le vrai rempart reste l'API (JWT +
  * IsEleveActif) — cette garde n'est qu'un confort d'UI.
  */
-export default function EleveLayoutClient({ children, logo }: EleveLayoutClientProps) {
+export default function EleveLayoutClient({ children, logo, logoLateral }: EleveLayoutClientProps) {
   const { user, isLoading, isAuthenticated, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
 
-  // Le dashboard (/eleve) a sa propre ligne de salut + carte vedette (voir
-  // components/eleve/SalutEleve.tsx et CarteReprendre.tsx) : afficher la
-  // barre du layout par-dessus ferait doublon. Sur toutes les autres pages
-  // élève (programme, leçon, placeholders), cette barre reste la seule chrome
-  // disponible (logo, nom, classe, déconnexion) — on ne la retire donc que
-  // sur cette route précise.
+  // Le dashboard (/eleve) a son propre en-tête (voir components/eleve/accueil/EnTeteAccueil.tsx) : la barre bleue
+  // du layout ferait doublon. Sur les autres pages élève, cette barre reste la chrome des écrans < 1024 px
+  // (logo, nom, classe, déconnexion) ; à partir de 1024 px, la barre latérale la remplace partout.
   const estDashboard = pathname === "/eleve";
 
   const estEleve = isAuthenticated && user?.role === "eleve";
@@ -139,10 +138,13 @@ export default function EleveLayoutClient({ children, logo }: EleveLayoutClientP
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-fh-creme">
+    <div className={`min-h-screen lg:flex ${estDashboard ? "bg-ac-fond" : "bg-fh-creme"}`}>
+      <BarreLateraleEleve logo={logoLateral} user={user} classe={classe} onLogout={handleLogout} />
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
       <BandeauHorsLigne />
       {!estDashboard && (
-        <header className="bg-fh-bleu px-4 py-4 text-white sm:px-6">
+        // À partir de 1024 px, la barre latérale porte le logo, le profil et la déconnexion : cet en-tête n'y est plus affiché.
+        <header className="bg-fh-bleu px-4 py-4 text-white sm:px-6 lg:hidden">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             {/* Ligne 1 (mobile) : marque + déconnexion. À partir de md:, la
                 déconnexion rejoint le bloc utilisateur à droite (2e <div>
@@ -195,8 +197,9 @@ export default function EleveLayoutClient({ children, logo }: EleveLayoutClientP
           </div>
         </header>
       )}
-      <main className={estDashboard ? "flex-1" : "flex-1 px-4 pt-5 pb-28 sm:px-6 sm:pb-32"}>{children}</main>
+      <main className={estDashboard ? "flex-1" : "flex-1 px-4 pt-5 pb-24 sm:px-6 lg:pb-8"}>{children}</main>
       <BarreNavBasse />
+      </div>
     </div>
   );
 }
