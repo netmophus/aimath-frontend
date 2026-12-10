@@ -37,6 +37,7 @@ import { remarkCirculaire } from "@/lib/remarkCirculaire";
 import { remarkPlanIncline } from "@/lib/remarkPlanIncline";
 import { remarkChimie } from "@/lib/remarkChimie";
 import CourbeFonctionBloc from "@/components/CourbeFonctionBloc";
+import ImageAgrandissable from "@/components/ImageAgrandissable";
 import TableauVariationsBloc from "@/components/TableauVariationsBloc";
 import HorlogeModulaireBloc from "@/components/HorlogeModulaireBloc";
 import CalculateurCongruenceBloc from "@/components/CalculateurCongruenceBloc";
@@ -216,23 +217,12 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
             return <figure>{props.children}</figure>;
           },
           // Image Markdown ![texte alternatif](url "légende") : adaptée à la lecture (responsive, proportions
-          // conservées, légende visible sous l'image). Rendue en <span> pour rester valide dans le <p> que
-          // react-markdown ouvre autour d'une image. Aucune animation, aucun zoom modal.
+          // conservées, légende visible sous l'image) et agrandissable en plein écran au clic
+          // (voir ImageAgrandissable). Rendue en <span> pour rester valide dans le <p> que react-markdown
+          // ouvre autour d'une image.
           img: ({ src, alt, title }) => {
             if (typeof src !== "string" || !src) return null;
-            return (
-              <span className="my-4 block">
-                {/* eslint-disable-next-line @next/next/no-img-element -- dimensions inconnues dans un contenu Markdown */}
-                <img
-                  src={src}
-                  alt={alt ?? ""}
-                  loading="lazy"
-                  decoding="async"
-                  className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full rounded-lg border border-fh-ardoise/10 object-contain"
-                />
-                {title ? <span className="mx-auto mt-1.5 block max-w-prose text-center text-xs italic leading-snug text-fh-ardoise/70">{title}</span> : null}
-              </span>
-            );
+            return <ImageAgrandissable src={src} alt={alt ?? ""} legende={title ?? undefined} />;
           },
           table: (props) => {
             const { "data-variations-source": source } = props as PropsTableVariations;
