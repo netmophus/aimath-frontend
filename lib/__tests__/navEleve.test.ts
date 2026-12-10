@@ -59,3 +59,12 @@ describe("rubriqueActiveLaterale : barre latérale de l'élève (ordinateur)", (
     expect(rubriqueActiveLaterale("/")).toBeNull();
   });
 });
+
+describe("« Mes cours » : page de sélection des matières", () => {
+  it("/eleve/cours, programmes et leçons activent « Cours » (barre basse) et « Mes cours » (barre latérale), jamais « Accueil »", () => {
+    for (const chemin of ["/eleve/cours", "/eleve/programmes/3", "/eleve/lecons/197"]) {
+      expect(rubriqueActive(chemin)).toBe("cours");
+      expect(rubriqueActiveLaterale(chemin)).toBe("cours");
+    }
+  });
+});

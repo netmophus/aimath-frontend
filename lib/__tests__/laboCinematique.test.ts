@@ -130,7 +130,7 @@ describe("rendu (serveur, sans interaction)", () => {
   });
   it("Frenet, Hodographe, Chronophoto, Référentiels : éléments pédagogiques attendus", () => {
     const f = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "frenet" } }));
-    expect(f).toContain("Accélération composée");
+    expect(f).toContain("Accélération dans un virage");
     expect(f).toContain("aN = v²/Rc");
     const h = renderToStaticMarkup(createElement(LaboCinematique, { data: { onglet: "hodographe" } }));
     expect(h).toContain("Trajectoire : évolution de la position.");

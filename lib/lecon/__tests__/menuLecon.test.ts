@@ -8,13 +8,13 @@ import { MENU_RUBRIQUES } from "@/components/eleve/teintesLecon";
 describe("menu des rubriques de la leçon", () => {
   it("sept entrées, dans l'ordre, avec les libellés demandés", () => {
     expect(RUBRIQUES_ORDRE.map((id) => MENU_RUBRIQUES[id].libelle)).toStrictEqual([
-      "Pourquoi ?",
+      "Pourquoi",
       "Cours",
       "Démo",
-      "Simulation",
+      "Simuler",
       "Exercices",
       "Examen",
-      "Aller plus loin",
+      "Approfondir",
     ]);
   });
   it("couleurs distinctes et icônes toutes définies", () => {

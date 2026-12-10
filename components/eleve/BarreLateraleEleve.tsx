@@ -7,7 +7,10 @@ import { BookOpen, CircleHelp, CreditCard, Download, LayoutDashboard, LogOut, Sq
 
 import type { AuthUser } from "@/lib/auth";
 import { rubriqueActiveLaterale, type RubriqueLaterale } from "@/lib/navEleve";
+import { libelleCourtMatiere, matiereResolvable } from "@/lib/resoudre";
 import CarteAbonnement from "./accueil/CarteAbonnement";
+import { IDENTITE_DEFAUT, IDENTITES } from "./accueil/matieres";
+import { useProgrammes } from "./navigation/ContexteProgrammes";
 
 interface Entree {
   cle: RubriqueLaterale;
@@ -19,7 +22,7 @@ interface Entree {
 /** Chaque entrée mène à une route qui existe dans app/eleve ; « Mes cours » ouvre la liste des matières de l'accueil. */
 const ENTREES: Entree[] = [
   { cle: "accueil", label: "Accueil", href: "/eleve", icone: LayoutDashboard },
-  { cle: "cours", label: "Mes cours", href: "/eleve#mes-matieres", icone: BookOpen },
+  { cle: "cours", label: "Mes cours", href: "/eleve/cours", icone: BookOpen },
   { cle: "resoudre", label: "Résoudre un exercice", href: "/eleve/resoudre", icone: SquarePen },
   { cle: "hors-ligne", label: "Hors-ligne", href: "/eleve/telechargees", icone: Download },
   { cle: "abonnement", label: "Abonnement", href: "/eleve/abonnement", icone: CreditCard },
@@ -44,6 +47,7 @@ interface BarreLateraleEleveProps {
  */
 export default function BarreLateraleEleve({ logo, user, classe, onLogout }: BarreLateraleEleveProps) {
   const active = rubriqueActiveLaterale(usePathname());
+  const { programmes, programmeActifId } = useProgrammes();
 
   return (
     <aside className="sticky top-0 hidden h-screen w-[224px] shrink-0 flex-col gap-3 overflow-y-auto border-r border-ac-bord bg-ac-lateral px-3 py-4 lg:flex">
@@ -75,6 +79,36 @@ export default function BarreLateraleEleve({ logo, user, classe, onLogout }: Bar
           })}
         </ul>
       </nav>
+
+      {programmes.length > 0 && (
+        <nav aria-label="Mes matières">
+          <p className="px-2.5 pb-1 text-[11px] font-bold uppercase tracking-wide text-ac-texte-2">Mes matières</p>
+          <ul className="flex flex-col gap-0.5">
+            {programmes.map((programme) => {
+              const cle = matiereResolvable(programme.matiere.nom);
+              const identite = cle ? IDENTITES[cle] : IDENTITE_DEFAUT;
+              const Icone = identite.icone;
+              const estActive = programme.id === programmeActifId;
+              return (
+                <li key={programme.id}>
+                  <Link
+                    href={`/eleve/programmes/${programme.id}`}
+                    aria-current={estActive ? "page" : undefined}
+                    className={`flex min-h-9 items-center gap-2.5 rounded-lg px-2.5 text-[13.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac-bleu ${
+                      estActive ? `${identite.teinte} font-semibold text-ac-texte` : "font-medium text-ac-texte-2 hover:bg-ac-carte-douce hover:text-ac-texte"
+                    }`}
+                  >
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white ${identite.pastille}`} aria-hidden="true">
+                      <Icone className="h-3.5 w-3.5" strokeWidth={2.25} />
+                    </span>
+                    <span className="min-w-0 truncate">{libelleCourtMatiere(programme.matiere.nom)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
 
       <div className="mt-auto flex flex-col gap-2.5 pt-2">
         <CarteAbonnement actif={user.aUnAbonnementActif} echeance={user.abonnementActifJusquAu} variante="lateral" />

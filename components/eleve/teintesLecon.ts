@@ -1,6 +1,6 @@
 import { IconBook2, IconBulb, IconCertificate, IconMathFunction, IconRocket, IconVariable, IconPencil, type TablerIcon } from "@tabler/icons-react";
 
-import { BookOpen, ClipboardCheck, FlaskConical, Layers, Lightbulb, Pencil, Sigma, type LucideIcon } from "lucide-react";
+import { BookOpen, ClipboardList, FlaskConical, Lightbulb, SquarePen, Sigma, Telescope, type LucideIcon } from "lucide-react";
 
 import type { RubriqueId } from "@/lib/lecon/rubriques";
 
@@ -37,13 +37,13 @@ export interface EntreeMenuRubrique {
  * (IDENTITES_RUBRIQUES, utilisée par les cartes de contenu, reste intacte).
  */
 export const MENU_RUBRIQUES: Record<RubriqueId, EntreeMenuRubrique> = {
-  pourquoi: { libelle: "Pourquoi ?", couleur: "#2563EB", icone: Lightbulb },
+  pourquoi: { libelle: "Pourquoi", couleur: "#2563EB", icone: Lightbulb },
   cours: { libelle: "Cours", couleur: "#7C3AED", icone: BookOpen },
   demonstrations: { libelle: "Démo", couleur: "#0D9488", icone: Sigma },
-  simuler: { libelle: "Simulation", couleur: "#0891B2", icone: FlaskConical },
-  exercices: { libelle: "Exercices", couleur: "#EA580C", icone: Pencil },
-  examen: { libelle: "Examen", couleur: "#16A34A", icone: ClipboardCheck },
-  plus_loin: { libelle: "Aller plus loin", couleur: "#A855F7", icone: Layers },
+  simuler: { libelle: "Simuler", couleur: "#0891B2", icone: FlaskConical },
+  exercices: { libelle: "Exercices", couleur: "#EA580C", icone: SquarePen },
+  examen: { libelle: "Examen", couleur: "#16A34A", icone: ClipboardList },
+  plus_loin: { libelle: "Approfondir", couleur: "#A855F7", icone: Telescope },
 };
 
 /** Teinte claire d'une couleur (pourcentage de couleur, le reste en blanc) — pour fonds et bordures. */

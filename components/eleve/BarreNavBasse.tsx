@@ -18,13 +18,13 @@ interface Onglet {
  * prend le relais — voir BarreLateraleEleve). Barre compacte fixée au bord inférieur, qui respecte la zone de
  * sécurité des téléphones ; la rubrique active est en bleu teinté, graisse renforcée.
  *
- * Routes : « Accueil » → /eleve (actif uniquement dessus) ; « Cours » → /eleve#mes-matieres (actif sur programmes,
+ * Routes : « Accueil » → /eleve (actif uniquement dessus) ; « Cours » → /eleve/cours (actif sur programmes,
  * leçons et résolution) ; « Abonnement » → /eleve/abonnement (actif aussi sur /eleve/mes-cartes). La détection de la
  * rubrique active est dans lib/navEleve.ts (par segment de chemin, sous-pages incluses).
  */
 const ONGLETS: Onglet[] = [
   { cle: "accueil", label: "Accueil", href: "/eleve", icone: LayoutDashboard },
-  { cle: "cours", label: "Cours", href: "/eleve#mes-matieres", icone: BookOpen },
+  { cle: "cours", label: "Cours", href: "/eleve/cours", icone: BookOpen },
   { cle: "abonnement", label: "Abonnement", href: "/eleve/abonnement", icone: CreditCard },
   { cle: "aide", label: "Aide", href: "/eleve/aide", icone: CircleHelp },
   { cle: "profil", label: "Profil", href: "/eleve/profil", icone: UserRound },

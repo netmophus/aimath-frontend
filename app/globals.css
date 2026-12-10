@@ -55,6 +55,10 @@
   --color-ac-chimie-b: var(--ac-chimie-b);
   --color-ac-svt-a: var(--ac-svt-a);
   --color-ac-svt-b: var(--ac-svt-b);
+  --color-ac-maths-teinte: var(--ac-maths-teinte);
+  --color-ac-physique-teinte: var(--ac-physique-teinte);
+  --color-ac-chimie-teinte: var(--ac-chimie-teinte);
+  --color-ac-svt-teinte: var(--ac-svt-teinte);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -96,6 +100,10 @@
   --ac-chimie-b: #5b21b6;
   --ac-svt-a: #059669;
   --ac-svt-b: #047857;
+  --ac-maths-teinte: #fff4e6;
+  --ac-physique-teinte: #e6f9ff;
+  --ac-chimie-teinte: #f3e8ff;
+  --ac-svt-teinte: #e7f9ef;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -111,6 +119,10 @@
     --ac-abo-fond: #2b1a10;
     --ac-abo-bord: #7c3a12;
     --ac-abo-texte: #fdba74;
+    --ac-maths-teinte: #2a1a10;
+    --ac-physique-teinte: #0b2630;
+    --ac-chimie-teinte: #221638;
+    --ac-svt-teinte: #0d2a21;
   }
 }
 

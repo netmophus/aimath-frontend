@@ -30,7 +30,7 @@ function CarteMatiere({ programme }: { programme: ProgrammeEleve }) {
       </div>
       <div className="relative min-w-0">
         <p className="break-words text-lg font-bold leading-tight">{libelleCourtMatiere(programme.matiere.nom)}</p>
-        <p className="mt-0.5 text-[13px] text-white/90">{libelleLecons(programme.nb_lecons_publiees)}</p>
+        <p className="mt-0.5 flex items-center justify-between gap-2 text-[13px] text-white/90"><span>{libelleLecons(programme.nb_lecons_publiees)}</span><span className="font-semibold">Explorer</span></p>
       </div>
     </Link>
   );
@@ -40,16 +40,20 @@ interface GrilleMatieresProps {
   programmes: ProgrammeEleve[];
   chargement: boolean;
   erreur: string | null;
+  /** Titre de la section ; null pour l'omettre (la page « Mes cours » a déjà son propre titre). */
+  titre?: string | null;
 }
 
 /** Section « Mes matières » : quatre cartes sur une ligne sur ordinateur, deux par ligne sur téléphone. */
-export default function GrilleMatieres({ programmes, chargement, erreur }: GrilleMatieresProps) {
+export default function GrilleMatieres({ programmes, chargement, erreur, titre = "Mes matières" }: GrilleMatieresProps) {
   return (
-    <section id="mes-matieres" aria-labelledby="titre-matieres" className="scroll-mt-6">
-      <h2 id="titre-matieres" className="text-lg font-bold text-ac-texte sm:text-xl">
-        Mes matières
-      </h2>
-      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <section id="mes-matieres" aria-labelledby={titre ? "titre-matieres" : undefined} aria-label={titre ? undefined : "Mes matières"} className="scroll-mt-6">
+      {titre ? (
+        <h2 id="titre-matieres" className="text-lg font-bold text-ac-texte sm:text-xl">
+          {titre}
+        </h2>
+      ) : null}
+      <div className={`${titre ? "mt-3 " : ""}grid grid-cols-2 gap-3 lg:grid-cols-4`}>
         {chargement ? (
           [0, 1, 2, 3].map((i) => <div key={i} className="h-32 animate-pulse rounded-2xl bg-ac-bord/70" aria-hidden="true" />)
         ) : erreur ? (

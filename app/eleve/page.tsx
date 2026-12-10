@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-import { ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { getMesLecons, getMonProgramme, type LeconListeEleve, type ProgrammeEleve } from "@/lib/eleveApi";
+import { getMesLecons, type LeconListeEleve } from "@/lib/eleveApi";
 import { matiereResolvable, libelleCourtMatiere } from "@/lib/resoudre";
 import CarteAbonnement from "@/components/eleve/accueil/CarteAbonnement";
 import CarteHorsLigne from "@/components/eleve/accueil/CarteHorsLigne";
@@ -13,6 +12,7 @@ import CarteResoudreAccueil from "@/components/eleve/accueil/CarteResoudreAccuei
 import EnTeteAccueil from "@/components/eleve/accueil/EnTeteAccueil";
 import GrilleMatieres from "@/components/eleve/accueil/GrilleMatieres";
 import StatistiquesAccueil from "@/components/eleve/accueil/StatistiquesAccueil";
+import { useProgrammes } from "@/components/eleve/navigation/ContexteProgrammes";
 import InstallationPwaBouton from "@/components/eleve/InstallationPwaBouton";
 
 /**
@@ -22,9 +22,9 @@ import InstallationPwaBouton from "@/components/eleve/InstallationPwaBouton";
 export default function EleveDashboardPage() {
   const { user } = useAuth();
 
-  const [programmes, setProgrammes] = useState<ProgrammeEleve[]>([]);
-  const [chargementProgrammes, setChargementProgrammes] = useState(true);
-  const [erreurProgrammes, setErreurProgrammes] = useState<string | null>(null);
+  // Programmes partagés avec la barre latérale (un seul appel getMonProgramme pour tout l'espace élève).
+  const { programmes, chargement: chargementProgrammes, erreur: erreurChargement } = useProgrammes();
+  const erreurProgrammes = erreurChargement ? "Impossible de charger ton programme." : null;
 
   // « Reprendre ma leçon » : pas de suivi de consultation pour l'instant — proxy = la 1re leçon publiée de la classe.
   // Best-effort : un échec bascule sur la carte de repli, sans jamais bloquer le reste du tableau de bord.
@@ -33,21 +33,6 @@ export default function EleveDashboardPage() {
 
   useEffect(() => {
     let actif = true;
-
-    async function chargerProgrammes() {
-      setChargementProgrammes(true);
-      setErreurProgrammes(null);
-      try {
-        const data = await getMonProgramme();
-        if (actif) setProgrammes(data);
-      } catch (error) {
-        if (actif) {
-          setErreurProgrammes(error instanceof ApiError ? error.message : "Impossible de charger ton programme.");
-        }
-      } finally {
-        if (actif) setChargementProgrammes(false);
-      }
-    }
 
     async function chargerReprendre() {
       setChargementReprendre(true);
@@ -61,7 +46,6 @@ export default function EleveDashboardPage() {
       }
     }
 
-    chargerProgrammes();
     chargerReprendre();
     return () => {
       actif = false;

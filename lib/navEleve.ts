@@ -13,7 +13,7 @@ function sousChemin(pathname: string, base: string): boolean {
 }
 
 /** Pages rattachées à « Cours » : programmes, chapitres/leçons, résolution d'exercice. */
-const BASES_COURS = ["/eleve/programmes", "/eleve/lecons", "/eleve/resoudre"] as const;
+const BASES_COURS = ["/eleve/cours", "/eleve/programmes", "/eleve/lecons", "/eleve/resoudre"] as const;
 
 /** Pages rattachées à « Abonnement » : abonnement/paiement et cartes reçues. */
 const BASES_ABONNEMENT = ["/eleve/abonnement", "/eleve/mes-cartes"] as const;
@@ -39,7 +39,7 @@ export function rubriqueActiveLaterale(pathname: string): RubriqueLaterale | nul
   if (pathname === "/eleve") return "accueil";
   if (sousChemin(pathname, "/eleve/resoudre")) return "resoudre";
   if (sousChemin(pathname, "/eleve/telechargees")) return "hors-ligne";
-  if (["/eleve/programmes", "/eleve/lecons"].some((b) => sousChemin(pathname, b))) return "cours";
+  if (["/eleve/cours", "/eleve/programmes", "/eleve/lecons"].some((b) => sousChemin(pathname, b))) return "cours";
   if (BASES_ABONNEMENT.some((b) => sousChemin(pathname, b))) return "abonnement";
   if (sousChemin(pathname, "/eleve/aide")) return "aide";
   if (sousChemin(pathname, "/eleve/profil")) return "profil";

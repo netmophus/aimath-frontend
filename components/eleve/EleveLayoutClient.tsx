@@ -9,6 +9,7 @@ import { useAuth, type AuthUser } from "@/lib/auth";
 import BandeauHorsLigne from "./BandeauHorsLigne";
 import BarreLateraleEleve from "./BarreLateraleEleve";
 import BarreNavBasse from "./BarreNavBasse";
+import { FournisseurProgrammes } from "./navigation/ContexteProgrammes";
 
 interface EleveLayoutClientProps {
   children: ReactNode;
@@ -96,6 +97,8 @@ export default function EleveLayoutClient({ children, logo, logoLateral }: Eleve
   // du layout ferait doublon. Sur les autres pages élève, cette barre reste la chrome des écrans < 1024 px
   // (logo, nom, classe, déconnexion) ; à partir de 1024 px, la barre latérale la remplace partout.
   const estDashboard = pathname === "/eleve";
+  // Pages de navigation pédagogique refondues (liste des matières, programme) : même habillage que le tableau de bord.
+  const estNavigation = estDashboard || pathname === "/eleve/cours" || pathname.startsWith("/eleve/programmes/");
 
   const estEleve = isAuthenticated && user?.role === "eleve";
 
@@ -138,11 +141,12 @@ export default function EleveLayoutClient({ children, logo, logoLateral }: Eleve
   }
 
   return (
-    <div className={`min-h-screen lg:flex ${estDashboard ? "bg-ac-fond" : "bg-fh-creme"}`}>
+    <FournisseurProgrammes>
+    <div className={`min-h-screen lg:flex ${estNavigation ? "bg-ac-fond" : "bg-fh-creme"}`}>
       <BarreLateraleEleve logo={logoLateral} user={user} classe={classe} onLogout={handleLogout} />
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
       <BandeauHorsLigne />
-      {!estDashboard && (
+      {!estNavigation && (
         // À partir de 1024 px, la barre latérale porte le logo, le profil et la déconnexion : cet en-tête n'y est plus affiché.
         <header className="bg-fh-bleu px-4 py-4 text-white sm:px-6 lg:hidden">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -197,9 +201,10 @@ export default function EleveLayoutClient({ children, logo, logoLateral }: Eleve
           </div>
         </header>
       )}
-      <main className={estDashboard ? "flex-1" : "flex-1 px-4 pt-5 pb-24 sm:px-6 lg:pb-8"}>{children}</main>
+      <main className={estDashboard ? "flex-1" : estNavigation ? "flex-1 px-3 pt-4 pb-24 sm:px-5 lg:px-6 lg:pb-8" : "flex-1 px-4 pt-5 pb-24 sm:px-6 lg:pb-8"}>{children}</main>
       <BarreNavBasse />
       </div>
     </div>
+    </FournisseurProgrammes>
   );
 }

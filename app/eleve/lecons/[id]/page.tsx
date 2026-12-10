@@ -2,18 +2,13 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
-import Link from "next/link";
 import {
-  IconArrowLeft,
   IconBook2,
   IconBulb,
   IconListCheck,
-  IconLock,
   IconPaperclip,
-  IconSchool,
   IconTarget,
   IconVideo,
-  IconWifiOff,
 } from "@tabler/icons-react";
 import { MousePointerClick } from "lucide-react";
 
@@ -35,8 +30,11 @@ import {
 import RenduMarkdown from "@/components/RenduMarkdown";
 import SectionLecon from "@/components/eleve/SectionLecon";
 import EncadreLecon from "@/components/eleve/EncadreLecon";
-import OngletsLecon, { idOnglet, idPanneau, type Onglet } from "@/components/eleve/OngletsLecon";
-import { IDENTITES_RUBRIQUES, MENU_RUBRIQUES } from "@/components/eleve/teintesLecon";
+import { idOnglet, idPanneau } from "@/components/eleve/OngletsLecon";
+import EnTeteLecon from "@/components/eleve/lecon/EnTeteLecon";
+import MenuRubriquesLecon from "@/components/eleve/lecon/MenuRubriquesLecon";
+import { useDeclarerProgrammeActif } from "@/components/eleve/navigation/ContexteProgrammes";
+import { IDENTITES_RUBRIQUES } from "@/components/eleve/teintesLecon";
 import CarteSection from "@/components/eleve/CarteSection";
 import CarteExercice from "@/components/eleve/CarteExercice";
 import SujetExamenLecture from "@/components/eleve/SujetExamenLecture";
@@ -76,6 +74,9 @@ export default function LeconEleveDetailPage() {
   const [ongletActif, setOngletActif] = useState<OngletId | null>(null);
   const [slugOuvert, setSlugOuvert] = useState<string | null>(null);
   const [idsTelecharges, setIdsTelecharges] = useState<Set<number>>(new Set());
+
+  // La matière de la leçon est marquée active dans la barre latérale.
+  useDeclarerProgrammeActif(lecon?.notion.programme.id ?? null);
 
   // Stratégie de lecture : réseau d'abord — TOUJOURS tenté, indépendamment de
   // navigator.onLine (qui ne détecte qu'une coupure au niveau de l'appareil,
@@ -198,12 +199,6 @@ export default function LeconEleveDetailPage() {
   // propre texte (cours_redige) est vide, elle porte objectifs/prérequis/
   // à retenir/vidéos/ressources (voir plus bas, avec son propre repli).
   const idsDisponibles = rubriquesDisponibles();
-  const onglets: Onglet<OngletId>[] = idsDisponibles.map((id) => ({
-    id,
-    label: MENU_RUBRIQUES[id].libelle,
-    couleur: MENU_RUBRIQUES[id].couleur,
-    icone: MENU_RUBRIQUES[id].icone,
-  }));
   const ongletAffiche = ongletActif === null ? null : rubriqueEffective(idsDisponibles, ongletActif);
   const aObjectifs = !estVide(lecon.objectifs_pedagogiques);
 
@@ -369,55 +364,29 @@ export default function LeconEleveDetailPage() {
 
   return (
     <>
-      <div className="lecon-lecture mx-auto flex w-full max-w-[1214px] flex-col gap-4">
-        {/* Bandeau de la leçon : informations réelles uniquement, compact, sans décor */}
-        <header className="rounded-2xl bg-gradient-to-br from-[#1D4ED8] to-[#102A66] px-4 py-3 text-white shadow-md sm:rounded-3xl sm:px-6 sm:py-4">
-          <div className="flex items-center justify-between gap-2">
-            <Link
-              href={`/eleve/programmes/${lecon.notion.programme.id}`}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/15 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/25 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm"
-            >
-              <IconArrowLeft size={16} stroke={2.25} aria-hidden="true" />
-              <span className="min-[360px]:hidden">Programme</span>
-              <span className="hidden min-[360px]:inline">Retour au programme</span>
-            </Link>
-            <div className="shrink-0 rounded-full bg-white p-0.5 shadow-sm">
-              <BoutonTelecharger leconId={leconId} verrouille={lecon.verrouille} onChange={surChangementTelechargement} />
-            </div>
-          </div>
+      <div className="lecon-lecture mx-auto flex w-full max-w-[1500px] flex-col gap-4">
+        <EnTeteLecon
+          fil={[
+            { libelle: "Mes cours", href: "/eleve/cours" },
+            { libelle: matiere, href: `/eleve/programmes/${lecon.notion.programme.id}` },
+            { libelle: lecon.notion.theme.titre },
+            { libelle: lecon.titre },
+          ]}
+          titre={lecon.titre}
+          matiere={matiere}
+          classe={classe}
+          contexte={lecon.notion.chapitre.titre}
+          horsLigne={source === "locale"}
+          verrouille={lecon.verrouille}
+          actions={<BoutonTelecharger leconId={leconId} verrouille={lecon.verrouille} onChange={surChangementTelechargement} />}
+        />
 
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-[#102A66] sm:text-sm">
-              <IconSchool size={15} stroke={2} aria-hidden="true" />
-              {matiere}
-            </span>
-            {classe && <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold sm:text-sm">{classe}</span>}
-            {source === "locale" && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-semibold sm:text-sm">
-                <IconWifiOff size={14} stroke={2} aria-hidden="true" />
-                Hors-ligne
-              </span>
-            )}
-            {lecon.verrouille && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFEDD5] px-2.5 py-0.5 text-xs font-bold text-[#9A3412] sm:text-sm">
-                <IconLock size={14} stroke={2.25} aria-hidden="true" />
-                Premium
-              </span>
-            )}
-          </div>
-
-          <h1 className="mt-2 text-[19px] leading-tight font-extrabold break-words sm:text-2xl lg:text-3xl">{lecon.titre}</h1>
-          <p className="mt-1 text-xs text-white/85 sm:text-sm">
-            {lecon.notion.theme.titre} · {lecon.notion.chapitre.titre}
-          </p>
-        </header>
-
-        <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-6">
+        <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-6">
           <nav aria-label="Navigation de la leçon" className="lg:sticky lg:top-4">
-            <OngletsLecon onglets={onglets} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} />
+            <MenuRubriquesLecon disponibles={idsDisponibles} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} />
           </nav>
 
-          <div className="min-w-0 max-w-[950px]">
+          <div className={`min-w-0 ${["cours", "pourquoi", "plus_loin"].includes(ongletAffiche ?? "") ? "max-w-[1000px]" : ""}`}>
             {ongletAffiche === null && presentation()}
             {/* Un panneau par rubrique (les ids référencés par aria-controls existent toujours) ;
                 seul celui de la rubrique active est rempli — comportement de montage inchangé. */}
