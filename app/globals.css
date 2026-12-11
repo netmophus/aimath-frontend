@@ -59,6 +59,14 @@
   --color-ac-physique-teinte: var(--ac-physique-teinte);
   --color-ac-chimie-teinte: var(--ac-chimie-teinte);
   --color-ac-svt-teinte: var(--ac-svt-teinte);
+  /* Abonnement : violet de la carte Fahimta, vert de l'abonnement actif. */
+  --color-ac-violet: var(--ac-violet);
+  --color-ac-violet-profond: var(--ac-violet-profond);
+  --color-ac-violet-teinte: var(--ac-violet-teinte);
+  --color-ac-succes: var(--ac-succes);
+  --color-ac-succes-teinte: var(--ac-succes-teinte);
+  --color-ac-succes-bord: var(--ac-succes-bord);
+  --color-ac-succes-texte: var(--ac-succes-texte);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -104,6 +112,13 @@
   --ac-physique-teinte: #e6f9ff;
   --ac-chimie-teinte: #f3e8ff;
   --ac-svt-teinte: #e7f9ef;
+  --ac-violet: #7c3aed;
+  --ac-violet-profond: #5b21b6;
+  --ac-violet-teinte: #f5f3ff;
+  --ac-succes: #059669;
+  --ac-succes-teinte: #ecfdf5;
+  --ac-succes-bord: #a7f3d0;
+  --ac-succes-texte: #065f46;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -123,6 +138,12 @@
     --ac-physique-teinte: #0b2630;
     --ac-chimie-teinte: #221638;
     --ac-svt-teinte: #0d2a21;
+    --ac-violet: #a78bfa;
+    --ac-violet-teinte: rgba(124, 58, 237, 0.16);
+    --ac-succes: #34d399;
+    --ac-succes-teinte: rgba(16, 185, 129, 0.14);
+    --ac-succes-bord: #14684b;
+    --ac-succes-texte: #a7f3d0;
   }
 }
 

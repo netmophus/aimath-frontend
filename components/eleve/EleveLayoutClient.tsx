@@ -97,9 +97,11 @@ export default function EleveLayoutClient({ children, logo, logoLateral }: Eleve
   // du layout ferait doublon. Sur les autres pages élève, cette barre reste la chrome des écrans < 1024 px
   // (logo, nom, classe, déconnexion) ; à partir de 1024 px, la barre latérale la remplace partout.
   const estDashboard = pathname === "/eleve";
-  // Pages refondues (liste des matières, programme, résolution d'exercice) : même habillage que le tableau de bord.
+  // Pages refondues (liste des matières, programme, résolution d'exercice, abonnement et cartes) : même habillage que le tableau de bord.
   const estNavigation =
-    estDashboard || pathname === "/eleve/cours" || pathname.startsWith("/eleve/programmes/") || pathname === "/eleve/resoudre";
+    estDashboard ||
+    ["/eleve/cours", "/eleve/resoudre", "/eleve/abonnement", "/eleve/mes-cartes"].includes(pathname) ||
+    pathname.startsWith("/eleve/programmes/");
 
   const estEleve = isAuthenticated && user?.role === "eleve";
 
