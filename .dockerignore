@@ -1,0 +1,18 @@
+# Dépendances et builds générés (reconstruits dans l'image)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+# Secrets et environnement local : jamais dans l'image
+.env
+.env.*
+!.env.example
+# Dépôt, journaux
+.git/
+.gitignore
+*.log
+npm-debug.log*
+# Captures de débogage commitées par erreur (chemins Windows aberrants)
+Users*/
+# IMPORTANT : public/ n'est PAS exclu (images pédagogiques, logos, icônes PWA).
+# Ne jamais ajouter public/, public/images, *.svg, *.webp, *.png ni *.jpg ici.
