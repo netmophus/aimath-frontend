@@ -1,22 +1,29 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { IconArrowLeft, IconBooks, IconFileText, IconPencil } from "@tabler/icons-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ScanText } from "lucide-react";
 
-import { ApiError } from "@/lib/api";
-import { getMonProgramme, type ProgrammeEleve } from "@/lib/eleveApi";
-import { LIBELLE_MATIERE_RESOLVABLE, matiereResolvable } from "@/lib/resoudre";
+import {
+  LIBELLE_MATIERE_RESOLVABLE,
+  hrefResoudre,
+  libelleCourtMatiere,
+  matiereResolvable,
+  programmeResolvable,
+  resolutionDisponible,
+} from "@/lib/resoudre";
 import DepotExercice from "@/components/eleve/DepotExercice";
-import { COULEUR_MATIERE_RESOLVABLE } from "@/components/eleve/teintesResoudre";
+import FilAriane from "@/components/eleve/navigation/FilAriane";
+import { useProgrammes } from "@/components/eleve/navigation/ContexteProgrammes";
+import ResolutionBientot from "@/components/eleve/resoudre/ResolutionBientot";
+import SelecteurMatiereResolution from "@/components/eleve/resoudre/SelecteurMatiereResolution";
 
 /**
- * Destination du bouton « Commencer » (voir components/eleve/CarteResoudreMatiere.tsx) :
- * /eleve/resoudre?programme=<id>. Identifie la matière et la classe de
- * l'élève à partir de SES programmes (GET /api/eleve/mon-programme/, donc un
- * identifiant étranger à sa classe n'est jamais reconnu), puis affiche
- * l'interface de dépôt (DepotExercice), qui envoie à POST /api/eleve/resoudre/.
+ * Destination des boutons « Résoudre mon exercice » : /eleve/resoudre?programme=<id>. La matière et la classe viennent
+ * des programmes RÉELS de l'élève (contexte partagé, GET /api/eleve/mon-programme/) : un identifiant étranger à sa classe
+ * n'est jamais reconnu. La disponibilité de la résolution assistée est lue dans RESOLUTION_DISPONIBLE (lib/resoudre.ts) :
+ * pour une matière fermée, DepotExercice n'est PAS monté, donc aucun appel de reprise ni de résolution n'est émis.
  */
 export default function ResoudrePage() {
   return (
@@ -27,43 +34,28 @@ export default function ResoudrePage() {
 }
 
 function ResoudreContenu() {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const programmeId = Number(searchParams.get("programme"));
+  const parametre = searchParams.get("programme");
+  const parametreAbsent = parametre === null || parametre.trim() === "";
+  const programmeId = parametreAbsent ? NaN : Number(parametre);
+  const { programmes, chargement, erreur } = useProgrammes();
 
-  const [programme, setProgramme] = useState<ProgrammeEleve | null>(null);
-  const [chargement, setChargement] = useState(true);
-  const [erreur, setErreur] = useState<string | null>(null);
+  const programme = Number.isFinite(programmeId) ? (programmes.find((p) => p.id === programmeId) ?? null) : null;
+  // Entrée SANS paramètre (ancien lien, menu) : on ouvre le programme résolvable de LA classe de l'élève, jamais un autre.
+  // Un paramètre présent mais invalide ou étranger à sa classe n'est jamais redirigé : état contrôlé ci-dessous.
+  const repli = parametreAbsent ? programmeResolvable(programmes) : null;
 
   useEffect(() => {
-    let actif = true;
+    if (!chargement && repli) router.replace(hrefResoudre(repli.id));
+  }, [chargement, repli, router]);
 
-    async function charger() {
-      setChargement(true);
-      setErreur(null);
-      try {
-        const programmes = await getMonProgramme();
-        if (actif) setProgramme(programmes.find((p) => p.id === programmeId) ?? null);
-      } catch (error) {
-        if (actif) {
-          setErreur(error instanceof ApiError ? error.message : "Impossible de charger ton programme.");
-        }
-      } finally {
-        if (actif) setChargement(false);
-      }
-    }
-
-    charger();
-    return () => {
-      actif = false;
-    };
-  }, [programmeId]);
-
-  if (chargement) {
+  if (chargement || repli) {
     return (
-      <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-3" aria-busy="true" aria-label="Chargement">
-        <div className="h-12 w-56 animate-pulse rounded-xl bg-fh-sable/50" />
-        <div className="h-36 animate-pulse rounded-3xl bg-fh-sable/50" />
-        <div className="h-64 animate-pulse rounded-3xl bg-fh-sable/50" />
+      <div className="flex w-full flex-col gap-3" aria-busy="true" aria-label="Chargement">
+        <div className="h-24 animate-pulse rounded-2xl bg-ac-bord/60" />
+        <div className="h-10 w-full max-w-xl animate-pulse rounded-xl bg-ac-bord/60" />
+        <div className="h-72 animate-pulse rounded-2xl bg-ac-bord/60" />
       </div>
     );
   }
@@ -71,72 +63,69 @@ function ResoudreContenu() {
   const matiere = programme ? matiereResolvable(programme.matiere.nom) : null;
 
   if (erreur || !programme || !matiere) {
+    const maths = programmeResolvable(programmes);
     return (
-      <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-3 py-10 text-center">
-        <p className="text-sm text-fh-ardoise">
-          {erreur ?? "Choisis d'abord une matière pour résoudre un exercice."}
+      <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-3 py-10 text-center">
+        <p role="alert" className="text-sm text-ac-texte-2">
+          {erreur
+            ? "Impossible de charger ton programme."
+            : programme
+              ? "La résolution d'exercices n'existe pas pour cette matière."
+              : parametreAbsent
+                ? "Choisis d'abord une matière pour résoudre un exercice."
+                : "Ce programme n'est pas accessible avec ton compte."}
         </p>
         <Link
-          href="/eleve"
-          className="rounded-full border border-fh-bleu/20 px-4 py-2 text-sm font-medium text-fh-bleu transition-colors hover:bg-fh-sable/60"
+          href={maths ? hrefResoudre(maths.id) : "/eleve/cours"}
+          className="rounded-lg border border-ac-bord bg-ac-carte px-4 py-2 text-sm font-semibold text-ac-bleu transition-colors hover:bg-ac-carte-douce"
         >
-          ← Retour
+          {maths ? "Revenir aux Mathématiques" : "Retour à mes cours"}
         </Link>
       </div>
     );
   }
 
-  const classe = programme.serie ? `${programme.niveau.nom} ${programme.serie.nom}` : programme.niveau.nom;
+  if (!resolutionDisponible(matiere)) {
+    return <ResolutionBientot programmes={programmes} />;
+  }
 
-  const couleurMatiere = COULEUR_MATIERE_RESOLVABLE[matiere];
+  const classe = programme.serie ? `${programme.niveau.nom} ${programme.serie.nom}` : programme.niveau.nom;
+  const nomMatiere = libelleCourtMatiere(programme.matiere.nom);
 
   return (
-    <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-5">
-      <Link
-        href="/eleve"
-        className="inline-flex min-h-12 w-fit items-center gap-2 rounded-xl bg-[#102A66] px-5 text-base font-bold text-white shadow-sm transition-colors hover:bg-[#1D4ED8] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#102A66]"
-      >
-        <IconArrowLeft size={22} stroke={2.25} aria-hidden="true" />
-        Retour
-      </Link>
+    <div className="flex w-full flex-col gap-4">
+      <FilAriane
+        elements={[
+          { libelle: "Mes cours", href: "/eleve/cours" },
+          { libelle: nomMatiere, href: `/eleve/programmes/${programme.id}` },
+          { libelle: "Résoudre mon exercice" },
+        ]}
+      />
 
-      {/* Bandeau principal */}
-      <header className="relative overflow-hidden rounded-3xl bg-[linear-gradient(110deg,#1D4ED8_0%,#2563EB_45%,#7C3AED_100%)] px-5 py-6 text-white shadow-md sm:px-8 sm:py-8">
-        <div className="flex items-center gap-6">
-          <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-extrabold leading-tight sm:text-4xl">Résoudre mon exercice</h1>
-            <p className="mt-2 max-w-2xl text-base text-white/90 sm:text-lg">
-              Dépose ton exercice et choisis comment FAHIMTA peut t&apos;aider.
-            </p>
-            <p className="mt-4 flex flex-wrap items-center gap-2">
-              <span
-                style={{ backgroundColor: couleurMatiere }}
-                className="rounded-full border-2 border-white/80 px-4 py-1.5 text-sm font-extrabold text-white sm:text-base"
-              >
-                {LIBELLE_MATIERE_RESOLVABLE[matiere]}
-              </span>
-              <span className="rounded-full bg-white/20 px-4 py-1.5 text-sm font-bold text-white sm:text-base">{classe}</span>
-            </p>
-          </div>
-
-          {/* Illustration vectorielle : document, crayon et livres (masquée sur mobile) */}
-          <div aria-hidden="true" className="hidden shrink-0 items-end gap-2 text-white sm:flex">
-            <span className="relative">
-              <IconFileText size={120} stroke={1.3} />
-              <IconPencil
-                size={54}
-                stroke={1.8}
-                className="absolute -bottom-1 -right-3 rounded-full bg-[#F97316] p-2.5 text-white shadow-lg"
-              />
-            </span>
-            <IconBooks size={84} stroke={1.4} className="mb-1 ml-3 text-white/85" />
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl border border-ac-bord bg-ac-teinte-bleue px-4 py-3 sm:px-6">
+        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-ac-bleu-profond text-white sm:h-14 sm:w-14" aria-hidden="true">
+            <ScanText className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={2} />
+          </span>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-bold leading-tight text-ac-texte sm:text-[28px]">Résoudre mon exercice</h1>
+            <p className="mt-0.5 text-sm text-ac-texte-2">Dépose ton exercice et obtiens une solution claire et détaillée.</p>
           </div>
         </div>
+        <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+          <span className="rounded-full bg-ac-carte px-3 py-1 text-ac-texte ring-1 ring-ac-bord">{programme.matiere.nom}</span>
+          <span className="rounded-full bg-ac-carte px-3 py-1 text-ac-texte ring-1 ring-ac-bord">{classe}</span>
+        </p>
       </header>
 
-      <div className="rounded-[32px] bg-[#F8FAFF] p-3 ring-1 ring-blue-100 sm:p-5">
-        <DepotExercice programmeId={programme.id} matiere={LIBELLE_MATIERE_RESOLVABLE[matiere]} />
-      </div>
+      <SelecteurMatiereResolution matiereActive={matiere} programmes={programmes} />
+
+      <DepotExercice
+        programmeId={programme.id}
+        matiere={LIBELLE_MATIERE_RESOLVABLE[matiere]}
+        matiereNom={programme.matiere.nom}
+        classe={classe}
+      />
     </div>
   );
 }

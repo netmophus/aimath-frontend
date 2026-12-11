@@ -7,7 +7,7 @@ import { BookOpen, CircleHelp, CreditCard, Download, LayoutDashboard, LogOut, Sq
 
 import type { AuthUser } from "@/lib/auth";
 import { rubriqueActiveLaterale, type RubriqueLaterale } from "@/lib/navEleve";
-import { libelleCourtMatiere, matiereResolvable } from "@/lib/resoudre";
+import { hrefMenuResoudre, libelleCourtMatiere, matiereResolvable } from "@/lib/resoudre";
 import CarteAbonnement from "./accueil/CarteAbonnement";
 import { IDENTITE_DEFAUT, IDENTITES } from "./accueil/matieres";
 import { useProgrammes } from "./navigation/ContexteProgrammes";
@@ -58,8 +58,10 @@ export default function BarreLateraleEleve({ logo, user, classe, onLogout }: Bar
 
       <nav aria-label="Navigation principale" className="mt-1">
         <ul className="flex flex-col gap-0.5">
-          {ENTREES.map(({ cle, label, href, icone: Icone }) => {
+          {ENTREES.map(({ cle, label, href: hrefEntree, icone: Icone }) => {
             const estActif = cle === active;
+            // « Résoudre un exercice » ouvre le programme résolvable de la classe de l'élève (voir RESOLUTION_DISPONIBLE).
+            const href = cle === "resoudre" ? hrefMenuResoudre(programmes) : hrefEntree;
             return (
               <li key={cle}>
                 <Link

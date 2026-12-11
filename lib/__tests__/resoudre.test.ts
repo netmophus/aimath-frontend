@@ -11,8 +11,13 @@ import {
   erreurFichier,
   decrireErreurDepot,
   hrefResoudre,
+  RESOLUTION_DISPONIBLE,
+  hrefMenuResoudre,
   libelleCourtMatiere,
+  matiereResolvable,
+  programmeResolvable,
   programmesParMatiere,
+  resolutionDisponible,
 } from "@/lib/resoudre";
 
 const prog = (id: number, nom: string) => ({ id, matiere: { nom } });
@@ -129,5 +134,39 @@ describe("limites et validation des fichiers (inchangées)", () => {
     expect(erreurFichier(fichier("image/gif", 1000))).toMatch(/n'est pas accepté/);
     expect(erreurFichier(fichier("application/pdf", TAILLE_MAX_FICHIER_OCTETS + 1))).toMatch(/trop volumineux/);
     expect(erreurFichier(fichier("image/png", 0))).toMatch(/est vide/);
+  });
+});
+
+describe("disponibilité de la résolution assistée par matière (configuration centralisée)", () => {
+  it("n'ouvre que les Mathématiques, quel que soit l'identifiant du programme", () => {
+    expect(RESOLUTION_DISPONIBLE).toEqual({ maths: true, physique: false, chimie: false, svt: false });
+    expect(resolutionDisponible(matiereResolvable("Mathématiques"))).toBe(true);
+    expect(resolutionDisponible(matiereResolvable("Physique"))).toBe(false);
+    expect(resolutionDisponible(matiereResolvable("Chimie"))).toBe(false);
+    expect(resolutionDisponible(matiereResolvable("SVT"))).toBe(false);
+    expect(resolutionDisponible(matiereResolvable("Sciences de la vie et de la Terre"))).toBe(false);
+  });
+
+  it("une matière inconnue n'est jamais disponible", () => {
+    expect(resolutionDisponible(matiereResolvable("Histoire-Géographie"))).toBe(false);
+    expect(resolutionDisponible(null)).toBe(false);
+  });
+
+  it("programmeResolvable retient le programme de Maths de la classe, jamais un identifiant supposé", () => {
+    const programmes = [prog(31, "SVT"), prog(9, "Physique"), prog(5, "Mathématiques")];
+    expect(programmeResolvable(programmes)?.id).toBe(5);
+    expect(hrefMenuResoudre(programmes)).toBe("/eleve/resoudre?programme=5");
+  });
+
+  it("sans Maths dans la classe : aucun identifiant inventé", () => {
+    const programmes = [prog(31, "SVT"), prog(9, "Physique")];
+    expect(programmeResolvable(programmes)).toBeNull();
+    expect(hrefMenuResoudre(programmes)).toBe("/eleve/resoudre");
+    expect(programmeResolvable([])).toBeNull();
+  });
+
+  it("la désactivation ne retire aucune matière de la liste des programmes (les cours restent accessibles)", () => {
+    const resultat = programmesParMatiere([prog(5, "Mathématiques"), prog(9, "Physique"), prog(12, "Chimie"), prog(31, "SVT")]);
+    expect(resultat.map((r) => r.matiere)).toEqual(["maths", "physique", "chimie", "svt"]);
   });
 });

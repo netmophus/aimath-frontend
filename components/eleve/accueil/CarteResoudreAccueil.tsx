@@ -1,8 +1,15 @@
 import Link from "next/link";
-import { ChevronRight, SquarePen } from "lucide-react";
+import { ChevronRight, Clock, SquarePen } from "lucide-react";
 
 import type { ProgrammeEleve } from "@/lib/eleveApi";
-import { LIBELLE_MATIERE_RESOLVABLE, hrefResoudre, programmesParMatiere } from "@/lib/resoudre";
+import {
+  LIBELLE_MATIERE_RESOLVABLE,
+  LIBELLE_RESOLUTION_A_VENIR,
+  MESSAGE_RESOLUTION_BIENTOT,
+  hrefResoudre,
+  programmesParMatiere,
+  resolutionDisponible,
+} from "@/lib/resoudre";
 import { IDENTITES } from "./matieres";
 
 interface CarteResoudreAccueilProps {
@@ -36,6 +43,29 @@ export default function CarteResoudreAccueil({ programmes }: CarteResoudreAccuei
         <ul className="mt-3 grid flex-1 grid-cols-2 gap-2 lg:grid-cols-1 xl:grid-cols-2">
           {matieres.map(({ matiere, programme }) => {
             const { icone: Icone, pastille } = IDENTITES[matiere];
+            if (!resolutionDisponible(matiere)) {
+              // Matière pas encore ouverte : visible mais inerte (pas de lien, pas de survol), sans message d'erreur.
+              return (
+                <li key={matiere} className="min-w-0">
+                  <div
+                    role="link"
+                    aria-disabled="true"
+                    title={MESSAGE_RESOLUTION_BIENTOT}
+                    className="flex min-h-11 cursor-not-allowed items-center gap-2 rounded-xl border border-ac-bord bg-ac-carte-douce px-2 py-2 text-[13px] font-semibold text-ac-texte-2 sm:gap-2.5 sm:px-2.5 sm:text-sm"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ac-bord text-ac-texte-2 sm:h-8 sm:w-8" aria-hidden="true">
+                      <Icone className="h-4 w-4" strokeWidth={2.25} />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate">{LIBELLE_MATIERE_RESOLVABLE[matiere]}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium">
+                      <Clock className="h-3 w-3" aria-hidden="true" />
+                      {LIBELLE_RESOLUTION_A_VENIR}
+                    </span>
+                    <span className="sr-only">{MESSAGE_RESOLUTION_BIENTOT}</span>
+                  </div>
+                </li>
+              );
+            }
             return (
               <li key={matiere} className="min-w-0">
                 <Link

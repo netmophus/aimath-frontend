@@ -46,6 +46,45 @@ export function matiereResolvable(nomMatiere: string): MatiereResolvable | null 
   return null;
 }
 
+/**
+ * DISPONIBILITÉ de la résolution assistée « Résoudre mon exercice », par matière : SEUL point de réglage.
+ * Passer une matière à `true` la réactive partout (accueil, page matière, menu, page de dépôt, sélecteur) sans toucher
+ * aux composants. Ne concerne que la résolution assistée : les cours, exercices des leçons, corrigés, simulations,
+ * laboratoires et téléchargements hors-ligne ne lisent JAMAIS cette table.
+ * Le serveur (programme/exercice_serializers.matiere_resolvable) doit être aligné pour que la restriction soit aussi
+ * une protection côté API (voir le rapport de la mission).
+ */
+export const RESOLUTION_DISPONIBLE: Record<MatiereResolvable, boolean> = {
+  maths: true,
+  physique: false,
+  chimie: false,
+  svt: false,
+};
+
+export const MESSAGE_RESOLUTION_BIENTOT = "Bientôt disponible";
+export const LIBELLE_RESOLUTION_A_VENIR = "À venir";
+export const MESSAGE_RESOLUTION_MATHS_SEULEMENT =
+  "La résolution assistée des exercices est actuellement disponible uniquement en Mathématiques.";
+
+/** true si la résolution assistée est ouverte pour cette matière (null = matière inconnue : jamais disponible). */
+export function resolutionDisponible(matiere: MatiereResolvable | null): boolean {
+  return matiere !== null && RESOLUTION_DISPONIBLE[matiere] === true;
+}
+
+/**
+ * Le programme de Mathématiques de la classe de l'élève (parmi SES programmes, jamais un identifiant d'une autre
+ * classe), sinon null. Sert de destination de repli et au menu latéral.
+ */
+export function programmeResolvable<T extends ProgrammeAvecMatiere>(programmes: readonly T[]): T | null {
+  return programmes.find((p) => resolutionDisponible(matiereResolvable(p.matiere.nom))) ?? null;
+}
+
+/** Destination du menu « Résoudre un exercice » : le programme résolvable de l'élève, sinon la page sans paramètre. */
+export function hrefMenuResoudre<T extends ProgrammeAvecMatiere>(programmes: readonly T[]): string {
+  const programme = programmeResolvable(programmes);
+  return programme ? hrefResoudre(programme.id) : "/eleve/resoudre";
+}
+
 /** Nom de matière à AFFICHER (« Mathématiques » devient « Maths »). La donnée du backend reste inchangée. */
 export function libelleCourtMatiere(nom: string): string {
   return matiereResolvable(nom) === "maths" ? "Maths" : nom;
