@@ -19,7 +19,17 @@ interface ImageAgrandissableProps {
  * La vue agrandie est montée dans <body> (portail) : l'image est rendue dans un <p> par
  * react-markdown, où un bloc de dialogue serait un HTML invalide.
  */
+/**
+ * Un SVG de cours ne porte qu'un viewBox (pas de width/height) : sans taille intrinsèque, une largeur `auto` dans un
+ * conteneur qui s'ajuste à son contenu retombe à 0 et la figure disparaît (seule la légende reste). Pour les SVG, la
+ * figure prend donc la largeur disponible (plafonnée) et la hauteur suit le rapport du viewBox.
+ */
+export function estSvg(src: string): boolean {
+  return /\.svg(?:[?#].*)?$/i.test(src);
+}
+
 export default function ImageAgrandissable({ src, alt, legende }: ImageAgrandissableProps) {
+  const svg = estSvg(src);
   const [ouvert, setOuvert] = useState(false);
   const [zoom, setZoom] = useState(false);
   const declencheur = useRef<HTMLButtonElement>(null);
@@ -55,7 +65,7 @@ export default function ImageAgrandissable({ src, alt, legende }: ImageAgrandiss
         onClick={() => setOuvert(true)}
         aria-label={alt ? `Agrandir la figure : ${alt}` : "Agrandir la figure"}
         title="Cliquer pour agrandir"
-        className="group relative mx-auto block max-w-full cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fh-orange"
+        className={`group relative mx-auto block cursor-zoom-in rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fh-orange ${svg ? "w-full max-w-3xl" : "max-w-full"}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- dimensions inconnues dans un contenu Markdown */}
         <img
@@ -63,7 +73,7 @@ export default function ImageAgrandissable({ src, alt, legende }: ImageAgrandiss
           alt={alt}
           loading="lazy"
           decoding="async"
-          className="mx-auto block h-auto max-h-[70vh] w-auto max-w-full rounded-lg border border-fh-ardoise/10 object-contain"
+          className={`mx-auto block h-auto max-h-[70vh] max-w-full rounded-lg border border-fh-ardoise/10 object-contain w-auto${svg ? " bg-white" : ""}`}
         />
         <span
           aria-hidden="true"
