@@ -1,107 +1,103 @@
-import Link from "next/link";
-import {
-  IconAlertTriangle,
-  IconArrowLeft,
-  IconBulb,
-  IconCircleCheck,
-  IconClock,
-  IconInbox,
-  IconMessageQuestion,
-} from "@tabler/icons-react";
 import type { ReactNode } from "react";
+import { CircleAlert, CircleCheck, Clock, Inbox, type LucideIcon } from "lucide-react";
 
 import { LIBELLE_STATUT, LIBELLE_TYPE, type StatutDemande, type TypeDemande } from "@/lib/aide";
+import { CONFIG_TYPE } from "./configTypes";
 
-/** Couleurs foncées : texte blanc lisible (contraste AA) sur chaque fond. */
-export const COULEUR_TYPE: Record<TypeDemande, string> = {
-  question: "#1D4ED8",
-  erreur: "#C2410C",
-  suggestion: "#7C3AED",
-};
+/** Éléments visuels partagés par toutes les pages de l'Aide (jetons --ac-* : clair et sombre automatiques). */
 
-export const CARTE = "rounded-3xl bg-white p-5 shadow-sm ring-1 ring-blue-100 sm:p-6";
-export const LABEL = "block text-lg font-extrabold text-[#102A66]";
+export const CARTE = "rounded-2xl border border-ac-bord bg-ac-carte";
+export const LABEL = "block text-[13px] font-semibold text-ac-texte";
 export const CHAMP =
-  "min-h-12 w-full rounded-2xl border-2 border-blue-200 bg-white px-4 text-base text-[#102A66] outline-none transition-shadow placeholder:text-slate-500 focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/15 disabled:opacity-60";
+  "min-h-11 w-full rounded-xl border border-ac-bord bg-ac-carte px-3 text-[15px] text-ac-texte outline-none transition-colors placeholder:text-ac-texte-2 focus:border-ac-bleu focus:ring-2 focus:ring-ac-bleu/25 disabled:cursor-not-allowed disabled:bg-ac-carte-douce disabled:text-ac-texte-2";
 const BOUTON_BASE =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-6 text-base font-bold shadow-sm transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#102A66] disabled:cursor-not-allowed disabled:opacity-60";
-export const BOUTON_MARINE = `${BOUTON_BASE} bg-[#102A66] text-white hover:bg-[#1D4ED8]`;
-export const BOUTON_ORANGE = `${BOUTON_BASE} bg-gradient-to-r from-[#EA580C] to-[#C2410C] text-white hover:from-[#C2410C] hover:to-[#9A3412]`;
-export const BOUTON_CLAIR = `${BOUTON_BASE} bg-white text-[#102A66] ring-2 ring-blue-200 hover:bg-blue-50`;
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed";
+export const BOUTON_PRIMAIRE = `${BOUTON_BASE} bg-[#2448D8] text-white hover:bg-ac-bleu-profond focus-visible:outline-ac-bleu disabled:bg-ac-bord disabled:text-ac-texte-2 disabled:hover:bg-ac-bord`;
+export const BOUTON_SECONDAIRE = `${BOUTON_BASE} border border-ac-bord bg-ac-carte text-ac-texte hover:bg-ac-carte-douce focus-visible:outline-ac-bleu disabled:opacity-60`;
 
-export function IconeType({ type, taille = 32 }: { type: TypeDemande; taille?: number }) {
-  const props = { size: taille, stroke: 2, "aria-hidden": true as const };
-  if (type === "erreur") return <IconAlertTriangle {...props} />;
-  if (type === "suggestion") return <IconBulb {...props} />;
-  return <IconMessageQuestion {...props} />;
+export function IconeType({ type, className = "h-5 w-5" }: { type: TypeDemande; className?: string }) {
+  const Icone = CONFIG_TYPE[type].icone;
+  return <Icone className={className} aria-hidden="true" />;
 }
 
-export function Pastille({ type, className = "h-14 w-14" }: { type: TypeDemande; className?: string }) {
+/** Pastille pleine de l'icône du type (couleur du type). */
+export function Pastille({ type, className = "h-10 w-10" }: { type: TypeDemande; className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      style={{ backgroundColor: COULEUR_TYPE[type] }}
-      className={`flex shrink-0 items-center justify-center rounded-2xl text-white shadow-sm ${className}`}
-    >
+    <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-xl ${CONFIG_TYPE[type].pastille} ${className}`}>
       <IconeType type={type} />
     </span>
   );
 }
 
-export function BoutonRetour({ href, children = "Retour" }: { href: string; children?: ReactNode }) {
-  return (
-    <Link href={href} className={`${BOUTON_MARINE} w-fit`}>
-      <IconArrowLeft size={22} stroke={2.25} aria-hidden="true" />
-      {children}
-    </Link>
-  );
-}
-
-const STYLE_STATUT: Record<StatutDemande, string> = {
-  recue: "bg-slate-100 text-slate-800 ring-slate-300",
-  en_cours: "bg-amber-100 text-amber-900 ring-amber-300",
-  traitee: "bg-emerald-100 text-emerald-900 ring-emerald-300",
-};
-
-export function PastilleStatut({ statut }: { statut: StatutDemande }) {
-  const Icone = statut === "traitee" ? IconCircleCheck : statut === "en_cours" ? IconClock : IconInbox;
-  return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-bold ring-1 ${STYLE_STATUT[statut]}`}>
-      <Icone size={16} stroke={2.25} aria-hidden="true" />
-      {LIBELLE_STATUT[statut]}
-    </span>
-  );
-}
-
+/** Le libellé accompagne toujours la couleur : l'identification du type ne repose jamais sur la couleur seule. */
 export function EtiquetteType({ type }: { type: TypeDemande }) {
+  const c = CONFIG_TYPE[type];
   return (
-    <span style={{ backgroundColor: COULEUR_TYPE[type] }} className="inline-flex rounded-full px-3 py-1 text-sm font-bold text-white">
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${c.fond} ${c.texte}`}>
+      <IconeType type={type} className="h-3.5 w-3.5" />
       {LIBELLE_TYPE[type]}
     </span>
   );
 }
 
-/** Illustration discrète : un élève devant son ordinateur (icônes locales, masquée sur mobile). */
-export function IllustrationEleve() {
+const STYLE_STATUT: Record<StatutDemande, { classes: string; icone: LucideIcon }> = {
+  recue: { classes: "bg-ac-carte-douce text-ac-texte-2 border-ac-bord", icone: Inbox },
+  en_cours: { classes: "bg-ac-abo-fond text-ac-abo-texte border-ac-abo-bord", icone: Clock },
+  traitee: { classes: "bg-ac-succes-teinte text-ac-succes-texte border-ac-succes-bord", icone: CircleCheck },
+};
+
+export function PastilleStatut({ statut }: { statut: StatutDemande }) {
+  const { classes, icone: Icone } = STYLE_STATUT[statut];
   return (
-    <div aria-hidden="true" className="relative hidden h-24 w-32 shrink-0 sm:block">
-      <svg viewBox="0 0 128 96" className="h-full w-full">
-        <rect x="14" y="30" width="84" height="52" rx="8" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="3" />
-        <rect x="24" y="40" width="64" height="32" rx="4" fill="#fff" />
-        <rect x="6" y="82" width="100" height="6" rx="3" fill="#1D4ED8" />
-        <circle cx="100" cy="30" r="13" fill="#FDBA74" stroke="#C2410C" strokeWidth="3" />
-        <path d="M84 72c0-13 7-22 16-22s16 9 16 22" fill="#7C3AED" stroke="#5B21B6" strokeWidth="3" />
-        <path d="M34 56h20M34 63h32" stroke="#93C5FD" strokeWidth="4" strokeLinecap="round" />
-      </svg>
-    </div>
+    <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${classes}`}>
+      <Icone className="h-3.5 w-3.5" aria-hidden="true" />
+      {LIBELLE_STATUT[statut]}
+    </span>
   );
 }
 
 export function Message({ ton, children }: { ton: "erreur" | "succes"; children: ReactNode }) {
-  const style = ton === "erreur" ? "bg-red-50 text-red-900 ring-red-300" : "bg-emerald-50 text-emerald-900 ring-emerald-300";
+  const style =
+    ton === "erreur"
+      ? "border-red-200 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+      : "border-ac-succes-bord bg-ac-succes-teinte text-ac-succes-texte";
+  const Icone = ton === "erreur" ? CircleAlert : CircleCheck;
   return (
-    <p role={ton === "erreur" ? "alert" : "status"} className={`rounded-2xl p-4 text-base font-semibold ring-1 ${style}`}>
-      {children}
+    <p role={ton === "erreur" ? "alert" : "status"} className={`flex items-start gap-2 rounded-xl border p-3 text-sm font-medium ${style}`}>
+      <Icone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+      <span className="min-w-0">{children}</span>
     </p>
+  );
+}
+
+/** État vide ou état d'erreur compact. */
+export function EtatVide({ icone: Icone = Inbox, titre, description, children }: { icone?: LucideIcon; titre: string; description?: string; children?: ReactNode }) {
+  return (
+    <div className={`${CARTE} flex flex-col items-center gap-2 px-4 py-8 text-center`}>
+      <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-xl bg-ac-teinte-bleue text-ac-bleu">
+        <Icone className="h-5 w-5" />
+      </span>
+      <p className="text-base font-bold text-ac-texte">{titre}</p>
+      {description && <p className="max-w-md text-sm text-ac-texte-2">{description}</p>}
+      {children && <div className="mt-2 flex flex-wrap justify-center gap-2">{children}</div>}
+    </div>
+  );
+}
+
+/** En-tête compact commun : icône, titre, description, action éventuelle à droite. */
+export function EnTete({ icone: Icone, titre, description, action }: { icone: LucideIcon; titre: string; description: string; action?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-3">
+        <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ac-teinte-bleue text-ac-bleu">
+          <Icone className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold leading-tight text-ac-texte sm:text-[26px]">{titre}</h1>
+          <p className="text-sm text-ac-texte-2">{description}</p>
+        </div>
+      </div>
+      {action}
+    </div>
   );
 }

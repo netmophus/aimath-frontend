@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { erreurImage, erreurMessage, etatReponse, libelleMatiere, MESSAGE_MAX, resume, typeValide } from "@/lib/aide";
+import { compterDemandes, erreurImage, erreurMessage, etatReponse, filtrerDemandes, FILTRES_VIDES, formatTaille, libelleMatiere, MESSAGE_MAX, resume, typeValide } from "@/lib/aide";
 import { creerDemande } from "@/lib/aideApi";
 
 describe("règles de l'Aide", () => {
@@ -37,6 +37,35 @@ describe("règles de l'Aide", () => {
     expect(etatReponse({ statut: "traitee", a_reponse: false })).toBe("Traitée sans message");
     expect(etatReponse({ statut: "traitee", a_reponse: true })).toBe("Réponse reçue");
     expect(etatReponse({ statut: "recue", a_reponse: false })).toBe("Pas encore de réponse");
+  });
+});
+
+describe("suivi des demandes (compteurs, filtres, tri)", () => {
+  const base = { message: "m", matiere: null, lecon: null, statut: "recue" as const, a_reponse: false, type: "question" as const };
+  const liste = [
+    { ...base, cree_le: "2026-12-01T10:00:00Z", message: "Intégrale impropre", matiere: { id: 1, nom: "Mathématiques" } },
+    { ...base, cree_le: "2026-12-03T10:00:00Z", type: "erreur" as const, statut: "traitee" as const, a_reponse: true, matiere: { id: 2, nom: "Physique" }, lecon: { id: 9, nom: "Le mouvement" } },
+    { ...base, cree_le: "2026-12-02T10:00:00Z", type: "suggestion" as const, statut: "traitee" as const },
+  ];
+
+  it("compteurs : en attente = sans réponse et non traitée ; traitée sans message exclue des deux", () => {
+    expect(compterDemandes(liste)).toEqual({ total: 3, enAttente: 1, avecReponse: 1 });
+    expect(compterDemandes([])).toEqual({ total: 0, enAttente: 0, avecReponse: 0 });
+  });
+
+  it("filtres combinables, recherche sans accent ni casse, tri par date réelle", () => {
+    expect(filtrerDemandes(liste, FILTRES_VIDES).map((d) => d.cree_le.slice(8, 10))).toEqual(["03", "02", "01"]);
+    expect(filtrerDemandes(liste, { ...FILTRES_VIDES, tri: "anciennes" })[0].cree_le).toBe("2026-12-01T10:00:00Z");
+    expect(filtrerDemandes(liste, { ...FILTRES_VIDES, recherche: "INTEGRALE" })).toHaveLength(1);
+    expect(filtrerDemandes(liste, { ...FILTRES_VIDES, recherche: "mouvement" })).toHaveLength(1);
+    expect(filtrerDemandes(liste, { ...FILTRES_VIDES, statut: "traitee", type: "erreur" })).toHaveLength(1);
+    expect(filtrerDemandes(liste, { ...FILTRES_VIDES, statut: "traitee", matiere: "1" })).toHaveLength(0);
+  });
+
+  it("taille lisible", () => {
+    expect(formatTaille(500)).toBe("500 o");
+    expect(formatTaille(2048)).toBe("2 Ko");
+    expect(formatTaille(1.5 * 1024 * 1024)).toBe("1,5 Mo");
   });
 });
 

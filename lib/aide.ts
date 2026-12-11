@@ -62,6 +62,65 @@ export function nouvelleCle(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
+/** L'API renvoie au plus les 100 demandes les plus récentes, sans pagination ni recherche côté serveur. */
+export const LIMITE_LISTE = 100;
+
+export interface ResumeDemande {
+  type: TypeDemande;
+  statut: StatutDemande;
+  a_reponse: boolean;
+  cree_le: string;
+  message: string;
+  matiere: { id: number; nom: string } | null;
+  lecon: { id: number; nom: string } | null;
+}
+
+/**
+ * Compteurs calculés sur la liste réellement reçue. « En attente » : pas de réponse écrite et demande non traitée ;
+ * « Avec réponse » : réponse de l'équipe disponible. Une demande traitée sans message n'entre dans aucun des deux.
+ */
+export function compterDemandes(liste: readonly ResumeDemande[]): { total: number; enAttente: number; avecReponse: number } {
+  return {
+    total: liste.length,
+    enAttente: liste.filter((d) => !d.a_reponse && d.statut !== "traitee").length,
+    avecReponse: liste.filter((d) => d.a_reponse).length,
+  };
+}
+
+export interface FiltresDemandes {
+  recherche: string;
+  type: TypeDemande | "";
+  matiere: string;
+  statut: StatutDemande | "";
+  tri: "recentes" | "anciennes";
+}
+
+export const FILTRES_VIDES: FiltresDemandes = { recherche: "", type: "", matiere: "", statut: "", tri: "recentes" };
+
+function sansAccent(s: string): string {
+  return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+}
+
+/** Filtres combinables (ET), appliqués sur la liste déjà chargée ; la recherche porte sur le message, la matière et la leçon. */
+export function filtrerDemandes<T extends ResumeDemande>(liste: readonly T[], f: FiltresDemandes): T[] {
+  const q = sansAccent(f.recherche.trim());
+  const filtrees = liste.filter((d) => {
+    if (f.type && d.type !== f.type) return false;
+    if (f.statut && d.statut !== f.statut) return false;
+    if (f.matiere && String(d.matiere?.id ?? "") !== f.matiere) return false;
+    if (q && !sansAccent(`${d.message} ${d.matiere?.nom ?? ""} ${d.lecon?.nom ?? ""}`).includes(q)) return false;
+    return true;
+  });
+  const sens = f.tri === "anciennes" ? 1 : -1;
+  return filtrees.sort((a, b) => sens * (new Date(a.cree_le).getTime() - new Date(b.cree_le).getTime()));
+}
+
+export function formatTaille(octets: number): string {
+  if (octets < 1024) return `${octets} o`;
+  if (octets < 1024 * 1024) return `${Math.round(octets / 1024)} Ko`;
+  return `${(octets / (1024 * 1024)).toFixed(1).replace(".", ",")} Mo`;
+}
+
 /** Une demande « Traitée » n'a pas forcément de réponse écrite : le statut et la réponse sont distincts. */
 export function etatReponse(d: { statut: StatutDemande; a_reponse: boolean }): string {
   if (d.a_reponse) return "Réponse reçue";

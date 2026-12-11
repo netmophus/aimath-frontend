@@ -101,7 +101,9 @@ export default function EleveLayoutClient({ children, logo, logoLateral }: Eleve
   const estNavigation =
     estDashboard ||
     ["/eleve/cours", "/eleve/resoudre", "/eleve/abonnement", "/eleve/mes-cartes"].includes(pathname) ||
-    pathname.startsWith("/eleve/programmes/");
+    pathname.startsWith("/eleve/programmes/") ||
+    pathname === "/eleve/aide" ||
+    pathname.startsWith("/eleve/aide/");
 
   const estEleve = isAuthenticated && user?.role === "eleve";
 
