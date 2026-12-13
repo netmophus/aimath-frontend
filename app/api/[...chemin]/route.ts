@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { appliquerAccesRecette } from "@/lib/accesRecette";
 
 /**
  * Relais manuel de /api/* vers le backend Django local — TEST NGROK
@@ -43,6 +44,7 @@ async function relayer(request: NextRequest, contexte: { params: Promise<{ chemi
   const entetes = new Headers(request.headers);
   entetes.delete("host");
   entetes.delete("content-length");
+  appliquerAccesRecette(entetes, process.env.BACKEND_ACCESS_KEY);
 
   const aUnCorps = !["GET", "HEAD"].includes(request.method);
 
