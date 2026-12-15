@@ -10,3 +10,17 @@ export function appliquerAccesRecette(entetes: Headers, cle: string | undefined)
   const valeur = (cle ?? "").trim();
   if (valeur) entetes.set(ENTETE_ACCES_RECETTE, valeur);
 }
+
+/**
+ * Appel du backend par le réseau Docker interne (ex. http://<alias>:8000) : Django attend pourtant son nom public
+ * dans `Host` (ALLOWED_HOSTS) et une requête déjà en HTTPS (SECURE_SSL_REDIRECT, via X-Forwarded-Proto). Ces valeurs
+ * viennent de BACKEND_HOST_HEADER (variable serveur, jamais fournie par le navigateur). Un nom d'hôte seul est exigé.
+ * Absente = aucun changement (Heroku, développement).
+ */
+export function appliquerHoteBackend(entetes: Headers, hote: string | undefined): void {
+  const valeur = (hote ?? "").trim();
+  if (!/^[A-Za-z0-9.-]+(:\d{1,5})?$/.test(valeur)) return;
+  entetes.set("host", valeur);
+  entetes.set("x-forwarded-host", valeur);
+  entetes.set("x-forwarded-proto", "https");
+}

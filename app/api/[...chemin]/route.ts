@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { appliquerAccesRecette } from "@/lib/accesRecette";
+import { appliquerAccesRecette, appliquerHoteBackend } from "@/lib/accesRecette";
+import { requeteAvecHote } from "@/lib/relaisHote";
 
 /**
  * Relais manuel de /api/* vers le backend Django local — TEST NGROK
@@ -44,18 +45,27 @@ async function relayer(request: NextRequest, contexte: { params: Promise<{ chemi
   const entetes = new Headers(request.headers);
   entetes.delete("host");
   entetes.delete("content-length");
+  appliquerHoteBackend(entetes, process.env.BACKEND_HOST_HEADER);
   appliquerAccesRecette(entetes, process.env.BACKEND_ACCESS_KEY);
 
   const aUnCorps = !["GET", "HEAD"].includes(request.method);
 
-  let reponse: Response;
+  const hoteImpose = (process.env.BACKEND_HOST_HEADER ?? "").trim() !== "" && entetes.has("host");
+  const corpsRequete = aUnCorps ? await request.arrayBuffer() : undefined;
+
+  let status: number;
+  let typeContenu: string | null;
+  let corps: ArrayBuffer;
   try {
-    reponse = await fetch(cible, {
-      method: request.method,
-      headers: entetes,
-      body: aUnCorps ? await request.arrayBuffer() : undefined,
-      redirect: "manual",
-    });
+    if (hoteImpose) {
+      // Réseau interne + Host public : `fetch` ignore Host, on passe par node:http (voir lib/relaisHote.ts).
+      ({ status, contentType: typeContenu, corps } = await requeteAvecHote(cible, request.method, entetes, corpsRequete));
+    } else {
+      const reponse = await fetch(cible, { method: request.method, headers: entetes, body: corpsRequete, redirect: "manual" });
+      status = reponse.status;
+      typeContenu = reponse.headers.get("content-type");
+      corps = await reponse.arrayBuffer();
+    }
   } catch {
     // Backend injoignable : réponse propre (plus d'exception non gérée ni de 500 générique).
     return erreurPasserelle(502, "Service temporairement indisponible.");
@@ -66,9 +76,7 @@ async function relayer(request: NextRequest, contexte: { params: Promise<{ chemi
   // `content-encoding`/`content-length` d'origine ferait planter le
   // décodage côté client. Content-Type suffit pour que le front interprète
   // correctement le JSON.
-  const corps = await reponse.arrayBuffer();
   const enTetesReponse = new Headers();
-  const typeContenu = reponse.headers.get("content-type");
   if (typeContenu) enTetesReponse.set("content-type", typeContenu);
 
   // Un statut "null body" (204/205/304, cas fréquent d'un DELETE réussi) ne
@@ -78,9 +86,9 @@ async function relayer(request: NextRequest, contexte: { params: Promise<{ chemi
   // que Django avait bien répondu 204. D'où un DELETE qui semble échouer
   // alors qu'il a réussi côté backend.
   const STATUTS_SANS_CORPS = new Set([101, 103, 204, 205, 304]);
-  const corpsReponse = STATUTS_SANS_CORPS.has(reponse.status) ? null : corps;
+  const corpsReponse = STATUTS_SANS_CORPS.has(status) ? null : corps;
 
-  return new NextResponse(corpsReponse, { status: reponse.status, headers: enTetesReponse });
+  return new NextResponse(corpsReponse, { status, headers: enTetesReponse });
 }
 
 export { relayer as GET, relayer as POST, relayer as PUT, relayer as PATCH, relayer as DELETE };
