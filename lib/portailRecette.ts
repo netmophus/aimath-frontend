@@ -28,15 +28,25 @@ export function egalConstant(a: string, b: string): boolean {
   return ecart === 0;
 }
 
-/** Chemins servis sans mot de passe : la page d'accès, les fichiers statiques et le repli des images. */
+/**
+ * Ressources publiques du dossier public/ (logo, photos, icônes, PWA). Liste fermée : on n'exempte jamais
+ * un préfixe générique. L'optimiseur /_next/image (hors proxy) relit lui-même ces fichiers par une requête
+ * interne qui repasse par le proxy : sans cette exemption il reçoit la redirection HTML et répond 400.
+ */
+const PREFIXES_PUBLICS = ["/_next/static/", "/_next/image", "/images/", "/eleves/", "/eleves-cercles/", "/cycles/", "/icons/"];
+const FICHIERS_PUBLICS = new Set([
+  CHEMIN_ACCES,
+  "/favicon.ico",
+  "/fahimta.png",
+  "/connexion/lyceens.jpg",
+  "/apple-touch-icon.png",
+  "/manifest.webmanifest",
+  "/sw.js",
+]);
+
+/** Chemins servis sans mot de passe : la page d'accès, les fichiers statiques et les ressources publiques. */
 export function cheminExempte(chemin: string): boolean {
-  return (
-    chemin === CHEMIN_ACCES ||
-    chemin.startsWith("/_next/static/") ||
-    chemin.startsWith("/_next/image") ||
-    chemin.startsWith("/images/") ||
-    chemin === "/favicon.ico"
-  );
+  return FICHIERS_PUBLICS.has(chemin) || PREFIXES_PUBLICS.some((p) => chemin.startsWith(p));
 }
 
 export type Decision = "passer" | "connexion" | "refuser";

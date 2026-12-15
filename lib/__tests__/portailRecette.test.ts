@@ -29,8 +29,8 @@ describe("portail de recette", () => {
   });
 
   it("exempte seulement formulaire, statiques et repli des images", () => {
-    for (const c of ["/acces-recette", "/_next/static/a.js", "/images/svt/a.png", "/favicon.ico"]) expect(cheminExempte(c)).toBe(true);
-    for (const c of ["/", "/api/x", "/imagesx", "/_next/data/a.json", "/acces-recette/../api"]) expect(cheminExempte(c)).toBe(false);
+    for (const c of ["/acces-recette", "/_next/static/a.js", "/images/svt/a.png", "/favicon.ico", "/fahimta.png", "/eleves/eleve1.jpg", "/eleves-cercles/eleve5.jpg", "/cycles/lycee.jpg", "/connexion/lyceens.jpg", "/icons/icon-192.png", "/apple-touch-icon.png", "/manifest.webmanifest", "/sw.js"]) expect(cheminExempte(c)).toBe(true);
+    for (const c of ["/", "/api/x", "/imagesx", "/_next/data/a.json", "/acces-recette/../api", "/elevesx", "/eleve", "/icons", "/fahimta.png.map", "/api/fahimta.png", "/connexion", "/connexion/", "/connexion/page", "/media/x.png", "/manifest.json"]) expect(cheminExempte(c)).toBe(false);
   });
 
   it("compare en temps constant", () => {
