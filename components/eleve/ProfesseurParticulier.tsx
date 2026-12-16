@@ -21,6 +21,7 @@ import {
   type VerificationMessage,
 } from "@/lib/eleveApi";
 import { ApiError } from "@/lib/api";
+import { BoutonAbonnement } from "@/components/eleve/BoutonAbonnement";
 import { decrireErreurProfesseur, type ErreurProfesseur } from "@/lib/resoudre";
 
 const LONGUEUR_MAX_SAISIE = 1500;
@@ -138,13 +139,17 @@ export default function ProfesseurParticulier({ programmeId, analyse, seanceInit
         {erreur ? (
           <div role="alert" className="flex flex-col items-center gap-3">
             <p className="text-sm text-red-700">{erreur.message}</p>
-            <button
-              type="button"
-              onClick={demarrer}
-              className="min-h-11 rounded-full bg-fh-orange px-6 text-sm font-semibold text-white hover:bg-fh-orange-fonce"
-            >
-              Réessayer
-            </button>
+            {erreur.abonnementRequis ? (
+              <BoutonAbonnement />
+            ) : (
+              <button
+                type="button"
+                onClick={demarrer}
+                className="min-h-11 rounded-full bg-fh-orange px-6 text-sm font-semibold text-white hover:bg-fh-orange-fonce"
+              >
+                Réessayer
+              </button>
+            )}
           </div>
         ) : (
           <p role="status" aria-busy="true" className="text-sm text-fh-ardoise">
@@ -207,6 +212,11 @@ export default function ProfesseurParticulier({ programmeId, analyse, seanceInit
       {erreur && (
         <div role="alert" className="rounded-xl bg-red-50 px-3 py-3 text-sm text-red-700">
           <p>{erreur.message}</p>
+          {erreur.abonnementRequis && (
+            <div className="mt-3">
+              <BoutonAbonnement />
+            </div>
+          )}
           {expiree && (
             <button type="button" onClick={() => { setSeance(null); setErreur(null); demarrer(); }} className="mt-2 font-semibold underline">
               Recommencer une séance

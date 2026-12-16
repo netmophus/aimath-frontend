@@ -15,6 +15,7 @@ import {
   type MatiereLue,
   type SeanceProfesseur,
 } from "@/lib/eleveApi";
+import { BoutonAbonnement } from "@/components/eleve/BoutonAbonnement";
 import { LONGUEUR_MAX_CORRECTION, decrireErreurDepot, type ErreurDepot } from "@/lib/resoudre";
 import { attendreTache } from "@/lib/taches";
 
@@ -334,6 +335,11 @@ export default function AnalyseEnonce({
               {erreurCorrection.messages.map((message) => (
                 <p key={message}>{message}</p>
               ))}
+              {erreurCorrection.abonnementRequis && (
+                <div className="mt-3">
+                  <BoutonAbonnement />
+                </div>
+              )}
             </div>
           )}
         </div>

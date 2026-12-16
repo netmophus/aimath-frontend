@@ -180,7 +180,22 @@ export function erreurFichier(fichier: File): string | null {
 export const MESSAGE_DEPOT_VALIDE =
   "Ton exercice est valide, mais l'analyse automatique n'est pas encore activée. Rien n'a été enregistré ni résolu.";
 
+/** Texte exigé par la règle de gestion : identique côté serveur (programme/ia/exceptions.py). */
+export const MESSAGE_ABONNEMENT_REQUIS =
+  "FAHIMTA IA est réservée aux élèves disposant d'un abonnement actif. Active ou renouvelle ton abonnement pour bénéficier de la correction intelligente et de ton professeur IA.";
+
+/** Le serveur a refusé parce que l'abonnement est absent ou expiré (403, code `abonnement_requis`). */
+export function estAbonnementRequis(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    error.status === 403 &&
+    (error.body as { code?: string } | null)?.code === "abonnement_requis"
+  );
+}
+
 export interface ErreurDepot {
+  /** true → afficher le bouton vers la page des abonnements. */
+  abonnementRequis?: boolean;
   messages: string[];
   /** true → proposer de se reconnecter (le brouillon ne survit pas à la navigation). */
   sessionExpiree: boolean;
@@ -207,6 +222,9 @@ export function messagesErreurDjango(corps: unknown): string[] {
 
 /** Traduit n'importe quelle erreur d'envoi en messages français affichables. */
 export function decrireErreurDepot(error: unknown): ErreurDepot {
+  if (estAbonnementRequis(error)) {
+    return { messages: [MESSAGE_ABONNEMENT_REQUIS], sessionExpiree: false, abonnementRequis: true };
+  }
   if (error instanceof ApiError) {
     switch (true) {
       case error.status === 401:
@@ -272,6 +290,8 @@ export function decrireErreurDepot(error: unknown): ErreurDepot {
 
 export interface ErreurProfesseur {
   message: string;
+  /** true → afficher le bouton vers la page des abonnements. */
+  abonnementRequis?: boolean;
   /** La séance n'existe plus (expirée) ou n'est plus autorisée : il faut en démarrer une nouvelle. */
   seanceExpiree: boolean;
   sessionExpiree: boolean;
@@ -280,6 +300,9 @@ export interface ErreurProfesseur {
 /** Message français pour une erreur d'appel au Professeur ; jamais de détail technique. */
 export function decrireErreurProfesseur(error: unknown): ErreurProfesseur {
   const neutre = { seanceExpiree: false, sessionExpiree: false };
+  if (estAbonnementRequis(error)) {
+    return { ...neutre, abonnementRequis: true, message: MESSAGE_ABONNEMENT_REQUIS };
+  }
   if (!(error instanceof ApiError)) {
     return { ...neutre, message: "Impossible de contacter le serveur. Vérifie ta connexion internet puis réessaie." };
   }

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "@/lib/auth";
+import { BoutonAbonnement } from "@/components/eleve/BoutonAbonnement";
 import AnalyseEnonce from "@/components/eleve/AnalyseEnonce";
 import { IDENTITES_MODES } from "@/components/eleve/teintesResoudre";
 import ProfesseurParticulier from "@/components/eleve/ProfesseurParticulier";
@@ -660,7 +661,8 @@ export default function DepotExercice({ programmeId, matiere, matiereNom, classe
                   ))}
                 </ul>
               )}
-              {erreurEnvoi.sessionExpiree ? (
+              {erreurEnvoi.abonnementRequis && <BoutonAbonnement />}
+              {erreurEnvoi.abonnementRequis ? null : erreurEnvoi.sessionExpiree ? (
                 <button
                   type="button"
                   onClick={seReconnecter}

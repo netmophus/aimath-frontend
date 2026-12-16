@@ -10,6 +10,9 @@ import {
   TAILLE_MAX_TOTAL_OCTETS,
   erreurFichier,
   decrireErreurDepot,
+  decrireErreurProfesseur,
+  estAbonnementRequis,
+  MESSAGE_ABONNEMENT_REQUIS,
   hrefResoudre,
   RESOLUTION_DISPONIBLE,
   hrefMenuResoudre,
@@ -168,5 +171,36 @@ describe("disponibilité de la résolution assistée par matière (configuration
   it("la désactivation ne retire aucune matière de la liste des programmes (les cours restent accessibles)", () => {
     const resultat = programmesParMatiere([prog(5, "Mathématiques"), prog(9, "Physique"), prog(12, "Chimie"), prog(31, "SVT")]);
     expect(resultat.map((r) => r.matiere)).toEqual(["maths", "physique", "chimie", "svt"]);
+  });
+});
+
+describe("abonnement requis : message et bouton", () => {
+  const refus = () => new ApiError(403, "x", { detail: "peu importe", code: "abonnement_requis" });
+
+  it("le message est exactement celui de la règle de gestion", () => {
+    expect(MESSAGE_ABONNEMENT_REQUIS).toBe(
+      "FAHIMTA IA est réservée aux élèves disposant d'un abonnement actif. Active ou renouvelle ton abonnement pour bénéficier de la correction intelligente et de ton professeur IA.",
+    );
+  });
+
+  it("dépôt / lecture / correction : message clair et bouton demandé", () => {
+    const r = decrireErreurDepot(refus());
+    expect(r.messages).toEqual([MESSAGE_ABONNEMENT_REQUIS]);
+    expect(r.abonnementRequis).toBe(true);
+    expect(r.sessionExpiree).toBe(false);
+  });
+
+  it("professeur : message clair et bouton demandé, sans proposer de séance expirée", () => {
+    const r = decrireErreurProfesseur(refus());
+    expect(r.message).toBe(MESSAGE_ABONNEMENT_REQUIS);
+    expect(r.abonnementRequis).toBe(true);
+    expect(r.seanceExpiree).toBe(false);
+  });
+
+  it("un autre 403 ou un autre code ne déclenche pas le bouton", () => {
+    expect(estAbonnementRequis(new ApiError(403, "x", { code: "non_autorise" }))).toBe(false);
+    expect(estAbonnementRequis(new ApiError(503, "x", { code: "abonnement_requis" }))).toBe(false);
+    expect(estAbonnementRequis(new Error("x"))).toBe(false);
+    expect(decrireErreurDepot(new ApiError(403, "x", null)).abonnementRequis).toBeUndefined();
   });
 });
