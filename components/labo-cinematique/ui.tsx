@@ -360,7 +360,7 @@ export function Graphique({
           {unite}
         </text>
         {reperes.map((r) => (
-          <g key={r.libelle}>
+          <g key={`${r.libelle}-${r.t}`}>
             <line x1={X(r.t)} y1={MT} x2={X(r.t)} y2={H - MB} stroke="#94a3b8" strokeWidth={1.2} strokeDasharray="4 3" />
             <text x={X(r.t) + 4} y={MT + 12} fontSize={compact ? 13 : 10.5} fill="#475569">
               {r.libelle}
