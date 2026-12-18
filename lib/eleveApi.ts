@@ -300,15 +300,27 @@ export const PLANS_NITA: readonly PlanNita[] = [
   { id: "mensuel", label: "Mensuel", montant: 2000, duree_jours: 30 },
 ];
 
-export interface InitierNitaReponse {
-  /** Référence à donner à l'élève — à saisir dans MYNITA ou au guichet. */
+/** État d'un paiement NITA côté FAHIMTA (voir comptes.models.PaiementNita.Statut). */
+export type EtatPaiementNita = "en_attente" | "confirme" | "echoue" | "expire" | "invalide";
+
+export interface PaiementNitaApi {
+  /** Référence à donner à l'élève — à saisir dans MYNITA. */
   reference: string;
   /** Identifiant de suivi Fahimta — à repasser tel quel à /nita/verifier/. */
   requestId: string;
+  montant: number;
+  duree_jours: number;
+  etat: EtatPaiementNita;
+  /** Date ISO au-delà de laquelle la référence n'est plus valable. */
+  expire_le: string;
 }
 
-/** Peut échouer (502) avec "Impossible de démarrer le paiement NITA..."
- * (ApiError.message) si NITA est injoignable — à afficher tel quel. */
+export interface InitierNitaReponse extends PaiementNitaApi {
+  /** true : la référence en attente existante a été reprise (aucune nouvelle référence créée). */
+  repris: boolean;
+}
+
+/** 503 si le paiement NITA est désactivé ; 502 si NITA est injoignable ; 409 si une génération est en cours. */
 export function initierPaiementNita(plan: string): Promise<InitierNitaReponse> {
   return apiRequest<InitierNitaReponse>("/api/eleve/nita/initier/", {
     method: "POST",
@@ -316,17 +328,27 @@ export function initierPaiementNita(plan: string): Promise<InitierNitaReponse> {
   });
 }
 
-export interface VerifierNitaReponse {
-  confirme: boolean;
-  message: string;
-  /** Présent seulement si confirme === true. */
-  abonnement_actif_jusqu_au?: string;
+export interface EtatNitaReponse {
+  /** false : le paiement NITA est désactivé (interrupteur serveur). */
+  actif: boolean;
+  /** Dernier paiement non confirmé de l'élève, à reprendre après un rechargement de page. */
+  paiement: PaiementNitaApi | null;
 }
 
-/** Ré-interroge activement NITA côté serveur (jamais un simple statut
- * local) et crédite l'abonnement si payé — idempotent, peut être rappelée
- * sans risque (utilisé à la fois par le polling automatique et le bouton
- * "Vérifier maintenant"). Peut échouer (502) si NITA est injoignable. */
+export function lireEtatNita(): Promise<EtatNitaReponse> {
+  return apiRequest<EtatNitaReponse>("/api/eleve/nita/etat/");
+}
+
+export interface VerifierNitaReponse {
+  confirme: boolean;
+  etat: EtatPaiementNita;
+  message: string;
+  /** Présent seulement si confirme === true. */
+  abonnement_actif_jusqu_au?: string | null;
+}
+
+/** Ré-interroge activement NITA côté serveur (jamais un simple statut local) et crédite l'abonnement UNIQUEMENT si
+ * NITA prouve le paiement — idempotent. Peut échouer (502) si NITA est injoignable, (503) si désactivé. */
 export function verifierPaiementNita(requestId: string): Promise<VerifierNitaReponse> {
   return apiRequest<VerifierNitaReponse>("/api/eleve/nita/verifier/", {
     method: "POST",
