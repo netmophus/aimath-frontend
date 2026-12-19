@@ -175,7 +175,7 @@ export default function ProgrammeEleveDetailPage() {
               <p className="text-sm text-ac-texte-2">Le programme de cette matière arrive bientôt.</p>
             </div>
           ) : (
-            <ProgrammeThemes themes={programme.themes} identite={identite} idsTelecharges={idsTelecharges} abonnementActif={abonnementActif} />
+            <ProgrammeThemes themes={programme.themes} identite={identite} idsTelecharges={idsTelecharges} abonnementActif={abonnementActif} matiere={nomMatiere} classe={classe} />
           )}
         </div>
       </div>

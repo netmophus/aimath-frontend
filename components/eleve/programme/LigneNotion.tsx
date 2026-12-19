@@ -5,52 +5,52 @@ import type { NotionEleve } from "@/lib/eleveApi";
 
 interface LigneNotionProps {
   notion: NotionEleve;
-  numero: number;
   telechargee: boolean;
-  /** Pilote seulement l'indication « Premium » : le verrou réel est rejoué par le serveur à l'ouverture de la leçon. */
+  /** Pilote seulement l'icône cadenas : le verrou réel est rejoué par le serveur à l'ouverture de la leçon. */
   abonnementActif: boolean;
 }
 
-/** Une notion : lien vers sa leçon si elle est publiée, sinon ligne « à venir » non cliquable (aucune leçon inexistante n'est ouverte). */
-export default function LigneNotion({ notion, numero, telechargee, abonnementActif }: LigneNotionProps) {
-  const pastille = (
-    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-ac-carte-douce text-[12px] font-bold text-ac-texte-2" aria-hidden="true">
-      {numero}
-    </span>
-  );
+const BADGE = "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4";
 
+/** Une notion : lien vers sa leçon si elle est publiée, sinon ligne « à venir » non cliquable (aucune leçon inexistante
+ * n'est ouverte). Titre sur toute la largeur ; badges sous le titre. */
+export default function LigneNotion({ notion, telechargee, abonnementActif }: LigneNotionProps) {
   if (notion.a_lecon_publiee && notion.lecon_id) {
-    const premium = notion.lecon_est_gratuite === false && !abonnementActif;
+    const gratuite = notion.lecon_est_gratuite === true;
+    const premium = notion.lecon_est_gratuite === false;
     return (
       <Link
         href={`/eleve/lecons/${notion.lecon_id}`}
-        className="group flex min-h-11 items-center gap-2.5 rounded-lg border border-ac-bord bg-ac-carte px-2.5 py-2 transition-colors hover:border-ac-bleu/50 hover:bg-ac-carte-douce focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac-bleu"
+        className="group flex items-center gap-3 rounded-xl bg-ac-carte-douce px-3.5 py-3 transition-colors hover:bg-ac-teinte-bleue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac-bleu"
       >
-        {pastille}
-        <span className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-ac-texte">{notion.titre}</span>
-        {premium && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ac-abo-fond px-2 py-0.5 text-xs font-semibold text-ac-abo-texte" title="Cours premium">
-            <Lock className="h-3 w-3" aria-hidden="true" />
-            Premium
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <span className="break-words text-[15px] font-semibold leading-snug text-ac-texte">{notion.titre}</span>
+          <span className="flex flex-wrap items-center gap-1.5">
+            {gratuite && <span className={`${BADGE} bg-sky-100 text-sky-800`}>Gratuit</span>}
+            {premium && (
+              <span className={`${BADGE} bg-ac-abo-fond text-ac-abo-texte`} title="Cours premium">
+                {!abonnementActif && <Lock className="h-3 w-3" aria-hidden="true" />}
+                Premium
+              </span>
+            )}
+            <span className={`${BADGE} bg-emerald-100 text-emerald-800`}>Disponible</span>
+            {telechargee && (
+              <span className="inline-flex items-center text-ac-texte-2" title="Disponible hors-ligne">
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">Disponible hors-ligne</span>
+              </span>
+            )}
           </span>
-        )}
-        {telechargee && (
-          <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-ac-texte-2" title="Disponible hors-ligne">
-            <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="sr-only">Disponible hors-ligne</span>
-          </span>
-        )}
-        <span className="hidden shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 sm:inline">Leçon disponible</span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-ac-texte-2 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        </span>
+        <ChevronRight className="h-5 w-5 shrink-0 text-ac-texte-2 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
       </Link>
     );
   }
 
   return (
-    <div className="flex min-h-11 items-center gap-2.5 rounded-lg border border-dashed border-ac-bord px-2.5 py-2">
-      {pastille}
-      <span className="min-w-0 flex-1 break-words text-sm leading-snug text-ac-texte-2">{notion.titre}</span>
-      <span className="shrink-0 rounded-full bg-ac-carte-douce px-2 py-0.5 text-xs font-semibold text-ac-texte-2">À venir</span>
+    <div className="flex flex-col gap-1.5 rounded-xl px-3.5 py-3">
+      <span className="break-words text-[15px] leading-snug text-ac-texte-2">{notion.titre}</span>
+      <span className={`${BADGE} w-fit bg-ac-carte-douce text-ac-texte-2`}>À venir</span>
     </div>
   );
 }
