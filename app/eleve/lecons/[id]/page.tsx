@@ -14,6 +14,8 @@ import { MousePointerClick } from "lucide-react";
 
 import { ApiError } from "@/lib/api";
 import { getLeconEleve, type LeconEleve, type TermeGlossaireEleve } from "@/lib/eleveApi";
+import { useAuth } from "@/lib/auth";
+import { appliquerDroitsLocaux, estVerrouillee } from "@/lib/lecon/acces";
 import { getLeconLocale, listerIdsTelecharges } from "@/lib/offlineStore";
 import { extraireMatiere, matiereCourte } from "@/lib/contexteLecon";
 import { decouperSections } from "@/lib/decouperSections";
@@ -23,6 +25,7 @@ import {
   extraireClasseDuLibelle,
   MESSAGE_RUBRIQUE_VIDE,
   rubriqueEffective,
+  rubriquesVerrouillees,
   rubriquesDisponibles,
   sansTitreObjectifs,
   type RubriqueId,
@@ -63,6 +66,9 @@ export default function LeconEleveDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const leconId = Number(params.id);
+  const { user } = useAuth();
+  // Les droits dépendent de l'abonnement : après un paiement NITA ou l'activation d'une carte, la leçon est rechargée.
+  const abonne = user?.aUnAbonnementActif ?? false;
 
   const [lecon, setLecon] = useState<LeconEleve | null>(null);
   const [source, setSource] = useState<SourceLecon | null>(null);
@@ -120,7 +126,7 @@ export default function LeconEleveDetailPage() {
       if (!actif) return;
 
       if (locale) {
-        setLecon(locale.contenuComplet);
+        setLecon(appliquerDroitsLocaux(locale.contenuComplet, abonne));
         setTermesLocaux(locale.termesGlossaire);
         setSource("locale");
         setChargement(false);
@@ -139,7 +145,7 @@ export default function LeconEleveDetailPage() {
     return () => {
       actif = false;
     };
-  }, [leconId]);
+  }, [leconId, abonne]);
 
   // Pour le bouton "Voir la leçon" du glossaire en mode hors-ligne (voir
   // ModaleTerme) : quelles leçons sont, elles aussi, disponibles localement.
@@ -237,12 +243,14 @@ export default function LeconEleveDetailPage() {
   function contenuRubrique(id: OngletId): ReactNode {
     switch (id) {
       case "pourquoi":
+        if (etatRubrique("pourquoi", lecon!) === "verrouille") return <MurDeblocage sujet="Cette rubrique" />;
         if (etatRubrique("pourquoi", lecon!) === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
         return <div className="flex flex-col gap-5">{cartes(lecon!.histoire, "pourquoi")}</div>;
 
       case "cours":
         return (
           <div className="flex flex-col gap-6">
+            {estVerrouillee(lecon!.acces, "prerequis") && <MurDeblocage sujet="Les prérequis" compact />}
             {!estVide(lecon!.prerequis_texte) && (
               <EncadreLecon titre="Prérequis" icone={IconListCheck} couleur="#7C3AED">
                 <RenduMarkdown contenu={lecon!.prerequis_texte} onTermeClick={setSlugOuvert} />
@@ -259,6 +267,7 @@ export default function LeconEleveDetailPage() {
 
             {lecon!.verrouille && <MurDeblocage />}
 
+            {estVerrouillee(lecon!.acces, "a_retenir") && <MurDeblocage sujet="« À retenir »" compact />}
             {!estVide(lecon!.a_retenir) && (
               <EncadreLecon titre="À retenir" icone={IconBulb} couleur="#C2410C">
                 <RenduMarkdown contenu={lecon!.a_retenir} onTermeClick={setSlugOuvert} />
@@ -333,7 +342,7 @@ export default function LeconEleveDetailPage() {
       case "examen":
         if (etatRubrique("examen", lecon!) === "verrouille") return <MurDeblocage />;
         if (etatRubrique("examen", lecon!) === "vide") return <p className="text-base text-slate-600">Pas de sujet type examen pour cette leçon.</p>;
-        return <SujetExamenLecture contenu={lecon!.sujet_examen} onTermeClick={setSlugOuvert} />;
+        return <SujetExamenLecture contenu={lecon!.sujet_examen} corrigeVerrouille={lecon!.sujet_corrige_verrouille === true} onTermeClick={setSlugOuvert} />;
 
       // Sections facultatives : même rendu Markdown que les autres rubriques
       // (KaTeX, tableaux, simulations), copies hors-ligne anciennes tolérées (`?? ""`).
@@ -383,7 +392,7 @@ export default function LeconEleveDetailPage() {
 
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-6">
           <nav aria-label="Navigation de la leçon" className="lg:sticky lg:top-4">
-            <MenuRubriquesLecon disponibles={idsDisponibles} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} />
+            <MenuRubriquesLecon disponibles={idsDisponibles} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} verrouillees={rubriquesVerrouillees(lecon)} />
           </nav>
 
           <div className={`min-w-0 ${["cours", "pourquoi", "plus_loin"].includes(ongletAffiche ?? "") ? "max-w-[1000px]" : ""}`}>

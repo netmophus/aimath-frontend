@@ -5,10 +5,13 @@ import { scinderEnonceEtCorrige } from "@/lib/scinderExamen";
 import RenduMarkdown from "@/components/RenduMarkdown";
 import CarteSection from "./CarteSection";
 import CarteCorrigeExamen from "./CarteCorrigeExamen";
+import MurDeblocage from "./MurDeblocage";
 import { IDENTITES_RUBRIQUES } from "./teintesLecon";
 
 interface SujetExamenLectureProps {
   contenu: string;
+  /** La correction est réservée aux abonnés : le serveur n'a transmis que l'énoncé. */
+  corrigeVerrouille?: boolean;
   onTermeClick?: (slug: string) => void;
 }
 
@@ -20,7 +23,7 @@ interface SujetExamenLectureProps {
  * (CarteExercice.tsx), appliqué ici à toute la partie corrigée. Le découpage
  * énoncé/corrigé vit dans lib/scinderExamen.ts (testé).
  */
-export default function SujetExamenLecture({ contenu, onTermeClick }: SujetExamenLectureProps) {
+export default function SujetExamenLecture({ contenu, corrigeVerrouille = false, onTermeClick }: SujetExamenLectureProps) {
   const { enonce, corrige } = scinderEnonceEtCorrige(contenu);
   const sections = decouperSections(enonce);
   const { couleur, icone } = IDENTITES_RUBRIQUES.examen;
@@ -42,7 +45,8 @@ export default function SujetExamenLecture({ contenu, onTermeClick }: SujetExame
         )
       )}
 
-      {corrige !== null && corrige.trim() && <CarteCorrigeExamen contenu={corrige} onTermeClick={onTermeClick} />}
+      {corrigeVerrouille && <MurDeblocage sujet="La correction du sujet" compact />}
+      {!corrigeVerrouille && corrige !== null && corrige.trim() && <CarteCorrigeExamen contenu={corrige} onTermeClick={onTermeClick} />}
     </div>
   );
 }

@@ -9,6 +9,8 @@
  * contenu premium) est décidé par la page, pas ici.
  */
 
+import { estVerrouillee, type AccesLecon, type CleAcces } from "@/lib/lecon/acces";
+
 export type RubriqueId =
   | "pourquoi"
   | "cours"
@@ -48,6 +50,8 @@ export interface ContenuLecon {
   pour_aller_plus_loin?: string | null;
   /** true = leçon premium non accessible à l'élève. Absent (ancienne copie hors-ligne) = accessible. */
   verrouille?: boolean;
+  /** Droits par rubrique ; absents (ancienne copie hors-ligne) : repli sur `verrouille` pour toute la leçon. */
+  acces?: AccesLecon;
 }
 
 /**
@@ -61,23 +65,36 @@ export interface ContenuLecon {
 export type EtatRubrique = "contenu" | "vide" | "verrouille";
 
 export function etatRubrique(id: RubriqueId, lecon: ContenuLecon): EtatRubrique {
-  const verrouillee = lecon.verrouille === true;
+  // Avec les droits par rubrique : verrouillée = le serveur ne l'a pas transmise. Sans (ancienne copie) : toute la leçon.
+  const verrou = (cle: CleAcces) => (lecon.acces ? estVerrouillee(lecon.acces, cle) : lecon.verrouille === true);
   switch (id) {
     case "cours":
       return "contenu";
     case "pourquoi":
+      if (lecon.acces && estVerrouillee(lecon.acces, "histoire")) return "verrouille";
       return aDuTexte(lecon.histoire) ? "contenu" : "vide";
     case "demonstrations":
-      return verrouillee ? "verrouille" : aDuTexte(lecon.demonstrations) ? "contenu" : "vide";
+      return verrou("demonstrations") ? "verrouille" : aDuTexte(lecon.demonstrations) ? "contenu" : "vide";
     case "simuler":
-      return verrouillee ? "verrouille" : aDuTexte(lecon.simuler_pour_comprendre) ? "contenu" : "vide";
-    case "exercices":
-      return verrouillee ? "verrouille" : lecon.exercices.length > 0 ? "contenu" : "vide";
+      return verrou("simuler") ? "verrouille" : aDuTexte(lecon.simuler_pour_comprendre) ? "contenu" : "vide";
+    case "exercices": {
+      // Réglage individuel : la rubrique n'est verrouillée que si TOUS les énoncés le sont.
+      const tousVerrouilles = lecon.acces
+        ? lecon.exercices.length > 0 && lecon.exercices.every((e) => (e as { enonce_verrouille?: boolean }).enonce_verrouille === true)
+        : lecon.verrouille === true;
+      return tousVerrouilles ? "verrouille" : lecon.exercices.length > 0 ? "contenu" : "vide";
+    }
     case "examen":
-      return verrouillee ? "verrouille" : aDuTexte(lecon.sujet_examen) ? "contenu" : "vide";
+      return verrou("sujet_enonce") ? "verrouille" : aDuTexte(lecon.sujet_examen) ? "contenu" : "vide";
     case "plus_loin":
-      return verrouillee ? "verrouille" : aDuTexte(lecon.pour_aller_plus_loin) ? "contenu" : "vide";
+      return verrou("plus_loin") ? "verrouille" : aDuTexte(lecon.pour_aller_plus_loin) ? "contenu" : "vide";
   }
+}
+
+/** Rubriques du menu à marquer d'un cadenas : uniquement celles qui sont réellement verrouillées pour l'élève. */
+export function rubriquesVerrouillees(lecon: ContenuLecon): Set<RubriqueId> {
+  const cours = lecon.acces ? estVerrouillee(lecon.acces, "cours") : lecon.verrouille === true;
+  return new Set(RUBRIQUES_ORDRE.filter((id) => (id === "cours" ? cours : etatRubrique(id, lecon) === "verrouille")));
 }
 
 /** Les sept rubriques, dans l'ordre d'affichage (copie : l'appelant peut la modifier). */

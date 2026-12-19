@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Lock } from "lucide-react";
 
 import { ongletApresTouche, type RubriqueId } from "@/lib/lecon/rubriques";
 import DrawerLateral from "@/components/eleve/DrawerLateral";
@@ -16,6 +16,8 @@ interface MenuRubriquesLeconProps {
   actif: RubriqueId | null;
   onChange: (id: RubriqueId) => void;
   prefixe: string;
+  /** Rubriques réellement verrouillées pour cet élève : seules elles portent un cadenas. */
+  verrouillees?: ReadonlySet<RubriqueId>;
 }
 
 /**
@@ -25,7 +27,11 @@ interface MenuRubriquesLeconProps {
  *   horizontal). Dans le panneau, les entrées sont de simples boutons : la fermeture suit le choix.
  * La rubrique active est toujours celle réellement affichée (aria-selected / aria-current), jamais « Cours » par défaut.
  */
-export default function MenuRubriquesLecon({ disponibles, actif, onChange, prefixe }: MenuRubriquesLeconProps) {
+export default function MenuRubriquesLecon({ disponibles, actif, onChange, prefixe, verrouillees }: MenuRubriquesLeconProps) {
+  const cadenas = (id: RubriqueId) =>
+    verrouillees?.has(id) ? (
+      <Lock className="h-3.5 w-3.5 shrink-0 text-[#C2410C]" aria-label="Contenu Premium" role="img" />
+    ) : null;
   const [panneauOuvert, setPanneauOuvert] = useState(false);
   const refs = useRef<Map<RubriqueId, HTMLButtonElement>>(new Map());
 
@@ -89,7 +95,8 @@ export default function MenuRubriquesLecon({ disponibles, actif, onChange, prefi
                           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: melange(e.couleur, 20), color: e.couleur }} aria-hidden="true">
                             <Icone size={18} strokeWidth={2.1} />
                           </span>
-                          {e.libelle}
+                          <span className="min-w-0 flex-1">{e.libelle}</span>
+                          {cadenas(id)}
                         </button>
                       </li>
                     );
@@ -132,6 +139,7 @@ export default function MenuRubriquesLecon({ disponibles, actif, onChange, prefi
                     <Icone size={16} strokeWidth={2.1} />
                   </span>
                   <span className="min-w-0 flex-1 truncate">{e.libelle}</span>
+                  {cadenas(id)}
                 </button>
               );
             })}

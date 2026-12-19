@@ -17,6 +17,7 @@ export const ADMIN_NAV_ITEMS: readonly AdminNavItem[] = [
   { href: "/admin/cartes", label: "Cartes" },
   { href: "/admin/vendeurs", label: "Vendeurs" },
   { href: "/admin/paiements-nita", label: "Paiements NITA" },
+  { href: "/admin/droits-acces", label: "Droits d'accès" },
 ];
 
 /** "/admin" ne doit matcher que la page exacte ; les autres, leur préfixe. */

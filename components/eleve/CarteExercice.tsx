@@ -5,6 +5,7 @@ import { IconCircleCheck, IconEye, IconEyeOff } from "@tabler/icons-react";
 
 import RenduMarkdown from "@/components/RenduMarkdown";
 import type { ExerciceEleve } from "@/lib/eleveApi";
+import MurDeblocage from "./MurDeblocage";
 import BadgeDifficulte from "./BadgeDifficulte";
 import { melange, NAVY } from "./teintesLecon";
 
@@ -53,9 +54,15 @@ export default function CarteExercice({ exercice, numero, onTermeClick }: CarteE
       </div>
 
       <div className="px-4 py-4 sm:px-6 sm:py-5">
-        <RenduMarkdown contenu={exercice.enonce} onTermeClick={onTermeClick} />
+        {exercice.enonce_verrouille ? (
+          <MurDeblocage sujet="Cet exercice" compact />
+        ) : (
+          <RenduMarkdown contenu={exercice.enonce} onTermeClick={onTermeClick} />
+        )}
 
-        {aCorrige && (
+        {!exercice.enonce_verrouille && exercice.corrige_verrouille && <div className="mt-5"><MurDeblocage sujet="La correction" compact /></div>}
+
+        {aCorrige && !exercice.corrige_verrouille && (
           <div
             className="mt-5 rounded-2xl border-2 p-3 sm:p-4"
             style={{ backgroundColor: melange(VERT, 6), borderColor: melange(VERT, 35) }}

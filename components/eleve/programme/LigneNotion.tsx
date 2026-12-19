@@ -16,8 +16,10 @@ const BADGE = "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11p
  * n'est ouverte). Titre sur toute la largeur ; badges sous le titre. */
 export default function LigneNotion({ notion, telechargee, abonnementActif }: LigneNotionProps) {
   if (notion.a_lecon_publiee && notion.lecon_id) {
-    const gratuite = notion.lecon_est_gratuite === true;
-    const premium = notion.lecon_est_gratuite === false;
+    // « mixte » (cours gratuit, corrections Premium…) : aucun badge d'accès, pour ne pas surcharger la liste.
+    const acces = notion.lecon_acces ?? (notion.lecon_est_gratuite === true ? "gratuit" : notion.lecon_est_gratuite === false ? "premium" : null);
+    const gratuite = acces === "gratuit";
+    const premium = acces === "premium";
     return (
       <Link
         href={`/eleve/lecons/${notion.lecon_id}`}

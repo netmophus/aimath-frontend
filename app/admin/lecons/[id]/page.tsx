@@ -21,6 +21,7 @@ import { nouvelleClef } from "@/components/admin/lecons/clefsLocales";
 import ChampMarkdown from "@/components/admin/lecons/ChampMarkdown";
 import ChampPromptPerso from "@/components/admin/lecons/ChampPromptPerso";
 import BoutonGenererSectionIA from "@/components/admin/lecons/BoutonGenererSectionIA";
+import DroitsAcces from "@/components/admin/lecons/DroitsAcces";
 import EditeurExercices, { type ExerciceDraft } from "@/components/admin/lecons/EditeurExercices";
 import EditeurVideos, { type VideoDraft } from "@/components/admin/lecons/EditeurVideos";
 import EditeurRessources, { type RessourceDraft } from "@/components/admin/lecons/EditeurRessources";
@@ -43,6 +44,7 @@ interface EditeurState {
   simulerPourComprendre: string;
   pourAllerPlusLoin: string;
   estGratuit: boolean;
+  acces: Record<string, "gratuit" | "premium">;
   exercices: ExerciceDraft[];
   videos: VideoDraft[];
   ressources: RessourceDraft[];
@@ -62,9 +64,10 @@ function depuisLecon(lecon: LeconDetail): EditeurState {
     simulerPourComprendre: lecon.simuler_pour_comprendre ?? "",
     pourAllerPlusLoin: lecon.pour_aller_plus_loin ?? "",
     estGratuit: lecon.est_gratuit,
+    acces: lecon.acces_rubriques ?? {},
     exercices: [...lecon.exercices]
       .sort((a, b) => a.ordre - b.ordre)
-      .map((e) => ({ clef: nouvelleClef(), id: e.id, enonce: e.enonce, corrige: e.corrige, difficulte: e.difficulte })),
+      .map((e) => ({ clef: nouvelleClef(), id: e.id, enonce: e.enonce, corrige: e.corrige, difficulte: e.difficulte, acces_enonce: e.acces_enonce ?? "herite", acces_corrige: e.acces_corrige ?? "herite" })),
     videos: [...lecon.videos]
       .sort((a, b) => a.ordre - b.ordre)
       .map((v) => ({ clef: nouvelleClef(), id: v.id, titre: v.titre, url: v.url, description: v.description })),
@@ -86,7 +89,8 @@ interface Comparable {
   simuler_pour_comprendre: string;
   pour_aller_plus_loin: string;
   est_gratuit: boolean;
-  exercices: { id?: number; enonce: string; corrige: string; difficulte: Difficulte }[];
+  acces: Record<string, "gratuit" | "premium">;
+  exercices: { id?: number; enonce: string; corrige: string; difficulte: Difficulte; acces_enonce: string; acces_corrige: string }[];
   videos: { id?: number; titre: string; url: string; description: string }[];
   ressources: { id?: number; titre: string; url: string }[];
 }
@@ -105,7 +109,8 @@ function versComparable(etat: EditeurState): Comparable {
     simuler_pour_comprendre: etat.simulerPourComprendre,
     pour_aller_plus_loin: etat.pourAllerPlusLoin,
     est_gratuit: etat.estGratuit,
-    exercices: etat.exercices.map(({ id, enonce, corrige, difficulte }) => ({ id, enonce, corrige, difficulte })),
+    acces: etat.acces,
+    exercices: etat.exercices.map(({ id, enonce, corrige, difficulte, acces_enonce, acces_corrige }) => ({ id, enonce, corrige, difficulte, acces_enonce, acces_corrige })),
     videos: etat.videos.map(({ id, titre, url, description }) => ({ id, titre, url, description })),
     ressources: etat.ressources.map(({ id, titre, url }) => ({ id, titre, url })),
   };
@@ -241,9 +246,12 @@ export default function LeconEditeurPage() {
         sujet_examen: etat.sujetExamen,
         simuler_pour_comprendre: etat.simulerPourComprendre,
         pour_aller_plus_loin: etat.pourAllerPlusLoin,
-        est_gratuit: etat.estGratuit,
+        // Les droits par rubrique pilotent l'accès ; `est_gratuit` en est déduit par le serveur.
+        acces_rubriques: etat.acces,
         exercices: etat.exercices.map((e, index) => ({
           id: e.id,
+          acces_enonce: e.acces_enonce,
+          acces_corrige: e.acces_corrige,
           enonce: e.enonce,
           corrige: e.corrige,
           difficulte: e.difficulte,
@@ -405,21 +413,9 @@ export default function LeconEditeurPage() {
         </div>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-fh-sable sm:p-5">
-        <input
-          type="checkbox"
-          id="est-gratuit"
-          checked={etat.estGratuit}
-          onChange={(event) => setChamp("estGratuit", event.target.checked)}
-          className="mt-0.5 h-4 w-4 shrink-0 rounded border-fh-bleu/30 text-fh-orange focus:ring-fh-orange"
-        />
-        <label htmlFor="est-gratuit" className="text-sm text-fh-bleu">
-          <span className="font-semibold">Cours gratuit</span> (accessible sans abonnement)
-          <span className="block text-xs text-fh-ardoise/70">
-            Décoché par défaut : le cours est alors réservé aux élèves abonnés. Prend effet à l&apos;enregistrement.
-          </span>
-        </label>
-      </div>
+      <Section titre="Droits d'accès (Gratuit / Premium)">
+        <DroitsAcces droits={etat.acces} onChange={(acces) => setChamp("acces", acces)} />
+      </Section>
 
       <Section titre="1. Pourquoi cette notion ? (histoire, enjeux, usages)">
         <ChampMarkdown

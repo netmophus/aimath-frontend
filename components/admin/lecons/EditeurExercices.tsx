@@ -17,17 +17,20 @@ export interface ExerciceDraft {
   enonce: string;
   corrige: string;
   difficulte: Difficulte;
+  /** Droit propre à cet exercice : « herite » = règle de la leçon. */
+  acces_enonce: "herite" | "gratuit" | "premium";
+  acces_corrige: "herite" | "gratuit" | "premium";
 }
 
 export function nouvelExerciceVide(): ExerciceDraft {
-  return { clef: nouvelleClef(), enonce: "", corrige: "", difficulte: "moyen" };
+  return { clef: nouvelleClef(), enonce: "", corrige: "", difficulte: "moyen", acces_enonce: "herite", acces_corrige: "herite" };
 }
 
 /** Convertit un exercice généré par l'IA (voir lib/iaApi.ts) en brouillon
  * d'édition — sans id : il sera créé en base à l'enregistrement, comme un
  * exercice saisi à la main (voir la convention de synchro dans lib/leconApi.ts). */
 function depuisExerciceGenere(exercice: ExerciceGenere): ExerciceDraft {
-  return { clef: nouvelleClef(), enonce: exercice.enonce, corrige: exercice.corrige, difficulte: exercice.difficulte };
+  return { clef: nouvelleClef(), enonce: exercice.enonce, corrige: exercice.corrige, difficulte: exercice.difficulte, acces_enonce: "herite", acces_corrige: "herite" };
 }
 
 const OPTIONS_DIFFICULTE: readonly { value: Difficulte; label: string }[] = [
@@ -107,7 +110,21 @@ export default function EditeurExercices({ exercices, onChange, notionId }: Edit
         <div key={exercice.clef} className="flex flex-col gap-3 rounded-xl bg-fh-creme p-4 ring-1 ring-fh-sable">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-sm font-semibold text-fh-bleu">Exercice {index + 1}</span>
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1">
+              {(["acces_enonce", "acces_corrige"] as const).map((champ) => (
+                <label key={champ} className="flex items-center gap-1 text-xs text-fh-ardoise">
+                  {champ === "acces_enonce" ? "Énoncé" : "Corrigé"}
+                  <select
+                    value={exercice[champ]}
+                    onChange={(event) => modifier(index, { [champ]: event.target.value as ExerciceDraft["acces_enonce"] })}
+                    className="rounded-lg border border-fh-bleu-vif/20 bg-white px-1.5 py-1 text-xs text-fh-bleu outline-none focus:border-fh-orange"
+                  >
+                    <option value="herite">Règle de la leçon</option>
+                    <option value="gratuit">Gratuit</option>
+                    <option value="premium">Premium</option>
+                  </select>
+                </label>
+              ))}
               <select
                 value={exercice.difficulte}
                 onChange={(event) => modifier(index, { difficulte: event.target.value as Difficulte })}

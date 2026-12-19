@@ -46,6 +46,8 @@ export interface NotionEleve {
   lecon_id: number | null;
   /** null si a_lecon_publiee est false (rien à qualifier). */
   lecon_est_gratuite: boolean | null;
+  /** « gratuit » (tout), « premium » (le cours l'est) ou « mixte » ; null sans leçon publiée. */
+  lecon_acces?: "gratuit" | "premium" | "mixte" | null;
 }
 
 export interface ChapitreEleve {
@@ -94,6 +96,9 @@ export interface ExerciceEleve {
   corrige: string;
   difficulte: "facile" | "moyen" | "difficile";
   ordre: number;
+  /** Énoncé / corrigé verrouillés pour cet élève : le serveur les a VIDÉS (absents des anciennes copies hors-ligne). */
+  enonce_verrouille?: boolean;
+  corrige_verrouille?: boolean;
 }
 
 export interface VideoEleve {
@@ -134,6 +139,10 @@ export interface LeconEleve {
    * tout le reste ci-dessus est vide/vidé PAR LE SERVEUR (pas un simple
    * masquage d'affichage). */
   verrouille: boolean;
+  /** Droits par rubrique (voir lib/lecon/acces.ts). Absent des anciennes copies hors-ligne. */
+  acces?: import("@/lib/lecon/acces").AccesLecon;
+  /** La correction du sujet d'examen est verrouillée (le serveur n'a transmis que l'énoncé). */
+  sujet_corrige_verrouille?: boolean;
 }
 
 export function getLeconEleve(id: number): Promise<LeconEleve> {

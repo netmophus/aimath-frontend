@@ -97,6 +97,8 @@ export interface ExerciceItem {
   id: number;
   enonce: string;
   corrige: string;
+  acces_enonce?: "herite" | "gratuit" | "premium";
+  acces_corrige?: "herite" | "gratuit" | "premium";
   difficulte: Difficulte;
   ordre: number;
 }
@@ -128,6 +130,8 @@ export interface LeconDetail {
   statut: LeconStatut;
   /** Accessible sans abonnement ; indépendant de `statut`. */
   est_gratuit: boolean;
+  /** Droits effectifs par rubrique (gratuit/premium). */
+  acces_rubriques?: Record<string, "gratuit" | "premium">;
   notion: NotionContexteInfo;
   histoire: string;
   objectifs_pedagogiques: string;
@@ -200,6 +204,8 @@ export interface ExerciceEcriture {
   id?: number;
   enonce: string;
   corrige: string;
+  acces_enonce?: "herite" | "gratuit" | "premium";
+  acces_corrige?: "herite" | "gratuit" | "premium";
   difficulte: Difficulte;
   ordre: number;
 }
@@ -232,6 +238,7 @@ export interface ModifierLeconInput {
   pour_aller_plus_loin?: string;
   statut?: LeconStatut;
   est_gratuit?: boolean;
+  acces_rubriques?: Record<string, "gratuit" | "premium">;
   exercices?: ExerciceEcriture[];
   videos?: VideoEcriture[];
   ressources?: RessourceEcriture[];
