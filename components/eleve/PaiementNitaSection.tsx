@@ -207,7 +207,7 @@ export default function PaiementNitaSection({ onAttente }: { onAttente?: (paieme
       if (error instanceof ApiError && error.status === 409) {
         // Déjà payé, état non reconnu ou annulation non confirmée : on relit l'état réel.
         setErreur(error.message || "Annulation impossible pour l'instant.");
-        void verifier(paiement.requestId, true);
+        void verifier(paiement.requestId, false);
       } else if (error instanceof ApiError && error.status === 503) {
         arreterPoll();
         setEcran("desactive");
