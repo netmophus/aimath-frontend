@@ -10,6 +10,7 @@ import {
   PLANS_NITA,
   initierPaiementNita,
   lireEtatNita,
+  annulerPaiementNita,
   verifierPaiementNita,
   type EtatNitaReponse,
   type PaiementNitaApi,
@@ -42,6 +43,7 @@ export default function PaiementNitaSection({ onAttente }: { onAttente?: (paieme
   const [erreur, setErreur] = useState<string | null>(null);
   const [messageSucces, setMessageSucces] = useState<string | null>(null);
   const [copie, setCopie] = useState(false);
+  const [confirmerAnnulation, setConfirmerAnnulation] = useState(false);
   const [paiement, setPaiement] = useState<PaiementNitaApi | null>(null);
 
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -185,6 +187,37 @@ export default function PaiementNitaSection({ onAttente }: { onAttente?: (paieme
     }
   }
 
+  async function handleAnnuler() {
+    if (!paiement) return;
+    setErreur(null);
+    setInfo(null);
+    setEnCours(true);
+    try {
+      const r = await annulerPaiementNita(paiement.requestId);
+      setConfirmerAnnulation(false);
+      if (r.annule) {
+        arreterPoll();
+        setPaiement(null);
+        setEcran("choix");
+        setInfo(r.message);
+      }
+    } catch (error) {
+      setConfirmerAnnulation(false);
+      if (error instanceof ApiError && error.status === 409) {
+        // Déjà payé, état non reconnu ou annulation non confirmée : on relit l'état réel.
+        setErreur(error.message || "Annulation impossible pour l'instant.");
+        void verifier(paiement.requestId, true);
+      } else if (error instanceof ApiError && error.status === 503) {
+        arreterPoll();
+        setEcran("desactive");
+      } else {
+        setErreur("NITA est temporairement injoignable. Ton paiement reste en attente ; réessaie dans quelques secondes.");
+      }
+    } finally {
+      setEnCours(false);
+    }
+  }
+
   async function handleCopier() {
     if (!paiement) return;
     try {
@@ -282,6 +315,7 @@ export default function PaiementNitaSection({ onAttente }: { onAttente?: (paieme
       {(ecran === "choix" || ecran === "generation") && (
         <>
           {encartMontant}
+          {info && <p role="status" className="text-sm font-semibold text-ac-texte-2">{info}</p>}
           {alerte}
           {boutonGenerer("Payer avec NITA")}
         </>
@@ -347,6 +381,24 @@ export default function PaiementNitaSection({ onAttente }: { onAttente?: (paieme
             {enCours ? <Loader2 className="h-[18px] w-[18px] animate-spin" aria-hidden="true" /> : <RefreshCw className="h-[18px] w-[18px]" aria-hidden="true" />}
             {enCours ? "Vérification..." : "Vérifier mon paiement"}
           </button>
+
+          {!confirmerAnnulation ? (
+            <button type="button" onClick={() => setConfirmerAnnulation(true)} disabled={enCours} className={BOUTON_SECONDAIRE}>
+              Annuler le paiement
+            </button>
+          ) : (
+            <div role="alertdialog" aria-label="Confirmer l'annulation" className="flex flex-col gap-2 rounded-xl border border-ac-bord p-3.5">
+              <p className="text-sm font-semibold text-ac-texte">
+                Annuler cette référence ? Ne l&apos;annule pas si tu as déjà payé dans MYNITA : le paiement sera d&apos;abord contrôlé.
+              </p>
+              <button type="button" onClick={handleAnnuler} disabled={enCours} aria-busy={enCours} className={BOUTON_SECONDAIRE}>
+                {enCours ? "Annulation..." : "Oui, annuler la référence"}
+              </button>
+              <button type="button" onClick={() => setConfirmerAnnulation(false)} disabled={enCours} className={BOUTON_SECONDAIRE}>
+                Non, garder ma référence
+              </button>
+            </div>
+          )}
         </div>
       )}
 

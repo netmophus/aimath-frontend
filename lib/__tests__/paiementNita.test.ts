@@ -17,6 +17,7 @@ describe("écrans du paiement NITA", () => {
   it("distingue échec, expiration et paiement invalidé", () => {
     expect(ecranPourEtat("echoue")).toBe("echoue");
     expect(ecranPourEtat("invalide")).toBe("echoue");
+    expect(ecranPourEtat("annule")).toBe("choix");
     expect(ecranPourEtat("expire")).toBe("expire");
   });
 

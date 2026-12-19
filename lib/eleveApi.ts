@@ -301,7 +301,7 @@ export const PLANS_NITA: readonly PlanNita[] = [
 ];
 
 /** État d'un paiement NITA côté FAHIMTA (voir comptes.models.PaiementNita.Statut). */
-export type EtatPaiementNita = "en_attente" | "confirme" | "echoue" | "expire" | "invalide";
+export type EtatPaiementNita = "en_attente" | "confirme" | "echoue" | "expire" | "annule" | "invalide";
 
 export interface PaiementNitaApi {
   /** Référence à donner à l'élève — à saisir dans MYNITA. */
@@ -351,6 +351,21 @@ export interface VerifierNitaReponse {
  * NITA prouve le paiement — idempotent. Peut échouer (502) si NITA est injoignable, (503) si désactivé. */
 export function verifierPaiementNita(requestId: string): Promise<VerifierNitaReponse> {
   return apiRequest<VerifierNitaReponse>("/api/eleve/nita/verifier/", {
+    method: "POST",
+    body: { requestId },
+  });
+}
+
+export interface AnnulerNitaReponse {
+  annule: boolean;
+  etat: EtatPaiementNita;
+  message: string;
+}
+
+/** Annule la référence non réglée APRÈS confirmation de NITA. 409 : déjà payé / état non reconnu / annulation non
+ * confirmée (la réponse porte alors `detail` ou `message`) ; 502 : NITA injoignable ; 503 : désactivé. */
+export function annulerPaiementNita(requestId: string): Promise<AnnulerNitaReponse> {
+  return apiRequest<AnnulerNitaReponse>("/api/eleve/nita/annuler/", {
     method: "POST",
     body: { requestId },
   });
