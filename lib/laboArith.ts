@@ -1,0 +1,123 @@
+/**
+ * Bloc ```labo-arith : laboratoire « Arithmétique » de la leçon n° 16 (voir docs/syntaxe-labo-arith.md).
+ * Directives facultatives, même grammaire que ```similitudes :
+ *
+ *   onglet:  identifiant de l'expérience affichée à l'ouverture (défaut : droite)
+ *   onglets: liste ordonnée d'identifiants, séparés par des virgules, qui restreint le menu
+ *   exemple: identifiant d'un exemple prédéfini de l'expérience d'ouverture (les identifiants valides sont propres à
+ *            chaque expérience : un identifiant inconnu d'une expérience est ignoré par elle, jamais une erreur)
+ *
+ * Toute valeur invalide lève une LaboArithSyntaxeError (message en français) que le pont Markdown affiche dans un
+ * encadré : jamais d'exception de rendu. Module isomorphe (aucun accès à window/document).
+ */
+
+export class LaboArithSyntaxeError extends Error {}
+
+export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures"] as const;
+export type GroupeArith = (typeof GROUPES_ARITH)[number];
+
+export interface ExperienceArith {
+  id: string;
+  libelle: string;
+  groupe: GroupeArith;
+  /** Court symbole décoratif (texte) affiché dans une pastille du menu. */
+  icone?: string;
+}
+
+/** Les douze expériences, dans l'ordre d'affichage du menu. */
+export const EXPERIENCES = [
+  { id: "droite", libelle: "Droite graduée", groupe: "Nombres et multiples", icone: "↔" },
+  { id: "multiples", libelle: "Multiples et intersections", groupe: "Nombres et multiples", icone: "×" },
+  { id: "diviseurs", libelle: "Couples de diviseurs", groupe: "Nombres et multiples", icone: "|" },
+  { id: "sousgroupes", libelle: "Sous-groupes de ℤ", groupe: "Nombres et multiples", icone: "nℤ" },
+  { id: "division", libelle: "Division euclidienne", groupe: "Division", icone: "÷" },
+  { id: "binaire", libelle: "Interrupteurs binaires", groupe: "Numération", icone: "01" },
+  { id: "addbin", libelle: "Addition binaire", groupe: "Numération", icone: "+" },
+  { id: "horloge", libelle: "Horloge modulaire", groupe: "Congruences", icone: "◷" },
+  { id: "congruences", libelle: "Congruences : a, b et n", groupe: "Congruences", icone: "≡" },
+  { id: "classes", libelle: "Classes sur le cercle", groupe: "Congruences", icone: "◯" },
+  { id: "cycles", libelle: "Cycles des puissances", groupe: "Congruences", icone: "↻" },
+  { id: "tables", libelle: "Tables de ℤ/nℤ", groupe: "Structures", icone: "▦" },
+] as const satisfies readonly ExperienceArith[];
+
+export type IdExperience = (typeof EXPERIENCES)[number]["id"];
+
+export const IDS_EXPERIENCES: readonly IdExperience[] = EXPERIENCES.map((e) => e.id);
+
+export const EXPERIENCE_DEFAUT: IdExperience = "droite";
+
+export interface LaboArithData {
+  /** Expérience affichée à l'ouverture. */
+  onglet: IdExperience;
+  /** Expériences proposées dans le menu, dans l'ordre (toujours renseignée, jamais vide). */
+  onglets: IdExperience[];
+  /** Exemple prédéfini de l'expérience d'ouverture. Absent : état initial habituel. */
+  exemple?: string;
+}
+
+export const estIdExperience = (v: string): v is IdExperience => (IDS_EXPERIENCES as readonly string[]).includes(v);
+
+/** Expérience correspondant à un identifiant (undefined si inconnu). */
+export function experienceDe(id: string): ExperienceArith | undefined {
+  return EXPERIENCES.find((e) => e.id === id);
+}
+
+export function parserBlocLaboArith(source: string): LaboArithData {
+  let ongletDemande: IdExperience | null = null;
+  let onglets: IdExperience[] | null = null;
+  let exemple: string | null = null;
+  const vues = new Set<string>();
+  const attendus = IDS_EXPERIENCES.join(", ");
+
+  for (const ligneBrute of source.split("\n")) {
+    const ligne = ligneBrute.trim();
+    if (!ligne || ligne.startsWith("#")) continue;
+    const i = ligne.indexOf(":");
+    if (i === -1) throw new LaboArithSyntaxeError(`Ligne invalide (attendu « clé: valeur ») : « ${ligne} ».`);
+    const cle = ligne.slice(0, i).trim().toLowerCase();
+    const valeur = ligne.slice(i + 1).trim().toLowerCase();
+    if (cle !== "onglet" && cle !== "onglets" && cle !== "exemple") {
+      throw new LaboArithSyntaxeError(`Directive inconnue : « ${cle} » (attendu : onglet, onglets, exemple).`);
+    }
+    if (vues.has(cle)) throw new LaboArithSyntaxeError(`Directive répétée : « ${cle} » ne peut apparaître qu'une fois.`);
+    vues.add(cle);
+
+    if (cle === "onglet") {
+      if (!estIdExperience(valeur)) throw new LaboArithSyntaxeError(`Expérience inconnue : « ${valeur} » (attendu : ${attendus}).`);
+      ongletDemande = valeur;
+    } else if (cle === "onglets") {
+      const noms = valeur.split(",").map((s) => s.trim());
+      if (noms.some((n) => n === "")) throw new LaboArithSyntaxeError("Liste d'expériences invalide : un nom est vide (attendu : onglets: droite, multiples, …).");
+      const liste: IdExperience[] = [];
+      for (const n of noms) {
+        if (!estIdExperience(n)) throw new LaboArithSyntaxeError(`Expérience inconnue dans la liste : « ${n} » (attendu : ${attendus}).`);
+        if (liste.includes(n)) throw new LaboArithSyntaxeError(`Expérience répétée dans la liste : « ${n} ».`);
+        liste.push(n);
+      }
+      onglets = liste;
+    } else {
+      if (valeur === "") throw new LaboArithSyntaxeError("Exemple vide : indique un identifiant (voir docs/syntaxe-labo-arith.md).");
+      if (!/^[a-z0-9][a-z0-9_-]*$/.test(valeur)) {
+        throw new LaboArithSyntaxeError(`Identifiant d'exemple invalide : « ${valeur} » (lettres minuscules, chiffres, tirets).`);
+      }
+      exemple = valeur;
+    }
+  }
+
+  const onglet: IdExperience = ongletDemande ?? (onglets ? onglets[0] : EXPERIENCE_DEFAUT);
+  const liste: IdExperience[] = onglets ?? [...IDS_EXPERIENCES];
+  if (!liste.includes(onglet)) {
+    throw new LaboArithSyntaxeError(`L'expérience d'ouverture « ${onglet} » ne figure pas dans la liste « onglets » (${liste.join(", ")}).`);
+  }
+  const resultat: LaboArithData = { onglet, onglets: liste };
+  if (exemple !== null) resultat.exemple = exemple;
+  return resultat;
+}
+
+/** Gabarit inséré par « + Insérer le labo Arithmétique » (éditeur d'administration, rubrique « Simuler pour comprendre »). */
+export const SQUELETTE_LABO_ARITH = "\n\n```labo-arith\nonglet: droite\n```\n\n";
+
+/** Le champ contient-il déjà un bloc ```labo-arith ? (évite l'insertion en double). */
+export function contientLaboArith(valeur: string): boolean {
+  return /^\s*```labo-arith\b/m.test(valeur);
+}

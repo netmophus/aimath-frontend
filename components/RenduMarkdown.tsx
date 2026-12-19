@@ -24,6 +24,7 @@ import { remarkLaboPgcd } from "@/lib/remarkLaboPgcd";
 import { remarkLaboPremiers } from "@/lib/remarkLaboPremiers";
 import { remarkLaboComplexes } from "@/lib/remarkLaboComplexes";
 import { remarkLaboSimilitudes } from "@/lib/remarkLaboSimilitudes";
+import { remarkLaboArith } from "@/lib/remarkLaboArith";
 import { remarkLaboRecurrence } from "@/lib/remarkLaboRecurrence";
 import { remarkLaboConvergence } from "@/lib/remarkLaboConvergence";
 import { remarkLaboLogarithme } from "@/lib/remarkLaboLogarithme";
@@ -64,6 +65,7 @@ import LaboPgcdBloc from "@/components/labo-pgcd/LaboPgcdBloc";
 import LaboPremiersBloc from "@/components/labo-premiers/LaboPremiersBloc";
 import LaboComplexesBloc from "@/components/labo-complexes/LaboComplexesBloc";
 import LaboSimilitudesBloc from "@/components/labo-similitudes/LaboSimilitudesBloc";
+import LaboArithBloc from "@/components/labo-arith/LaboArithBloc";
 import LaboRecurrenceBloc from "@/components/labo-recurrence/LaboRecurrenceBloc";
 import LaboConvergenceBloc from "@/components/labo-convergence/LaboConvergenceBloc";
 import LaboLogarithmeBloc from "@/components/labo-logarithme/LaboLogarithmeBloc";
@@ -130,6 +132,7 @@ interface PropsFigureCourbe {
   "data-premiers-source"?: string;
   "data-complexes-source"?: string;
   "data-similitudes-source"?: string;
+  "data-laboarith-source"?: string;
   "data-recurrence-source"?: string;
   "data-convergence-source"?: string;
   "data-logarithme-source"?: string;
@@ -172,7 +175,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboArith, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
@@ -193,6 +196,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
               "data-premiers-source": sourcePremiers,
               "data-complexes-source": sourceComplexes,
               "data-similitudes-source": sourceSimilitudes,
+              "data-laboarith-source": sourceLaboArith,
               "data-recurrence-source": sourceRecurrence,
               "data-convergence-source": sourceConvergence,
               "data-logarithme-source": sourceLogarithme,
@@ -239,6 +243,7 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
             if (sourcePremiers !== undefined) return <LaboPremiersBloc source={sourcePremiers} />;
             if (sourceComplexes !== undefined) return <LaboComplexesBloc source={sourceComplexes} />;
             if (sourceSimilitudes !== undefined) return <LaboSimilitudesBloc source={sourceSimilitudes} />;
+            if (sourceLaboArith !== undefined) return <LaboArithBloc source={sourceLaboArith} />;
             if (sourceRecurrence !== undefined) return <LaboRecurrenceBloc source={sourceRecurrence} />;
             if (sourceConvergence !== undefined) return <LaboConvergenceBloc source={sourceConvergence} />;
             if (sourceLogarithme !== undefined) return <LaboLogarithmeBloc source={sourceLogarithme} />;
