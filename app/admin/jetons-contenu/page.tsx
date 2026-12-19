@@ -16,7 +16,6 @@ import {
 } from "@/lib/contenuAdminApi";
 import Toast from "@/components/admin/Toast";
 
-const URL_API = process.env.NEXT_PUBLIC_API_URL ?? "";
 const date = (iso: string | null) => (iso ? new Date(iso).toLocaleString("fr-FR") : "—");
 
 /** Accès de service pour la rédaction des contenus : jetons révocables, à deux niveaux (lecture / lecture + modification). */
@@ -57,7 +56,8 @@ export default function JetonsContenuPage() {
   }
 
   function telecharger(j: JetonCree) {
-    const f = fichierConfigJeton(j, URL_API);
+    // Le domaine de l'API est verrouillé : les appels passent par le relais du site (qui porte la clé d'accès).
+    const f = fichierConfigJeton(j, window.location.origin);
     const url = URL.createObjectURL(new Blob([f.contenu], { type: "text/plain" }));
     const a = document.createElement("a");
     a.href = url;
