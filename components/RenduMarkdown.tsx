@@ -10,6 +10,11 @@ import { remarkGlossaire } from "@/lib/remarkGlossaire";
 import { remarkCourbe } from "@/lib/remarkCourbe";
 import { remarkVariations } from "@/lib/remarkVariations";
 import { remarkHorloge } from "@/lib/remarkHorloge";
+import { remarkMultiples } from "@/lib/remarkMultiples";
+import { remarkDivision } from "@/lib/remarkDivision";
+import { remarkClasses } from "@/lib/remarkClasses";
+import { remarkCycles } from "@/lib/remarkCycles";
+import { remarkTables } from "@/lib/remarkTables";
 import { remarkCongruence } from "@/lib/remarkCongruence";
 import { remarkLaboPgcd } from "@/lib/remarkLaboPgcd";
 import { remarkLaboPremiers } from "@/lib/remarkLaboPremiers";
@@ -41,6 +46,11 @@ import CourbeFonctionBloc from "@/components/CourbeFonctionBloc";
 import ImageAgrandissable from "@/components/ImageAgrandissable";
 import TableauVariationsBloc from "@/components/TableauVariationsBloc";
 import HorlogeModulaireBloc from "@/components/HorlogeModulaireBloc";
+import MultiplesDroiteBloc from "@/components/MultiplesDroiteBloc";
+import DivisionEuclidienneBloc from "@/components/DivisionEuclidienneBloc";
+import ClassesCongruenceBloc from "@/components/ClassesCongruenceBloc";
+import CyclesPuissancesBloc from "@/components/CyclesPuissancesBloc";
+import TablesZnZBloc from "@/components/TablesZnZBloc";
 import CalculateurCongruenceBloc from "@/components/CalculateurCongruenceBloc";
 import LaboPgcdBloc from "@/components/labo-pgcd/LaboPgcdBloc";
 import LaboPremiersBloc from "@/components/labo-premiers/LaboPremiersBloc";
@@ -98,6 +108,11 @@ interface PropsFigureCourbe {
   "data-laboreproconforme-source"?: string;
   "data-courbe-source"?: string;
   "data-horloge-source"?: string;
+  "data-multiples-source"?: string;
+  "data-division-source"?: string;
+  "data-classes-source"?: string;
+  "data-cycles-source"?: string;
+  "data-tables-source"?: string;
   "data-congruence-source"?: string;
   "data-pgcd-source"?: string;
   "data-premiers-source"?: string;
@@ -145,13 +160,18 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
             const {
               "data-courbe-source": sourceCourbe,
               "data-horloge-source": sourceHorloge,
+              "data-multiples-source": sourceMultiples,
+              "data-division-source": sourceDivision,
+              "data-classes-source": sourceClasses,
+              "data-cycles-source": sourceCycles,
+              "data-tables-source": sourceTables,
               "data-congruence-source": sourceCongruence,
               "data-pgcd-source": sourcePgcd,
               "data-premiers-source": sourcePremiers,
@@ -189,6 +209,11 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
             // côté plugins).
             if (sourceCourbe !== undefined) return <CourbeFonctionBloc source={sourceCourbe} />;
             if (sourceHorloge !== undefined) return <HorlogeModulaireBloc source={sourceHorloge} />;
+            if (sourceMultiples !== undefined) return <MultiplesDroiteBloc source={sourceMultiples} />;
+            if (sourceDivision !== undefined) return <DivisionEuclidienneBloc source={sourceDivision} />;
+            if (sourceClasses !== undefined) return <ClassesCongruenceBloc source={sourceClasses} />;
+            if (sourceCycles !== undefined) return <CyclesPuissancesBloc source={sourceCycles} />;
+            if (sourceTables !== undefined) return <TablesZnZBloc source={sourceTables} />;
             if (sourceCongruence !== undefined) return <CalculateurCongruenceBloc source={sourceCongruence} />;
             if (sourcePgcd !== undefined) return <LaboPgcdBloc source={sourcePgcd} />;
             if (sourcePremiers !== undefined) return <LaboPremiersBloc source={sourcePremiers} />;
