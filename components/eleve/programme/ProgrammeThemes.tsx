@@ -38,7 +38,8 @@ export default function ProgrammeThemes({ themes, identite, idsTelecharges, abon
         <span className="ml-2 text-sm font-medium text-ac-texte-2">{pluriel(themes.length, "thème")}</span>
       </h2>
 
-      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {/* auto-rows-fr : toutes les rangées, la dernière comprise, ont la même hauteur ; 1 / 2 / 3 colonnes. */}
+      <ul className="grid auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {themes.map((theme, index) => {
           const { titreAffiche } = analyserTitreTheme(theme.titre, index + 1);
           const s = syntheseTheme(theme);
@@ -49,14 +50,14 @@ export default function ProgrammeThemes({ themes, identite, idsTelecharges, abon
                 type="button"
                 onClick={() => setOuvertId(theme.id)}
                 aria-haspopup="dialog"
-                className={`group flex min-h-[84px] w-full min-w-0 items-center gap-3.5 rounded-2xl p-3.5 text-left shadow-sm ring-1 ring-ac-bord transition hover:shadow-md hover:ring-ac-bleu/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac-bleu ${identite.teinte}`}
+                className={`group flex h-full min-h-[116px] w-full min-w-0 items-center gap-3.5 rounded-2xl p-3.5 text-left shadow-sm ring-1 ring-ac-bord transition hover:shadow-md hover:ring-ac-bleu/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac-bleu ${identite.teinte}`}
               >
                 <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white ${identite.pastille}`} aria-hidden="true">
                   <Icone className="h-6 w-6" strokeWidth={2} />
                 </span>
-                <span className="min-w-0 flex-1">
+                <span className="flex min-h-[84px] min-w-0 flex-1 flex-col justify-between gap-1.5">
                   <span className="block break-words text-[15px] font-bold leading-snug text-ac-texte">{titreAffiche}</span>
-                  <span className="mt-0.5 block text-[13px] text-ac-texte-2">
+                  <span className="block text-[13px] text-ac-texte-2">
                     {pluriel(s.nbChapitres, "chapitre")} · {pluriel(s.nbLecons, "leçon")}
                   </span>
                 </span>
