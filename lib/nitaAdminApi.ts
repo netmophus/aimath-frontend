@@ -8,6 +8,9 @@ export interface ResumeNita {
   nombre_confirme: number;
   aujourdhui: number;
   ce_mois: number;
+  cette_annee: number;
+  beneficiaire: string;
+  beneficiaire_note: string;
   par_statut: Record<string, { nombre: number; montant: number }>;
   commissions: number | null;
   commissions_note: string;
@@ -34,6 +37,8 @@ export interface TransactionNita {
   statut_label: string;
   reference: string;
   request_id: string;
+  payeur: string;
+  beneficiaire: string;
 }
 
 export interface TransactionsNita {

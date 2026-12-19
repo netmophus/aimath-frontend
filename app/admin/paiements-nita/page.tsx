@@ -20,6 +20,7 @@ const FILTRES = [
   { v: "confirme", l: "Confirmés" },
   { v: "annule", l: "Annulés" },
   { v: "echoue", l: "Échoués" },
+  { v: "bloque", l: "Bloqués" },
   { v: "expire", l: "Expirés" },
   { v: "invalide", l: "Invalidés" },
 ];
@@ -91,10 +92,17 @@ export default function PaiementsNitaPage() {
         </div>
       </section>
 
-      <section aria-label="Encaissements calculés" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <section aria-label="Compte bénéficiaire" className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-fh-sable">
+        <p className="text-sm font-medium text-fh-ardoise">Compte bénéficiaire des encaissements</p>
+        <p className="mt-1 text-lg font-bold text-fh-bleu">{resume?.beneficiaire || "Pas encore connu"}</p>
+        <p className="mt-1 text-xs text-fh-ardoise">{resume?.beneficiaire_note ?? ""}</p>
+      </section>
+
+      <section aria-label="Encaissements calculés" className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <StatCard label="Encaissements confirmés (base FAHIMTA)" value={resume ? FCFA(resume.total_confirme) : "—"} />
         <StatCard label="Aujourd'hui" value={resume ? FCFA(resume.aujourdhui) : "—"} />
         <StatCard label="Ce mois" value={resume ? FCFA(resume.ce_mois) : "—"} />
+        <StatCard label="Cette année" value={resume ? FCFA(resume.cette_annee) : "—"} />
         <StatCard label="Paiements confirmés" value={resume ? String(resume.nombre_confirme) : "—"} />
       </section>
       {resume && (
@@ -124,7 +132,7 @@ export default function PaiementsNitaPage() {
             <thead className="bg-fh-sable/40 text-xs uppercase text-fh-ardoise">
               <tr>
                 <th className="p-3">Date</th><th className="p-3">Élève</th><th className="p-3">Montant</th>
-                <th className="p-3">Statut</th><th className="p-3">Référence</th><th className="p-3">Request ID</th>
+                <th className="p-3">Statut</th><th className="p-3">Payeur</th><th className="p-3">Référence</th><th className="p-3">Request ID</th>
               </tr>
             </thead>
             <tbody>
@@ -134,12 +142,13 @@ export default function PaiementsNitaPage() {
                   <td className="p-3">{t.eleve}<br /><span className="text-xs text-fh-ardoise">{t.telephone}</span></td>
                   <td className="p-3 whitespace-nowrap">{FCFA(t.montant)}</td>
                   <td className="p-3 font-semibold">{t.statut_label}</td>
+                  <td className="p-3 text-xs">{t.payeur || "—"}</td>
                   <td className="p-3 font-mono text-xs">{t.reference || "—"}</td>
                   <td className="p-3 font-mono text-xs">{t.request_id}</td>
                 </tr>
               ))}
               {tx && tx.resultats.length === 0 && (
-                <tr><td colSpan={6} className="p-6 text-center text-fh-ardoise">Aucune transaction.</td></tr>
+                <tr><td colSpan={7} className="p-6 text-center text-fh-ardoise">Aucune transaction.</td></tr>
               )}
             </tbody>
           </table>

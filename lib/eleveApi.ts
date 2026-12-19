@@ -301,7 +301,7 @@ export const PLANS_NITA: readonly PlanNita[] = [
 ];
 
 /** État d'un paiement NITA côté FAHIMTA (voir comptes.models.PaiementNita.Statut). */
-export type EtatPaiementNita = "en_attente" | "confirme" | "echoue" | "expire" | "annule" | "invalide";
+export type EtatPaiementNita = "en_attente" | "confirme" | "echoue" | "expire" | "annule" | "bloque" | "invalide";
 
 export interface PaiementNitaApi {
   /** Référence à donner à l'élève — à saisir dans MYNITA. */

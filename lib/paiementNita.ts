@@ -24,6 +24,7 @@ export function ecranPourEtat(etat: EtatPaiementNita): EcranNita {
     case "annule":
       return "choix";
     case "echoue":
+    case "bloque":
     case "invalide":
       return "echoue";
   }

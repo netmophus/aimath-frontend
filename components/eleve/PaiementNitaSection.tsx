@@ -19,7 +19,8 @@ import {
 import { ecranPourErreurHttp, ecranPourEtat, libelleValidite, type EcranNita } from "@/lib/paiementNita";
 import type { PaiementEnAttente } from "@/components/eleve/StatutAbonnement";
 
-const INTERVALLE_POLL_MS = 10000;
+// Pas d'interrogation toutes les 10 s : le serveur rapproche aussi les paiements (callback + tâche planifiée).
+const INTERVALLE_POLL_MS = 60000;
 
 const BOUTON_PRINCIPAL =
   "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ac-orange-bouton px-5 text-[15px] font-bold text-white transition-colors hover:bg-ac-orange-bouton-survol focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ac-orange disabled:cursor-not-allowed disabled:bg-ac-bord disabled:text-ac-texte-2 disabled:hover:bg-ac-bord";
