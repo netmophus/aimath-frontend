@@ -13,7 +13,7 @@
 
 export class LaboArithSyntaxeError extends Error {}
 
-export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures", "PGCD et Euclide", "Bézout et Gauss", "Équations"] as const;
+export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures", "PGCD et Euclide", "Bézout et Gauss", "Équations", "Applications"] as const;
 export type GroupeArith = (typeof GROUPES_ARITH)[number];
 
 export interface ExperienceArith {
@@ -48,6 +48,8 @@ export const EXPERIENCES = [
   { id: "inverses", libelle: "Inverses modulo n", groupe: "Équations", icone: "a⁻¹" },
   { id: "equationsmod", libelle: "Congruence ax ≡ b (mod n)", groupe: "Équations", icone: "ax≡b" },
   { id: "systemesmod", libelle: "Systèmes dans ℤ/pℤ", groupe: "Équations", icone: "{ }" },
+  { id: "affine", libelle: "Chiffrement affine", groupe: "Applications", icone: "ax+b" },
+  { id: "chinois", libelle: "Restes chinois", groupe: "Applications", icone: "CRT" },
 ] as const satisfies readonly ExperienceArith[];
 
 export type IdExperience = (typeof EXPERIENCES)[number]["id"];
@@ -55,7 +57,7 @@ export type IdExperience = (typeof EXPERIENCES)[number]["id"];
 export const IDS_EXPERIENCES: readonly IdExperience[] = EXPERIENCES.map((e) => e.id);
 
 /** Expériences ajoutées pour la leçon n° 21 : menu par défaut d'un bloc qui s'ouvre sur l'une d'elles. */
-export const IDS_LECON_21: readonly IdExperience[] = EXPERIENCES.filter((e) => ["PGCD et Euclide", "Bézout et Gauss", "Équations"].includes(e.groupe)).map((e) => e.id);
+export const IDS_LECON_21: readonly IdExperience[] = EXPERIENCES.filter((e) => ["PGCD et Euclide", "Bézout et Gauss", "Équations", "Applications"].includes(e.groupe)).map((e) => e.id);
 /** Les douze expériences de la leçon n° 16 (menu par défaut historique). */
 export const IDS_LECON_16: readonly IdExperience[] = IDS_EXPERIENCES.filter((id) => !IDS_LECON_21.includes(id));
 

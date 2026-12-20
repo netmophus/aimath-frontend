@@ -1,10 +1,11 @@
 "use client";
 
-import { Component, useRef, useState, type ReactNode } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { IconCalculator, IconChevronDown } from "@tabler/icons-react";
 
 import CadreLabo from "@/components/labo-commun/CadreLabo";
 import { EXPERIENCES, GROUPES_ARITH, experienceDe, type ExperienceArith, type IdExperience, type LaboArithData } from "@/lib/laboArith";
+import { consommerDemandeSimulation, ecouterDemandesSimulation } from "@/lib/lecon/simulerNotion";
 import { PANNEAUX } from "./panneaux";
 
 export { PANNEAUX };
@@ -92,12 +93,30 @@ function ListeExperiences({ liste, actif, onChoisir, prefixe }: { liste: Experie
  * courante est mémorisée par le cadre. `data.onglets` limite et ordonne le menu ; `data.exemple` prérègle l'expérience d'ouverture.
  */
 export default function LaboArith({ data }: { data: LaboArithData }) {
-  const [actif, setActif] = useState<IdExperience>(data.onglet);
+  // Un bouton « Simuler cette notion » (autre rubrique) a pu demander une expérience avant l'affichage du laboratoire.
+  const [demandee] = useState<IdExperience | null>(() => {
+    const d = consommerDemandeSimulation();
+    return d !== null && data.onglets.includes(d) ? d : null;
+  });
+  const [actif, setActif] = useState<IdExperience>(demandee ?? data.onglet);
   const [ouvert, setOuvert] = useState(false);
   const declencheur = useRef<HTMLButtonElement>(null);
   const liste = data.onglets.map((id) => experienceDe(id)).filter((e): e is ExperienceArith => e !== undefined);
   const courante = experienceDe(actif) ?? EXPERIENCES[0];
-  const exemple = actif === data.onglet ? data.exemple : undefined;
+  const exemple = actif === data.onglet && demandee === null ? data.exemple : undefined;
+
+  // Laboratoire déjà affiché : les demandes suivantes changent d'expérience sans le remonter.
+  useEffect(
+    () =>
+      ecouterDemandesSimulation((id) => {
+        if (data.onglets.includes(id)) {
+          consommerDemandeSimulation();
+          setActif(id);
+          setOuvert(false);
+        }
+      }),
+    [data.onglets],
+  );
 
   const choisir = (id: IdExperience) => {
     setActif(id);

@@ -247,6 +247,26 @@ body {
   padding: 0.1em 0.35em;
   font-size: 0.9em;
 }
+/* Blocs de code (pseudo-code, Python) : un bloc, défilement horizontal, texte non coupé. */
+.rendu-markdown pre {
+  margin: 0.8em 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  max-width: 100%;
+  tab-size: 4;
+}
+.rendu-markdown pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  white-space: pre;
+}
 /* Tableaux Markdown (GFM) : bordures fines, en-tête bleu FAHIMTA, lignes alternées. */
 .rendu-markdown table {
   width: 100%;

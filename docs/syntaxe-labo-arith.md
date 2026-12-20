@@ -48,3 +48,15 @@ Fichiers : logique pure dans `lib/laboArith/<id>.ts` (tests dans `lib/__tests__/
 Briques de `components/labo-arith/commun.tsx` : `PanneauExperience` (assemble en-tête, exemples, outils, zone interactive, résultats, guidées, défis), `BarreOutils`, `useLecture`, `useMouvementReduit`, `useValeurAnimee`, `ExemplesPredefinis`, `ExperiencesGuidees`, `Defis`, `ZoneEtapes`, `Resultats`, `Palette`, `LegendePalette`, `TexteMath`, `CercleClasses`, `VerdictCongruence`, `restePositif`, `lireEntierTolerant`.
 
 Règles : pas de `setState` dans un effet (valeurs dérivées par calcul, remise à zéro par des setters), entiers exacts, restes dans [0, n−1], aucun débordement horizontal à 390 px, correction des défis calculée à partir de la graine (`creerAlea`).
+
+## Expériences « Applications » (leçon 21) et bouton « Simuler cette notion »
+
+- `affine` : chiffrement affine y ≡ ax + b (mod 26) (message, a, b, collisions, inverse, déchiffrement) ; logique pure dans `lib/laboArith/affine.ts`.
+- `chinois` : restes chinois (2 ou 3 congruences, condition de compatibilité, solutions modulo le PPCM) ; logique dans `lib/laboArith/chinois.ts`.
+- Toutes les simulations vivent dans la rubrique « Simuler pour comprendre ». Une autre rubrique y renvoie avec un bloc :
+
+```simuler-notion
+exp: affine
+```
+
+Il s'affiche en bouton « Simuler cette notion » ; au clic la page ouvre « Simuler pour comprendre » sur l'expérience demandée (`lib/lecon/simulerNotion.ts`, aucun composant dupliqué). Hors d'une leçon, le bouton est masqué.

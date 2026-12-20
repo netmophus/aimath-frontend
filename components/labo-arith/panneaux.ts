@@ -23,6 +23,8 @@ import ExpDiophante from "./ExpDiophante";
 import ExpInverses from "./ExpInverses";
 import ExpEquationsMod from "./ExpEquationsMod";
 import ExpSystemesMod from "./ExpSystemesMod";
+import ExpAffine from "./ExpAffine";
+import ExpChinois from "./ExpChinois";
 
 /** Registre : identifiant d'expérience vers son panneau (export par défaut de components/labo-arith/Exp<Nom>.tsx). */
 export const PANNEAUX: Record<IdExperience, ComponentType<{ exemple?: string }>> = {
@@ -47,4 +49,6 @@ export const PANNEAUX: Record<IdExperience, ComponentType<{ exemple?: string }>>
   inverses: ExpInverses,
   equationsmod: ExpEquationsMod,
   systemesmod: ExpSystemesMod,
+  affine: ExpAffine,
+  chinois: ExpChinois,
 };

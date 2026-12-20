@@ -37,6 +37,7 @@ import { MessageErreur } from "@/components/eleve/lecon/useChargement";
 import { useDeclarerProgrammeActif } from "@/components/eleve/navigation/ContexteProgrammes";
 import ModaleTerme from "@/components/eleve/ModaleTerme";
 import BoutonTelecharger from "@/components/eleve/BoutonTelecharger";
+import { enregistrerOuvreurSimulation } from "@/lib/lecon/simulerNotion";
 import MurDeblocage from "@/components/eleve/MurDeblocage";
 
 import "./lecon.css";
@@ -101,6 +102,17 @@ export default function LeconEleveDetailPage() {
 
   // La matière de la leçon est marquée active dans la barre latérale.
   useDeclarerProgrammeActif(resume?.notion.programme.id ?? null);
+
+  // Bouton « Simuler cette notion » placé dans une autre rubrique : ouvre « Simuler pour comprendre » (le laboratoire lit l'expérience demandée).
+  const simulerPresent = Boolean(resume?.presence?.simuler);
+  useEffect(() => {
+    if (!simulerPresent) return;
+    return enregistrerOuvreurSimulation(() => {
+      setOngletActif("simuler");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return true;
+    });
+  }, [simulerPresent]);
 
   // Stratégie de lecture : réseau d'abord — TOUJOURS tenté, indépendamment de navigator.onLine — puis repli sur la
   // copie locale (IndexedDB) si l'appel échoue. Le réseau ne renvoie plus que le RÉSUMÉ (léger) ; la copie locale, elle,

@@ -1,8 +1,10 @@
 "use client";
 
-import { IconBookmark, type TablerIcon } from "@tabler/icons-react";
+import { useState } from "react";
+import { IconBookmark, IconBulb, IconEye, type TablerIcon } from "@tabler/icons-react";
 
 import RenduMarkdown from "@/components/RenduMarkdown";
+import { estTitreDefi, separerRevelations, type BlocRevelation } from "@/lib/lecon/revelations";
 import { melange } from "./teintesLecon";
 
 interface CarteSectionProps {
@@ -19,6 +21,41 @@ interface CarteSectionProps {
  * "Démonstration 1 — ..." ou un titre d'Histoire sans numérotation), le
  * titre est gardé tel quel, avec l'icône de la rubrique à la place du numéro. */
 const MOTIF_NUMERO = /^(\d+\.\d+)\s+(.*)$/;
+
+/** Indices et correction d'un défi : rendus seulement après le clic de l'élève (un à la fois dans l'ordre pour les indices). */
+function RevelationsDefi({ blocs, onTermeClick }: { blocs: BlocRevelation[]; onTermeClick?: (slug: string) => void }) {
+  const [ouverts, setOuverts] = useState<Set<number>>(new Set());
+  const ouvrir = (i: number) => setOuverts((o) => new Set(o).add(i));
+  return (
+    <div className="mt-4 flex flex-col gap-3">
+      {blocs.map((b, i) => {
+        const ouvert = ouverts.has(i);
+        const precedentsOuverts = blocs.slice(0, i).every((p, k) => p.type !== "indice" || ouverts.has(k));
+        const Icone = b.type === "indice" ? IconBulb : IconEye;
+        if (!ouvert) {
+          if (b.type === "indice" && !precedentsOuverts) return null;
+          return (
+            <button
+              key={i}
+              type="button"
+              onClick={() => ouvrir(i)}
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-fh-bleu/30 bg-sky-50 px-4 text-sm font-bold text-fh-bleu hover:bg-sky-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu sm:w-auto sm:justify-start"
+            >
+              <Icone size={18} aria-hidden="true" />
+              {b.type === "indice" ? `Voir l'${b.titre.toLowerCase()}` : `Voir la ${b.titre.toLowerCase()}`}
+            </button>
+          );
+        }
+        return (
+          <div key={i} className="rounded-2xl border border-amber-200 bg-amber-50/60 px-3 py-3 sm:px-4">
+            <p className="m-0 mb-2 text-sm font-extrabold text-[#102A66]">{b.titre}</p>
+            <RenduMarkdown contenu={b.contenu} onTermeClick={onTermeClick} />
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 /**
  * Une sous-section du Cours, des Démonstrations, de l'Histoire ou de l'Examen, en carte :
@@ -39,6 +76,9 @@ export default function CarteSection({
   const correspondance = titre.match(MOTIF_NUMERO);
   const numero = correspondance?.[1];
   const resteDuTitre = correspondance ? correspondance[2] : titre;
+  // Cartes « Défi N — … » : l'énoncé est visible, les indices et la correction se demandent.
+  const revelations = estTitreDefi(titre) ? separerRevelations(contenu) : null;
+  const avecRevelations = revelations !== null && revelations.blocs.length > 0;
 
   return (
     <section
@@ -72,7 +112,8 @@ export default function CarteSection({
           que de déborder sur mobile (KaTeX gère déjà ça pour lui-même via
           katex.min.css, mais on borne aussi la carte en toute robustesse). */}
       <div className="overflow-x-auto px-4 py-4 sm:px-6 sm:py-5">
-        <RenduMarkdown contenu={contenu} onTermeClick={onTermeClick} />
+        <RenduMarkdown contenu={avecRevelations ? revelations.visible : contenu} onTermeClick={onTermeClick} />
+        {avecRevelations && <RevelationsDefi blocs={revelations.blocs} onTermeClick={onTermeClick} />}
       </div>
     </section>
   );
