@@ -9,6 +9,7 @@ import { ApiError } from "@/lib/api";
 import {
   getCorrigeExercice,
   getEnonceExercice,
+  getGlossaireLecon,
   getLeconResume,
   getRubriqueEleve,
   type CleRubrique,
@@ -18,16 +19,21 @@ import {
   type LeconEleve,
   type LeconResume,
   type RubriqueEleve,
+  type TermeCatalogue,
+  type TermeGlossaireEleve,
 } from "@/lib/eleveApi";
 import { aDuTexte } from "@/lib/lecon/rubriques";
 import { charger } from "@/lib/lecon/chargement";
 import { estVerrouillee } from "@/lib/lecon/acces";
 import { scinderEnonceEtCorrige } from "@/lib/scinderExamen";
+import { courtDepuisDefinition, trierAlphabetique } from "@/lib/lecon/glossaire";
 
 export interface FournisseurContenu {
   rubrique(cle: CleRubrique, signal?: AbortSignal): Promise<RubriqueEleve>;
   enonce(exercice: number, signal?: AbortSignal): Promise<EnonceExercice>;
   corrige(exercice: number, signal?: AbortSignal): Promise<CorrigeExercice>;
+  /** Catalogue compact des termes de la leçon (les définitions complètes s'ouvrent à la demande). */
+  glossaire(signal?: AbortSignal): Promise<TermeCatalogue[]>;
   /** Préfixe de cache : lire un contenu déjà chargé sans attendre (retour rapide vers une rubrique). */
   cle(suffixe: string): string;
 }
@@ -47,6 +53,7 @@ export function fournisseurReseau(leconId: number, session: string): Fournisseur
     enonce: (id, signal) => charger(cle(`enonce:${id}`), (s) => getEnonceExercice(leconId, id, { signal: s }), signal),
     // La correction n'est demandée qu'après une action explicite ; le serveur répond 403 sans le droit.
     corrige: (id, signal) => charger(cle(`corrige:${id}`), (s) => getCorrigeExercice(leconId, id, { signal: s }), signal),
+    glossaire: (signal) => charger(cle("glossaire"), (s) => getGlossaireLecon(leconId, { signal: s }).then((r) => r.termes), signal),
   };
 }
 
@@ -96,7 +103,7 @@ export function metaExercice(enonce: string): { titre: string; duree: string; co
 }
 
 /** Résumé équivalent à celui du serveur, calculé depuis une copie hors-ligne complète. */
-export function resumeDepuisLecon(lecon: LeconEleve): LeconResume {
+export function resumeDepuisLecon(lecon: LeconEleve, nbTermes = 0): LeconResume {
   const presence = Object.fromEntries(
     (Object.keys(CHAMPS) as CleRubrique[]).map((c) => [c, aDuTexte(CHAMPS[c](lecon))])
   ) as Record<CleRubrique, boolean>;
@@ -118,13 +125,14 @@ export function resumeDepuisLecon(lecon: LeconEleve): LeconResume {
     verrouille: lecon.verrouille,
     acces: lecon.acces ?? {},
     sujet_corrige_verrouille: lecon.sujet_corrige_verrouille === true,
+    glossaire_nb: nbTermes,
     exercices,
     videos: lecon.videos ?? [],
     ressources: lecon.ressources ?? [],
   };
 }
 
-export function fournisseurLocal(lecon: LeconEleve): FournisseurContenu {
+export function fournisseurLocal(lecon: LeconEleve, termes: Record<string, TermeGlossaireEleve> = {}): FournisseurContenu {
   return {
     cle: (suffixe) => `local:${lecon.id}:${suffixe}`,
     async rubrique(c) {
@@ -147,6 +155,11 @@ export function fournisseurLocal(lecon: LeconEleve): FournisseurContenu {
         corrige_verrouille: e.corrige_verrouille === true,
         a_corrige: aDuTexte(e.corrige) || e.corrige_verrouille === true,
       };
+    },
+    async glossaire() {
+      return trierAlphabetique(
+        Object.values(termes).map((t) => ({ slug: t.slug, terme: t.terme, court: courtDepuisDefinition(t.definition), propre: t.lecon_liee?.id === lecon.id }))
+      );
     },
     async corrige(id) {
       const e = lecon.exercices.find((x) => x.id === id);

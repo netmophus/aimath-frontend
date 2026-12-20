@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 
 import { getTermeGlossaire, type TermeGlossaireEleve } from "@/lib/eleveApi";
 import Modal from "@/components/admin/Modal";
 import RenduMarkdown from "@/components/RenduMarkdown";
+import { extraireNotionsAssociees } from "@/lib/lecon/glossaire";
 
 interface ModaleTermeProps {
   /** Slug du terme à afficher ; la modale est fermée quand null. */
@@ -22,6 +23,8 @@ interface ModaleTermeProps {
    * à une leçon indisponible). Ignoré en ligne, où le lien est toujours
    * proposé si l'API l'expose. */
   leconsDisponibles?: Set<number>;
+  /** Passe à un autre terme (bouton « Notions associées ») sans fermer la modale. Absent : pas de navigation. */
+  onNaviguer?: (slug: string) => void;
 }
 
 type EtatTerme =
@@ -39,7 +42,9 @@ type EtatTerme =
  * La définition/l'exemple sont rendus SANS onTermeClick : pas de terme
  * cliquable imbriqué dans une modale, pour éviter une cascade de modales.
  */
-export default function ModaleTerme({ slug, onClose, termesLocaux, leconsDisponibles }: ModaleTermeProps) {
+export default function ModaleTerme({ slug, onClose, termesLocaux, leconsDisponibles, onNaviguer }: ModaleTermeProps) {
+  // Termes déjà vus dans cette ouverture, pour revenir en arrière après avoir suivi une notion associée.
+  const [historique, setHistorique] = useState<string[]>([]);
   const cache = useRef<Map<string, TermeGlossaireEleve | null>>(new Map());
   const [etat, setEtat] = useState<EtatTerme | null>(null);
 
@@ -91,12 +96,32 @@ export default function ModaleTerme({ slug, onClose, termesLocaux, leconsDisponi
     };
   }, [slug, termesLocaux]);
 
+  const fiche = useMemo(
+    () => (etat?.statut === "succes" ? extraireNotionsAssociees(etat.terme.definition) : null),
+    [etat]
+  );
+
   if (!slug || !etat) return null;
+
+  function fermer() {
+    setHistorique([]);
+    onClose();
+  }
+  function suivre(vers: string) {
+    if (!onNaviguer || !slug) return;
+    setHistorique((h) => [...h, slug]);
+    onNaviguer(vers);
+  }
+  function revenir() {
+    if (!onNaviguer || historique.length === 0) return;
+    onNaviguer(historique[historique.length - 1]);
+    setHistorique((h) => h.slice(0, -1));
+  }
 
   const titre = etat.statut === "succes" ? etat.terme.terme : "Définition";
 
   return (
-    <Modal titre={titre} onClose={onClose}>
+    <Modal titre={titre} onClose={fermer}>
       <div className="max-h-[60vh] overflow-y-auto">
         {etat.statut === "chargement" && (
           <div className="flex flex-col gap-2" aria-busy="true" aria-label="Chargement de la définition">
@@ -109,7 +134,16 @@ export default function ModaleTerme({ slug, onClose, termesLocaux, leconsDisponi
 
         {etat.statut === "succes" && (
           <div className="flex flex-col gap-4">
-            <RenduMarkdown contenu={etat.terme.definition} />
+            {historique.length > 0 && onNaviguer && (
+              <button
+                type="button"
+                onClick={revenir}
+                className="inline-flex w-fit min-h-11 items-center gap-1.5 rounded-full border border-fh-bleu/25 px-4 text-sm font-semibold text-fh-bleu hover:bg-fh-sable/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu"
+              >
+                ← Terme précédent
+              </button>
+            )}
+            <RenduMarkdown contenu={fiche?.definition ?? etat.terme.definition} />
 
             {etat.terme.exemple && (
               <div className="rounded-xl bg-fh-creme px-3 py-3">
@@ -118,11 +152,30 @@ export default function ModaleTerme({ slug, onClose, termesLocaux, leconsDisponi
               </div>
             )}
 
+            {fiche && fiche.notions.length > 0 && onNaviguer && (
+              <div>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-fh-ardoise/60">Notions associées</p>
+                <ul className="flex flex-wrap gap-2">
+                  {fiche.notions.map((n) => (
+                    <li key={n.slug}>
+                      <button
+                        type="button"
+                        onClick={() => suivre(n.slug)}
+                        className="min-h-11 rounded-full border border-[#0F766E]/40 bg-[#0F766E]/8 px-4 text-sm font-semibold text-[#0F766E] hover:bg-[#0F766E]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102A66]"
+                      >
+                        {n.libelle}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {etat.terme.lecon_liee &&
               (!termesLocaux || leconsDisponibles?.has(etat.terme.lecon_liee.id)) && (
                 <Link
                   href={`/eleve/lecons/${etat.terme.lecon_liee.id}`}
-                  onClick={onClose}
+                  onClick={fermer}
                   className="inline-flex w-fit min-h-11 items-center justify-center rounded-full bg-fh-orange px-5 text-sm font-semibold text-white transition-colors hover:bg-fh-orange-fonce"
                 >
                   Voir la leçon

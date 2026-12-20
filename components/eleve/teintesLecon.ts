@@ -1,6 +1,6 @@
-import { IconBook2, IconBulb, IconCertificate, IconMathFunction, IconRocket, IconVariable, IconPencil, type TablerIcon } from "@tabler/icons-react";
+import { IconBook2, IconBulb, IconCertificate, IconMathFunction, IconRocket, IconVariable, IconPencil, IconLanguage, type TablerIcon } from "@tabler/icons-react";
 
-import { BookOpen, ClipboardList, FlaskConical, Lightbulb, SquarePen, Sigma, Telescope, type LucideIcon } from "lucide-react";
+import { BookOpen, BookA, ClipboardList, FlaskConical, Lightbulb, SquarePen, Sigma, Telescope, type LucideIcon } from "lucide-react";
 
 import type { RubriqueId } from "@/lib/lecon/rubriques";
 
@@ -22,6 +22,7 @@ export const IDENTITES_RUBRIQUES: Record<RubriqueId, IdentiteRubrique> = {
   // Bleu-cyan franc (≠ Démonstrations #0891B2, plus vert) et violet profond (≠ Cours #7C3AED).
   simuler: { label: "Simuler pour comprendre", couleur: "#0369A1", icone: IconVariable },
   plus_loin: { label: "Pour aller plus loin", couleur: "#9333EA", icone: IconRocket },
+  glossaire: { label: "Glossaire", couleur: "#0F766E", icone: IconLanguage },
 };
 
 /** Entrée du menu compact des rubriques (page de lecture) : libellé court, couleur d'identité, icône Lucide. */
@@ -44,6 +45,7 @@ export const MENU_RUBRIQUES: Record<RubriqueId, EntreeMenuRubrique> = {
   exercices: { libelle: "Exercices", couleur: "#EA580C", icone: SquarePen },
   examen: { libelle: "Examen", couleur: "#16A34A", icone: ClipboardList },
   plus_loin: { libelle: "Approfondir", couleur: "#A855F7", icone: Telescope },
+  glossaire: { libelle: "Glossaire", couleur: "#0F766E", icone: BookA },
 };
 
 /** Teinte claire d'une couleur (pourcentage de couleur, le reste en blanc) — pour fonds et bordures. */

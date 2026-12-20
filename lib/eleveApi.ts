@@ -185,6 +185,8 @@ export interface LeconResume {
   verrouille: boolean;
   acces: import("@/lib/lecon/acces").AccesLecon;
   sujet_corrige_verrouille: boolean;
+  /** Nombre de termes du glossaire de la leçon (rattachés ou cités) ; 0 = pas de rubrique Glossaire. */
+  glossaire_nb?: number;
   exercices: ExerciceCatalogue[];
   videos: VideoEleve[];
   ressources: RessourceEleve[];
@@ -216,6 +218,20 @@ interface OptionsLecture {
 
 export function getLeconResume(id: number, o: OptionsLecture = {}): Promise<LeconResume> {
   return apiRequest<LeconResume>(`/api/eleve/lecons/${id}/resume/`, { signal: o.signal, delaiMaxMs: DELAI_LECTURE_MS });
+}
+
+/** Terme du catalogue compact de la leçon : la définition complète s'ouvre à la demande (getTermeGlossaire). */
+export interface TermeCatalogue {
+  slug: string;
+  terme: string;
+  /** Phrase d'accroche (paragraphe « En clair »). */
+  court: string;
+  /** true : terme rattaché à CETTE leçon ; false : terme partagé, cité dans son texte. */
+  propre: boolean;
+}
+
+export function getGlossaireLecon(id: number, o: OptionsLecture = {}): Promise<{ termes: TermeCatalogue[] }> {
+  return apiRequest<{ termes: TermeCatalogue[] }>(`/api/eleve/lecons/${id}/glossaire/`, { signal: o.signal, delaiMaxMs: DELAI_LECTURE_MS });
 }
 
 export function getRubriqueEleve(id: number, cle: CleRubrique, o: OptionsLecture = {}): Promise<RubriqueEleve> {

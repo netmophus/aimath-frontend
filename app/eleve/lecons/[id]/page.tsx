@@ -32,6 +32,7 @@ import MenuRubriquesLecon from "@/components/eleve/lecon/MenuRubriquesLecon";
 import CoursLecon from "@/components/eleve/lecon/CoursLecon";
 import CatalogueExercices from "@/components/eleve/lecon/CatalogueExercices";
 import RubriqueMarkdown from "@/components/eleve/lecon/RubriqueMarkdown";
+import GlossaireLecon from "@/components/eleve/lecon/GlossaireLecon";
 import { MessageErreur } from "@/components/eleve/lecon/useChargement";
 import { useDeclarerProgrammeActif } from "@/components/eleve/navigation/ContexteProgrammes";
 import ModaleTerme from "@/components/eleve/ModaleTerme";
@@ -138,8 +139,8 @@ export default function LeconEleveDetailPage() {
 
       if (locale) {
         const complete = appliquerDroitsLocaux(locale.contenuComplet, abonne);
-        setResume(resumeDepuisLecon(complete));
-        setFournisseur(fournisseurLocal(complete));
+        setResume(resumeDepuisLecon(complete, Object.keys(locale.termesGlossaire).length));
+        setFournisseur(fournisseurLocal(complete, locale.termesGlossaire));
         setTermesLocaux(locale.termesGlossaire);
         setSource("locale");
         setChargement(false);
@@ -220,7 +221,7 @@ export default function LeconEleveDetailPage() {
 
   const contenuMenu = contenuPourMenu(resume);
   // Un onglet ne s'affiche que si son contenu existe (pas d'onglet vide) — "Cours" reste toujours présent.
-  const idsDisponibles = rubriquesDisponibles();
+  const idsDisponibles = rubriquesDisponibles((resume.glossaire_nb ?? 0) > 0);
   const ongletAffiche = ongletActif === null ? null : rubriqueEffective(idsDisponibles, ongletActif);
   const aObjectifs = !estVide(resume.objectifs_pedagogiques);
 
@@ -263,6 +264,10 @@ export default function LeconEleveDetailPage() {
         if (etat === "verrouille") return <MurDeblocage />;
         if (etat === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
         return <RubriqueMarkdown fournisseur={f} cle="plus_loin" identite="plus_loin" onTermeClick={setSlugOuvert} />;
+
+      case "glossaire":
+        // Toujours gratuit : jamais de mur. Seul le catalogue compact est chargé ; chaque définition s'ouvre à la demande.
+        return <GlossaireLecon fournisseur={f} leconId={r.id} onOuvrirTerme={setSlugOuvert} />;
     }
   }
 
@@ -331,6 +336,7 @@ export default function LeconEleveDetailPage() {
       <ModaleTerme
         slug={slugOuvert}
         onClose={() => setSlugOuvert(null)}
+        onNaviguer={setSlugOuvert}
         termesLocaux={source === "locale" ? termesLocaux ?? {} : undefined}
         leconsDisponibles={idsTelecharges}
       />

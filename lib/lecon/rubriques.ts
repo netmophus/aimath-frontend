@@ -18,7 +18,9 @@ export type RubriqueId =
   | "simuler"
   | "exercices"
   | "examen"
-  | "plus_loin";
+  | "plus_loin"
+  /** Rubrique facultative (hors des sept rubriques fixes) : affichée seulement si la leçon a des termes de glossaire. */
+  | "glossaire";
 
 /** Ordre d'affichage des rubriques. */
 export const RUBRIQUES_ORDRE: readonly RubriqueId[] = [
@@ -88,6 +90,8 @@ export function etatRubrique(id: RubriqueId, lecon: ContenuLecon): EtatRubrique 
       return verrou("sujet_enonce") ? "verrouille" : aDuTexte(lecon.sujet_examen) ? "contenu" : "vide";
     case "plus_loin":
       return verrou("plus_loin") ? "verrouille" : aDuTexte(lecon.pour_aller_plus_loin) ? "contenu" : "vide";
+    case "glossaire":
+      return "contenu"; // le glossaire reste toujours gratuit ; la page ne propose la rubrique que s'il y a des termes
   }
 }
 
@@ -98,8 +102,8 @@ export function rubriquesVerrouillees(lecon: ContenuLecon): Set<RubriqueId> {
 }
 
 /** Les sept rubriques, dans l'ordre d'affichage (copie : l'appelant peut la modifier). */
-export function rubriquesDisponibles(): RubriqueId[] {
-  return [...RUBRIQUES_ORDRE];
+export function rubriquesDisponibles(avecGlossaire = false): RubriqueId[] {
+  return avecGlossaire ? [...RUBRIQUES_ORDRE, "glossaire"] : [...RUBRIQUES_ORDRE];
 }
 
 /** Touches gérées par une liste d'onglets (pattern WAI-ARIA « tabs »). */
