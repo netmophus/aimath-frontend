@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 
-import { EXPERIENCES, IDS_EXPERIENCES, LaboArithSyntaxeError, parserBlocLaboArith, contientLaboArith } from "@/lib/laboArith";
+import { EXPERIENCES, IDS_EXPERIENCES, IDS_LECON_16, LaboArithSyntaxeError, parserBlocLaboArith, contientLaboArith } from "@/lib/laboArith";
 import { remarkLaboArith } from "@/lib/remarkLaboArith";
 import { PANNEAUX } from "@/components/labo-arith/panneaux";
 import LaboArith from "@/components/labo-arith/LaboArith";
@@ -16,11 +16,11 @@ describe("analyseur du bloc labo-arith", () => {
   it("valeurs par défaut : droite et douze expériences", () => {
     const d = parserBlocLaboArith("");
     expect(d.onglet).toBe("droite");
-    expect(d.onglets).toEqual(IDS_EXPERIENCES);
+    expect(d.onglets).toEqual(IDS_LECON_16);
     expect(d.exemple).toBeUndefined();
   });
   it("les douze expériences attendues, dans l'ordre", () => {
-    expect(EXPERIENCES.map((e) => e.id)).toEqual(["droite", "multiples", "diviseurs", "sousgroupes", "division", "binaire", "addbin", "horloge", "congruences", "classes", "cycles", "tables"]);
+    expect(EXPERIENCES.map((e) => e.id).slice(0, 12)).toEqual(["droite", "multiples", "diviseurs", "sousgroupes", "division", "binaire", "addbin", "horloge", "congruences", "classes", "cycles", "tables"]);
   });
   it("onglet, onglets et exemple", () => {
     expect(parserBlocLaboArith("onglet: horloge")).toMatchObject({ onglet: "horloge" });
@@ -69,7 +69,7 @@ describe("registre et rendu serveur", () => {
   it("le cadre affiche le menu groupé et un seul panneau", () => {
     const html = renderToString(createElement(LaboArith, { data: parserBlocLaboArith("") }));
     const t = brut(html);
-    for (const e of EXPERIENCES) expect(t).toContain(e.libelle);
+    for (const e of EXPERIENCES.filter((x) => IDS_LECON_16.includes(x.id))) expect(t).toContain(e.libelle);
     for (const g of ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures"]) expect(t).toContain(g);
     expect(t).toContain("Expérience :");
     expect(html.match(/Ce que tu vas observer/g)?.length).toBe(1);

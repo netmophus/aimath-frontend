@@ -522,7 +522,7 @@ export function ZoneEtapes({ etapes, courante, onChoisir, titre = "Étapes du ca
                 {i + 1}
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-1">
-                {e.tex && <Tex expr={e.tex} bloc className="text-base" />}
+                {e.tex && <Tex expr={e.tex} bloc className="w-full min-w-0 text-base [contain:inline-size]" />}
                 <span className="text-sm leading-relaxed text-fh-ardoise">{rendu(e.texte)}</span>
               </span>
             </>
@@ -531,7 +531,7 @@ export function ZoneEtapes({ etapes, courante, onChoisir, titre = "Étapes du ca
             actuelle ? "border-fh-orange bg-white shadow-sm" : futur ? "border-transparent opacity-45" : "border-transparent bg-white/60"
           }`;
           return (
-            <div role="listitem" key={i} aria-current={actuelle ? "step" : undefined}>
+            <div role="listitem" key={i} className="min-w-0 max-w-full overflow-x-clip" aria-current={actuelle ? "step" : undefined}>
               {onChoisir ? (
                 <button type="button" onClick={() => onChoisir(i)} className={`${classes} w-full focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-fh-bleu-vif`}>
                   {corps}

@@ -13,7 +13,7 @@
 
 export class LaboArithSyntaxeError extends Error {}
 
-export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures"] as const;
+export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures", "PGCD et Euclide", "Bézout et Gauss", "Équations"] as const;
 export type GroupeArith = (typeof GROUPES_ARITH)[number];
 
 export interface ExperienceArith {
@@ -38,11 +38,26 @@ export const EXPERIENCES = [
   { id: "classes", libelle: "Classes sur le cercle", groupe: "Congruences", icone: "◯" },
   { id: "cycles", libelle: "Cycles des puissances", groupe: "Congruences", icone: "↻" },
   { id: "tables", libelle: "Tables de ℤ/nℤ", groupe: "Structures", icone: "▦" },
+  // Leçon n° 21 « PGCD et PPCM »
+  { id: "euclide", libelle: "Algorithme d'Euclide", groupe: "PGCD et Euclide", icone: "▭" },
+  { id: "facteurs", libelle: "PGCD/PPCM par facteurs", groupe: "PGCD et Euclide", icone: "∧" },
+  { id: "synchro", libelle: "Synchronisation et PPCM", groupe: "PGCD et Euclide", icone: "∨" },
+  { id: "bezout", libelle: "Coefficients de Bézout", groupe: "Bézout et Gauss", icone: "u,v" },
+  { id: "gauss", libelle: "Théorème de Gauss", groupe: "Bézout et Gauss", icone: "G" },
+  { id: "diophante", libelle: "Équation ax + by = c dans ℤ²", groupe: "Équations", icone: "ax+by" },
+  { id: "inverses", libelle: "Inverses modulo n", groupe: "Équations", icone: "a⁻¹" },
+  { id: "equationsmod", libelle: "Congruence ax ≡ b (mod n)", groupe: "Équations", icone: "ax≡b" },
+  { id: "systemesmod", libelle: "Systèmes dans ℤ/pℤ", groupe: "Équations", icone: "{ }" },
 ] as const satisfies readonly ExperienceArith[];
 
 export type IdExperience = (typeof EXPERIENCES)[number]["id"];
 
 export const IDS_EXPERIENCES: readonly IdExperience[] = EXPERIENCES.map((e) => e.id);
+
+/** Expériences ajoutées pour la leçon n° 21 : menu par défaut d'un bloc qui s'ouvre sur l'une d'elles. */
+export const IDS_LECON_21: readonly IdExperience[] = EXPERIENCES.filter((e) => ["PGCD et Euclide", "Bézout et Gauss", "Équations"].includes(e.groupe)).map((e) => e.id);
+/** Les douze expériences de la leçon n° 16 (menu par défaut historique). */
+export const IDS_LECON_16: readonly IdExperience[] = IDS_EXPERIENCES.filter((id) => !IDS_LECON_21.includes(id));
 
 export const EXPERIENCE_DEFAUT: IdExperience = "droite";
 
@@ -105,7 +120,7 @@ export function parserBlocLaboArith(source: string): LaboArithData {
   }
 
   const onglet: IdExperience = ongletDemande ?? (onglets ? onglets[0] : EXPERIENCE_DEFAUT);
-  const liste: IdExperience[] = onglets ?? [...IDS_EXPERIENCES];
+  const liste: IdExperience[] = onglets ?? [...(IDS_LECON_21.includes(onglet) ? IDS_LECON_21 : IDS_LECON_16)];
   if (!liste.includes(onglet)) {
     throw new LaboArithSyntaxeError(`L'expérience d'ouverture « ${onglet} » ne figure pas dans la liste « onglets » (${liste.join(", ")}).`);
   }

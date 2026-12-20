@@ -14,6 +14,16 @@ import ExpClasses from "./ExpClasses";
 import ExpCycles from "./ExpCycles";
 import ExpTables from "./ExpTables";
 
+import ExpEuclide from "./ExpEuclide";
+import ExpFacteurs from "./ExpFacteurs";
+import ExpSynchro from "./ExpSynchro";
+import ExpBezout from "./ExpBezout";
+import ExpGauss from "./ExpGauss";
+import ExpDiophante from "./ExpDiophante";
+import ExpInverses from "./ExpInverses";
+import ExpEquationsMod from "./ExpEquationsMod";
+import ExpSystemesMod from "./ExpSystemesMod";
+
 /** Registre : identifiant d'expérience vers son panneau (export par défaut de components/labo-arith/Exp<Nom>.tsx). */
 export const PANNEAUX: Record<IdExperience, ComponentType<{ exemple?: string }>> = {
   droite: ExpDroite,
@@ -28,4 +38,13 @@ export const PANNEAUX: Record<IdExperience, ComponentType<{ exemple?: string }>>
   classes: ExpClasses,
   cycles: ExpCycles,
   tables: ExpTables,
+  euclide: ExpEuclide,
+  facteurs: ExpFacteurs,
+  synchro: ExpSynchro,
+  bezout: ExpBezout,
+  gauss: ExpGauss,
+  diophante: ExpDiophante,
+  inverses: ExpInverses,
+  equationsmod: ExpEquationsMod,
+  systemesmod: ExpSystemesMod,
 };

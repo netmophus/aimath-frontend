@@ -106,14 +106,14 @@ export default function LaboArith({ data }: { data: LaboArithData }) {
 
   return (
     <CadreLabo icone={<IconCalculator size={24} />} titre="Laboratoire d'arithmétique" sousTitre="Choisis une expérience, manipule, observe">
-      <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-start md:gap-4">
+      <div className="relative flex min-w-0 flex-col gap-3 overflow-x-clip md:flex-row md:items-start md:gap-4">
         {liste.length > 1 && (
           <>
             <nav aria-label="Expériences du laboratoire d'arithmétique" className="hidden w-60 shrink-0 rounded-xl border border-sky-100 bg-sky-50/70 p-2.5 md:block">
               <ListeExperiences liste={liste} actif={actif} onChoisir={choisir} prefixe="arith-menu" />
             </nav>
             <div
-              className="relative min-w-0 md:hidden"
+              className="relative w-full min-w-0 max-w-full overflow-x-clip md:hidden"
               onKeyDown={(ev) => {
                 if (ev.key === "Escape" && ouvert) {
                   setOuvert(false);
