@@ -31,12 +31,23 @@ type Ouvreur = (id: IdExperience) => boolean;
 let ouvreur: Ouvreur | null = null;
 let demande: IdExperience | null = null;
 const ecouteurs = new Set<(id: IdExperience) => void>();
+const abonnesDisponibilite = new Set<() => void>();
+
+/** Abonnement à l'apparition/disparition du gestionnaire (pour useSyncExternalStore). */
+export function abonnerDisponibilite(f: () => void): () => void {
+  abonnesDisponibilite.add(f);
+  return () => abonnesDisponibilite.delete(f);
+}
 
 /** Appelé par la page de la leçon : `ouvrir(id)` change de rubrique ; renvoie false si la rubrique n'existe pas. Retourne la fonction de désinscription. */
 export function enregistrerOuvreurSimulation(fn: Ouvreur): () => void {
   ouvreur = fn;
+  abonnesDisponibilite.forEach((f) => f());
   return () => {
-    if (ouvreur === fn) ouvreur = null;
+    if (ouvreur === fn) {
+      ouvreur = null;
+      abonnesDisponibilite.forEach((f) => f());
+    }
   };
 }
 

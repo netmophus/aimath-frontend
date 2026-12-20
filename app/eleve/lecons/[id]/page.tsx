@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { IconTarget } from "@tabler/icons-react";
 import { MousePointerClick } from "lucide-react";
@@ -37,6 +37,7 @@ import { MessageErreur } from "@/components/eleve/lecon/useChargement";
 import { useDeclarerProgrammeActif } from "@/components/eleve/navigation/ContexteProgrammes";
 import ModaleTerme from "@/components/eleve/ModaleTerme";
 import BoutonTelecharger from "@/components/eleve/BoutonTelecharger";
+import { IDENTITES_RUBRIQUES } from "@/components/eleve/teintesLecon";
 import { enregistrerOuvreurSimulation } from "@/lib/lecon/simulerNotion";
 import MurDeblocage from "@/components/eleve/MurDeblocage";
 
@@ -105,14 +106,29 @@ export default function LeconEleveDetailPage() {
 
   // Bouton « Simuler cette notion » placé dans une autre rubrique : ouvre « Simuler pour comprendre » (le laboratoire lit l'expérience demandée).
   const simulerPresent = Boolean(resume?.presence?.simuler);
+  const ongletRef = useRef<OngletId | null>(null);
+  useEffect(() => {
+    ongletRef.current = ongletActif;
+  }, [ongletActif]);
+  // Rubrique et position de lecture d'où l'élève est parti : le bandeau « Retour » les restitue.
+  const [origineSimulation, setOrigineSimulation] = useState<{ onglet: OngletId; y: number } | null>(null);
   useEffect(() => {
     if (!simulerPresent) return;
     return enregistrerOuvreurSimulation(() => {
+      const depart = ongletRef.current;
+      if (depart !== null && depart !== "simuler") setOrigineSimulation({ onglet: depart, y: window.scrollY });
       setOngletActif("simuler");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
       return true;
     });
   }, [simulerPresent]);
+  function retourDepuisSimulation() {
+    const o = origineSimulation;
+    if (!o) return;
+    setOrigineSimulation(null);
+    setOngletActif(o.onglet);
+    for (const delai of [60, 400, 1200]) window.setTimeout(() => window.scrollTo({ top: o.y }), delai);
+  }
 
   // Stratégie de lecture : réseau d'abord — TOUJOURS tenté, indépendamment de navigator.onLine — puis repli sur la
   // copie locale (IndexedDB) si l'appel échoue. Le réseau ne renvoie plus que le RÉSUMÉ (léger) ; la copie locale, elle,
@@ -270,7 +286,20 @@ export default function LeconEleveDetailPage() {
       case "simuler":
         if (etat === "verrouille") return <MurDeblocage />;
         if (etat === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
-        return <RubriqueMarkdown fournisseur={f} cle="simuler" identite="simuler" onTermeClick={setSlugOuvert} />;
+        return (
+          <>
+            {origineSimulation && (
+              <button
+                type="button"
+                onClick={retourDepuisSimulation}
+                className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-fh-bleu/30 bg-white px-4 text-sm font-bold text-fh-bleu hover:bg-sky-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu"
+              >
+                ← Retour à la rubrique « {IDENTITES_RUBRIQUES[origineSimulation.onglet].label} »
+              </button>
+            )}
+            <RubriqueMarkdown fournisseur={f} cle="simuler" identite="simuler" onTermeClick={setSlugOuvert} />
+          </>
+        );
 
       case "plus_loin":
         if (etat === "verrouille") return <MurDeblocage />;
@@ -321,7 +350,7 @@ export default function LeconEleveDetailPage() {
 
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-6">
           <nav aria-label="Navigation de la leçon" className="lg:sticky lg:top-4">
-            <MenuRubriquesLecon disponibles={idsDisponibles} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} verrouillees={rubriquesVerrouillees(contenuMenu)} />
+            <MenuRubriquesLecon disponibles={idsDisponibles} actif={ongletAffiche} onChange={(id) => { setOrigineSimulation(null); setOngletActif(id); }} prefixe={PREFIXE_ARIA} verrouillees={rubriquesVerrouillees(contenuMenu)} />
           </nav>
 
           <div className={`min-w-0 ${["cours", "pourquoi", "plus_loin"].includes(ongletAffiche ?? "") ? "max-w-[1000px]" : ""}`}>

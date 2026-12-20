@@ -13,7 +13,7 @@
 
 export class LaboArithSyntaxeError extends Error {}
 
-export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures", "PGCD et Euclide", "Bézout et Gauss", "Équations", "Applications"] as const;
+export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures", "Notions fondamentales", "Théorèmes", "Équations et congruences", "Applications et approfondissements"] as const;
 export type GroupeArith = (typeof GROUPES_ARITH)[number];
 
 export interface ExperienceArith {
@@ -38,18 +38,24 @@ export const EXPERIENCES = [
   { id: "classes", libelle: "Classes sur le cercle", groupe: "Congruences", icone: "◯" },
   { id: "cycles", libelle: "Cycles des puissances", groupe: "Congruences", icone: "↻" },
   { id: "tables", libelle: "Tables de ℤ/nℤ", groupe: "Structures", icone: "▦" },
-  // Leçon n° 21 « PGCD et PPCM »
-  { id: "euclide", libelle: "Algorithme d'Euclide", groupe: "PGCD et Euclide", icone: "▭" },
-  { id: "facteurs", libelle: "PGCD/PPCM par facteurs", groupe: "PGCD et Euclide", icone: "∧" },
-  { id: "synchro", libelle: "Synchronisation et PPCM", groupe: "PGCD et Euclide", icone: "∨" },
-  { id: "bezout", libelle: "Coefficients de Bézout", groupe: "Bézout et Gauss", icone: "u,v" },
-  { id: "gauss", libelle: "Théorème de Gauss", groupe: "Bézout et Gauss", icone: "G" },
-  { id: "diophante", libelle: "Équation ax + by = c dans ℤ²", groupe: "Équations", icone: "ax+by" },
-  { id: "inverses", libelle: "Inverses modulo n", groupe: "Équations", icone: "a⁻¹" },
-  { id: "equationsmod", libelle: "Congruence ax ≡ b (mod n)", groupe: "Équations", icone: "ax≡b" },
-  { id: "systemesmod", libelle: "Systèmes dans ℤ/pℤ", groupe: "Équations", icone: "{ }" },
-  { id: "affine", libelle: "Chiffrement affine", groupe: "Applications", icone: "ax+b" },
-  { id: "chinois", libelle: "Restes chinois", groupe: "Applications", icone: "CRT" },
+  // Leçon n° 21 « PGCD et PPCM » : laboratoire central de la rubrique « Simuler pour comprendre » (4 catégories, 20 expériences)
+  { id: "divcommuns", libelle: "Diviseurs communs", groupe: "Notions fondamentales", icone: "÷" },
+  { id: "euclide", libelle: "Algorithme d'Euclide", groupe: "Notions fondamentales", icone: "▭" },
+  { id: "facteurs", libelle: "PGCD/PPCM par facteurs", groupe: "Notions fondamentales", icone: "∧" },
+  { id: "lots", libelle: "Partage en lots identiques", groupe: "Notions fondamentales", icone: "▦" },
+  { id: "synchro", libelle: "Synchronisation et PPCM", groupe: "Notions fondamentales", icone: "∨" },
+  { id: "coprimes", libelle: "Premiers entre eux", groupe: "Notions fondamentales", icone: "a⊥b" },
+  { id: "bezout", libelle: "Coefficients de Bézout", groupe: "Théorèmes", icone: "u,v" },
+  { id: "gauss", libelle: "Théorème de Gauss", groupe: "Théorèmes", icone: "G" },
+  { id: "diophante", libelle: "Équation ax + by = c dans ℤ²", groupe: "Équations et congruences", icone: "ax+by" },
+  { id: "optim", libelle: "Optimisation sous contraintes", groupe: "Équations et congruences", icone: "Opt" },
+  { id: "inverses", libelle: "Inverses modulo n", groupe: "Équations et congruences", icone: "a⁻¹" },
+  { id: "equationsmod", libelle: "Congruence ax ≡ b (mod n)", groupe: "Équations et congruences", icone: "ax≡b" },
+  { id: "systemesmod", libelle: "Systèmes dans ℤ/pℤ", groupe: "Équations et congruences", icone: "{ }" },
+  { id: "irrigation", libelle: "Irrigation intelligente", groupe: "Applications et approfondissements", icone: "Irr" },
+  { id: "affine", libelle: "Chiffrement affine", groupe: "Applications et approfondissements", icone: "ax+b" },
+  { id: "chinois", libelle: "Restes chinois", groupe: "Applications et approfondissements", icone: "CRT" },
+  { id: "comparateur", libelle: "Comparateur d'algorithmes", groupe: "Applications et approfondissements", icone: "Algo" },
 ] as const satisfies readonly ExperienceArith[];
 
 export type IdExperience = (typeof EXPERIENCES)[number]["id"];
@@ -57,7 +63,7 @@ export type IdExperience = (typeof EXPERIENCES)[number]["id"];
 export const IDS_EXPERIENCES: readonly IdExperience[] = EXPERIENCES.map((e) => e.id);
 
 /** Expériences ajoutées pour la leçon n° 21 : menu par défaut d'un bloc qui s'ouvre sur l'une d'elles. */
-export const IDS_LECON_21: readonly IdExperience[] = EXPERIENCES.filter((e) => ["PGCD et Euclide", "Bézout et Gauss", "Équations", "Applications"].includes(e.groupe)).map((e) => e.id);
+export const IDS_LECON_21: readonly IdExperience[] = EXPERIENCES.filter((e) => ["Notions fondamentales", "Théorèmes", "Équations et congruences", "Applications et approfondissements"].includes(e.groupe)).map((e) => e.id);
 /** Les douze expériences de la leçon n° 16 (menu par défaut historique). */
 export const IDS_LECON_16: readonly IdExperience[] = IDS_EXPERIENCES.filter((id) => !IDS_LECON_21.includes(id));
 

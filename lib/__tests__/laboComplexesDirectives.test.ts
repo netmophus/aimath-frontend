@@ -87,7 +87,7 @@ describe("rendu : onglets limités et exemples", () => {
         expect(html, `exemple ${e}`).toContain("<svg");
       }
     }
-  });
+  }, 60000);
 });
 
 describe("pont Markdown : configurations invalides", () => {

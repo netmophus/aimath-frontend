@@ -49,14 +49,20 @@ Briques de `components/labo-arith/commun.tsx` : `PanneauExperience` (assemble en
 
 Règles : pas de `setState` dans un effet (valeurs dérivées par calcul, remise à zéro par des setters), entiers exacts, restes dans [0, n−1], aucun débordement horizontal à 390 px, correction des défis calculée à partir de la graine (`creerAlea`).
 
-## Expériences « Applications » (leçon 21) et bouton « Simuler cette notion »
+## Laboratoire de la leçon 21 (rubrique « Simuler pour comprendre »)
 
-- `affine` : chiffrement affine y ≡ ax + b (mod 26) (message, a, b, collisions, inverse, déchiffrement) ; logique pure dans `lib/laboArith/affine.ts`.
-- `chinois` : restes chinois (2 ou 3 congruences, condition de compatibilité, solutions modulo le PPCM) ; logique dans `lib/laboArith/chinois.ts`.
-- Toutes les simulations vivent dans la rubrique « Simuler pour comprendre ». Une autre rubrique y renvoie avec un bloc :
+Dix-sept expériences en quatre catégories (menu latéral sur ordinateur, tiroir sur smartphone) :
+- Notions fondamentales : `divcommuns`, `euclide`, `facteurs`, `lots`, `synchro`, `coprimes`.
+- Théorèmes : `bezout`, `gauss`.
+- Équations et congruences : `diophante`, `optim`, `inverses`, `equationsmod`, `systemesmod`.
+- Applications et approfondissements : `irrigation`, `affine`, `chinois`, `comparateur`.
+
+Chaque expérience a quatre modes (Découvrir, Manipuler, Expérience guidée, Défis) fournis par `PanneauExperience` (components/labo-arith/commun.tsx) à partir de `exemples`, `outils`, `guidees` et `defis`. Un guide peut valider la réponse de l'élève avec `GuideDef.verifier`. Les panneaux sont chargés à la demande (`components/labo-arith/panneaux.ts`, registre unique `CHARGEURS`).
+
+Une autre rubrique renvoie vers une expérience avec un bloc :
 
 ```simuler-notion
 exp: affine
 ```
 
-Il s'affiche en bouton « Simuler cette notion » ; au clic la page ouvre « Simuler pour comprendre » sur l'expérience demandée (`lib/lecon/simulerNotion.ts`, aucun composant dupliqué). Hors d'une leçon, le bouton est masqué.
+Il s'affiche en bouton « Simuler cette notion » ; au clic la page ouvre « Simuler pour comprendre » sur l'expérience demandée et propose un retour à la rubrique d'origine (`lib/lecon/simulerNotion.ts`). Hors d'une leçon, le bouton est masqué.

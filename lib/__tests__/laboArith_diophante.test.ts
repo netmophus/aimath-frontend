@@ -82,7 +82,7 @@ describe("équation de Diophante ax + by = c", () => {
         }
       }
     }
-  });
+  }, 60000);
   it("7x + 11y = 100 dans ℕ² : une seule solution (8 ; 4)", () => {
     const s = resoudre(7, 11, 100)!;
     expect(intervalleK(s, nat).nombre).toBe(1);

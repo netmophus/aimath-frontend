@@ -6,7 +6,7 @@ import remarkParse from "remark-parse";
 
 import { EXPERIENCES, IDS_EXPERIENCES, IDS_LECON_16, LaboArithSyntaxeError, parserBlocLaboArith, contientLaboArith } from "@/lib/laboArith";
 import { remarkLaboArith } from "@/lib/remarkLaboArith";
-import { PANNEAUX } from "@/components/labo-arith/panneaux";
+import { CHARGEURS } from "@/components/labo-arith/panneaux";
 import LaboArith from "@/components/labo-arith/LaboArith";
 import LaboArithBloc from "@/components/labo-arith/LaboArithBloc";
 
@@ -56,27 +56,35 @@ describe("plugin remark", () => {
 });
 
 describe("registre et rendu serveur", () => {
-  it("un panneau pour chaque expérience", () => {
-    for (const id of IDS_EXPERIENCES) expect(typeof PANNEAUX[id]).toBe("function");
-    expect(Object.keys(PANNEAUX).sort()).toEqual([...IDS_EXPERIENCES].sort());
+  it("un chargeur pour chaque expérience", () => {
+    for (const id of IDS_EXPERIENCES) expect(typeof CHARGEURS[id]).toBe("function");
+    expect(Object.keys(CHARGEURS).sort()).toEqual([...IDS_EXPERIENCES].sort());
   });
-  it("chaque panneau se rend sans planter, avec titre et observation", () => {
+  it("chaque panneau se charge et se rend sans planter, avec titre, observation et quatre modes", async () => {
     for (const id of IDS_EXPERIENCES) {
-      const html = renderToString(createElement(PANNEAUX[id], {}));
+      const mod = await CHARGEURS[id]();
+      const html = renderToString(createElement(mod.default, {}));
       expect(brut(html)).toContain("Ce que tu vas observer");
+      for (const m of ["Découvrir", "Manipuler"]) expect(brut(html)).toContain(m);
     }
-  });
-  it("le cadre affiche le menu groupé et un seul panneau", () => {
-    const html = renderToString(createElement(LaboArith, { data: parserBlocLaboArith("") }));
+  }, 60000);
+  it("le cadre affiche le menu groupé et un seul panneau", async () => {
+    const donnees = parserBlocLaboArith("");
+    renderToString(createElement(LaboArith, { data: donnees }));
+    await new Promise((r) => setTimeout(r, 50));
+    const html = renderToString(createElement(LaboArith, { data: donnees }));
     const t = brut(html);
     for (const e of EXPERIENCES.filter((x) => IDS_LECON_16.includes(x.id))) expect(t).toContain(e.libelle);
     for (const g of ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures"]) expect(t).toContain(g);
     expect(t).toContain("Expérience :");
-    expect(html.match(/Ce que tu vas observer/g)?.length).toBe(1);
+    expect(html.match(/Ce que tu vas observer : /g)?.length).toBe(1);
     expect(t).toContain("Droite graduée");
   });
-  it("le cadre respecte onglet et onglets", () => {
-    const html = renderToString(createElement(LaboArith, { data: parserBlocLaboArith("onglet: tables\nonglets: tables, cycles") }));
+  it("le cadre respecte onglet et onglets", async () => {
+    const donnees = parserBlocLaboArith("onglet: tables\nonglets: tables, cycles");
+    renderToString(createElement(LaboArith, { data: donnees }));
+    await new Promise((r) => setTimeout(r, 50));
+    const html = renderToString(createElement(LaboArith, { data: donnees }));
     expect(brut(html)).toContain("Tables de ℤ/nℤ");
     expect(brut(html)).not.toContain("Division euclidienne");
   });

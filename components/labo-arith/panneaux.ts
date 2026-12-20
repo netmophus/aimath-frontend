@@ -1,54 +1,46 @@
-import type { ComponentType } from "react";
+import { lazy, type ComponentType, type LazyExoticComponent } from "react";
 
 import type { IdExperience } from "@/lib/laboArith";
-import ExpDroite from "./ExpDroite";
-import ExpMultiples from "./ExpMultiples";
-import ExpDiviseurs from "./ExpDiviseurs";
-import ExpSousGroupes from "./ExpSousGroupes";
-import ExpDivision from "./ExpDivision";
-import ExpBinaire from "./ExpBinaire";
-import ExpAddBin from "./ExpAddBin";
-import ExpHorloge from "./ExpHorloge";
-import ExpCongruences from "./ExpCongruences";
-import ExpClasses from "./ExpClasses";
-import ExpCycles from "./ExpCycles";
-import ExpTables from "./ExpTables";
 
-import ExpEuclide from "./ExpEuclide";
-import ExpFacteurs from "./ExpFacteurs";
-import ExpSynchro from "./ExpSynchro";
-import ExpBezout from "./ExpBezout";
-import ExpGauss from "./ExpGauss";
-import ExpDiophante from "./ExpDiophante";
-import ExpInverses from "./ExpInverses";
-import ExpEquationsMod from "./ExpEquationsMod";
-import ExpSystemesMod from "./ExpSystemesMod";
-import ExpAffine from "./ExpAffine";
-import ExpChinois from "./ExpChinois";
+type Panneau = ComponentType<{ exemple?: string }>;
 
-/** Registre : identifiant d'expérience vers son panneau (export par défaut de components/labo-arith/Exp<Nom>.tsx). */
-export const PANNEAUX: Record<IdExperience, ComponentType<{ exemple?: string }>> = {
-  droite: ExpDroite,
-  multiples: ExpMultiples,
-  diviseurs: ExpDiviseurs,
-  sousgroupes: ExpSousGroupes,
-  division: ExpDivision,
-  binaire: ExpBinaire,
-  addbin: ExpAddBin,
-  horloge: ExpHorloge,
-  congruences: ExpCongruences,
-  classes: ExpClasses,
-  cycles: ExpCycles,
-  tables: ExpTables,
-  euclide: ExpEuclide,
-  facteurs: ExpFacteurs,
-  synchro: ExpSynchro,
-  bezout: ExpBezout,
-  gauss: ExpGauss,
-  diophante: ExpDiophante,
-  inverses: ExpInverses,
-  equationsmod: ExpEquationsMod,
-  systemesmod: ExpSystemesMod,
-  affine: ExpAffine,
-  chinois: ExpChinois,
+/**
+ * Registre UNIQUE des expériences : identifiant vers le chargeur du panneau (export par défaut de components/labo-arith/Exp<Nom>.tsx).
+ * Chaque expérience est un morceau de code séparé, téléchargé seulement quand l'élève l'ouvre (ouverture de la leçon non ralentie).
+ */
+export const CHARGEURS: Record<IdExperience, () => Promise<{ default: Panneau }>> = {
+  droite: () => import("./ExpDroite"),
+  multiples: () => import("./ExpMultiples"),
+  diviseurs: () => import("./ExpDiviseurs"),
+  sousgroupes: () => import("./ExpSousGroupes"),
+  division: () => import("./ExpDivision"),
+  binaire: () => import("./ExpBinaire"),
+  addbin: () => import("./ExpAddBin"),
+  horloge: () => import("./ExpHorloge"),
+  congruences: () => import("./ExpCongruences"),
+  classes: () => import("./ExpClasses"),
+  cycles: () => import("./ExpCycles"),
+  tables: () => import("./ExpTables"),
+  euclide: () => import("./ExpEuclide"),
+  facteurs: () => import("./ExpFacteurs"),
+  synchro: () => import("./ExpSynchro"),
+  bezout: () => import("./ExpBezout"),
+  gauss: () => import("./ExpGauss"),
+  diophante: () => import("./ExpDiophante"),
+  inverses: () => import("./ExpInverses"),
+  equationsmod: () => import("./ExpEquationsMod"),
+  systemesmod: () => import("./ExpSystemesMod"),
+  affine: () => import("./ExpAffine"),
+  chinois: () => import("./ExpChinois"),
+  divcommuns: () => import("./ExpDivCommuns"),
+  lots: () => import("./ExpLots"),
+  coprimes: () => import("./ExpCoprimes"),
+  optim: () => import("./ExpOptim"),
+  irrigation: () => import("./ExpIrrigation"),
+  comparateur: () => import("./ExpComparateur"),
 };
+
+/** Composants paresseux, créés une seule fois au chargement du module (jamais pendant un rendu). */
+export const PANNEAUX_PARESSEUX = Object.fromEntries(
+  (Object.keys(CHARGEURS) as IdExperience[]).map((id) => [id, lazy(CHARGEURS[id])]),
+) as Record<IdExperience, LazyExoticComponent<Panneau>>;

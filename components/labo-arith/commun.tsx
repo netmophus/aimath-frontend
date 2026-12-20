@@ -6,7 +6,7 @@
  * Voir docs/syntaxe-labo-arith.md (section « Écrire une expérience ») pour un exemple complet.
  */
 
-import { Fragment, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, isValidElement, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   IconBulb,
   IconChevronDown,
@@ -291,12 +291,25 @@ export interface GuideDef {
   question: ReactNode;
   /** Réponse, révélée au clic. */
   reponse: ReactNode;
+  /** Validation de la réponse saisie par l'élève (optionnelle). `ok` : bonne réponse ; `saisieInvalide` : ne compte pas comme un essai. Sans elle, l'élève s'auto-évalue après avoir comparé. */
+  verifier?: (saisie: string) => { ok: boolean; message: ReactNode; saisieInvalide?: boolean };
 }
 
 function CarteGuidee({ g, numero }: { g: GuideDef; numero: number }) {
   const [ouvert, setOuvert] = useState(false);
   const [revele, setRevele] = useState(false);
+  const [saisie, setSaisie] = useState("");
+  const [verdict, setVerdict] = useState<{ ok: boolean; message: ReactNode; saisieInvalide?: boolean } | null>(null);
   const id = useId();
+  const valider = () => {
+    if (!g.verifier) {
+      setRevele(true);
+      return;
+    }
+    const v = g.verifier(saisie);
+    setVerdict(v);
+    if (v.ok) setRevele(true);
+  };
   return (
     <div className="min-w-0 rounded-xl border border-amber-200 bg-amber-50/60">
       <button
@@ -324,6 +337,34 @@ function CarteGuidee({ g, numero }: { g: GuideDef; numero: number }) {
             <span className="font-bold text-fh-orange">À observer : </span>
             {g.question}
           </div>
+          <div className="flex min-w-0 flex-col gap-2">
+            <label htmlFor={`${id}-rep`} className="text-xs font-semibold text-fh-ardoise/80">
+              Ta réponse{g.verifier ? "" : " (facultatif : note-la avant de comparer)"}
+            </label>
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <input
+                id={`${id}-rep`}
+                type="text"
+                value={saisie}
+                autoComplete="off"
+                spellCheck={false}
+                onChange={(e) => {
+                  setSaisie(e.target.value);
+                  setVerdict(null);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") valider();
+                }}
+                className="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-base text-fh-ardoise focus-visible:outline-3 focus-visible:outline-fh-bleu-vif"
+              />
+              <Bouton onClick={valider}>{g.verifier ? "Vérifier ma réponse" : "Comparer"}</Bouton>
+            </div>
+            {verdict && (
+              <p role={verdict.ok ? "status" : "alert"} className={`m-0 rounded-lg border px-3 py-2 ${verdict.ok ? "border-emerald-200 bg-emerald-50 text-emerald-900" : "border-red-200 bg-red-50 text-red-800"}`}>
+                {verdict.message}
+              </p>
+            )}
+          </div>
           {revele ? (
             <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-emerald-900">
               <span className="font-bold">À remarquer : </span>
@@ -333,7 +374,7 @@ function CarteGuidee({ g, numero }: { g: GuideDef; numero: number }) {
             <div>
               <Bouton onClick={() => setRevele(true)}>
                 <IconEye size={18} aria-hidden="true" />
-                Voir ce qu&apos;il faut remarquer
+                {g.verifier ? "Je n'y arrive pas : voir la réponse" : "Voir ce qu'il faut remarquer"}
               </Bouton>
             </div>
           )}
@@ -560,18 +601,57 @@ export function Resultats({ children, titre = "Résultats" }: { children: ReactN
 
 // --- Assemblage d'une expérience ---------------------------------------------------------------------------
 
-/** En-tête d'expérience : titre court et phrase « Ce que tu vas observer ». Usage : `<EnteteExperience titre="Droite graduée" observe="…" />` (déjà inclus dans PanneauExperience). */
+const abonnementLarge = (cb: () => void) => {
+  const m = window.matchMedia("(min-width: 768px)");
+  m.addEventListener("change", cb);
+  return () => m.removeEventListener("change", cb);
+};
+
+/** Écran large (≥ 768 px) ? Faux côté serveur : sur smartphone le contenu secondaire reste replié, la figure est prioritaire. */
+export function useEcranLarge(): boolean {
+  return useSyncExternalStore(abonnementLarge, () => window.matchMedia("(min-width: 768px)").matches, () => false);
+}
+
+/** Bloc secondaire replié sur smartphone (ouvert sur grand écran) : un bouton le déplie ou le replie. */
+export function Repliable({ titre, children, icone }: { titre: string; children: ReactNode; icone?: ReactNode }) {
+  const large = useEcranLarge();
+  const [choix, setChoix] = useState<boolean | null>(null);
+  const ouvert = choix ?? large;
+  const id = useId();
+  return (
+    <div className="flex min-w-0 flex-col gap-2">
+      <button
+        type="button"
+        aria-expanded={ouvert}
+        aria-controls={id}
+        onClick={() => setChoix(!ouvert)}
+        className="flex min-h-11 w-full items-center gap-2 rounded-lg border border-sky-100 bg-sky-50 px-3 text-left text-sm font-bold text-fh-bleu-vif focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif md:hidden"
+      >
+        {icone}
+        <span className="min-w-0 flex-1">{titre}</span>
+        <IconChevronDown size={18} aria-hidden="true" className={`shrink-0 transition-transform ${ouvert ? "rotate-180" : ""}`} />
+      </button>
+      <div id={id} className={ouvert ? "block" : "hidden"}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** En-tête d'expérience : titre court et phrase « Ce que tu vas observer » (repliée sur smartphone pour laisser la place à la figure). Usage : `<EnteteExperience titre="Droite graduée" observe="…" />` (déjà inclus dans PanneauExperience). */
 export function EnteteExperience({ titre, observe }: { titre: string; observe: string }) {
   return (
     <header className="flex min-w-0 flex-col gap-1.5">
       <h4 className="!m-0 text-lg font-extrabold leading-tight text-fh-bleu sm:text-xl">{titre}</h4>
-      <p className="m-0 flex items-start gap-2 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-sm leading-relaxed text-fh-ardoise">
-        <IconEye size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-fh-bleu-vif" />
-        <span>
-          <strong className="text-fh-bleu-vif">Ce que tu vas observer : </strong>
-          {observe}
-        </span>
-      </p>
+      <Repliable titre="Ce que tu vas observer" icone={<IconEye size={18} aria-hidden="true" className="shrink-0" />}>
+        <p className="m-0 flex items-start gap-2 rounded-lg border border-sky-100 bg-sky-50 px-3 py-2 text-sm leading-relaxed text-fh-ardoise">
+          <IconEye size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-fh-bleu-vif" />
+          <span>
+            <strong className="text-fh-bleu-vif">Ce que tu vas observer : </strong>
+            {observe}
+          </span>
+        </p>
+      </Repliable>
     </header>
   );
 }
@@ -593,21 +673,93 @@ export interface PropsPanneauExperience {
   defis?: ReactNode;
 }
 
-/** Squelette normalisé d'une expérience : en-tête, exemples, outils, zone interactive, résultats, expériences guidées, défis. Usage : `<PanneauExperience titre="…" observe="…" exemples={…} outils={…} resultats={…} guidees={…} defis={…}>{figure}</PanneauExperience>`. */
+export type ModeExperience = "decouvrir" | "manipuler" | "guidee" | "defis";
+
+const MODES: ReadonlyArray<{ id: ModeExperience; libelle: string }> = [
+  { id: "decouvrir", libelle: "Découvrir" },
+  { id: "manipuler", libelle: "Manipuler" },
+  { id: "guidee", libelle: "Expérience guidée" },
+  { id: "defis", libelle: "Défis" },
+];
+
+/** Guides d'un élément `<ExperiencesGuidees guides={…} />` (pour la découverte automatique), ou liste vide. */
+function guidesDe(guidees: ReactNode): readonly GuideDef[] {
+  if (!isValidElement(guidees)) return [];
+  const g = (guidees.props as { guides?: readonly GuideDef[] }).guides;
+  return Array.isArray(g) ? g : [];
+}
+
+/**
+ * Squelette normalisé d'une expérience, en QUATRE modes :
+ * - Découvrir : la figure, le résultat et la première expérience guidée lancée d'office, pour voir la notion en action ;
+ * - Manipuler : exemples, commandes, figure et résultats ; l'élève règle tout librement ;
+ * - Expérience guidée : consignes, manipulations et questions avec validation de la réponse, la figure restant visible ;
+ * - Défis : défis progressifs avec indices et corrections.
+ * La figure (children) reste montée dans les trois premiers modes : les réglages ne sont pas perdus quand on change de mode.
+ * Usage : `<PanneauExperience titre="…" observe="…" exemples={…} outils={…} resultats={…} guidees={…} defis={…}>{figure}</PanneauExperience>`.
+ */
 export function PanneauExperience({ titre, observe, exemples, outils, children, resultats, guidees, defis }: PropsPanneauExperience) {
+  const guides = guidesDe(guidees);
+  const modesDispo = MODES.filter((m) => (m.id === "guidee" ? guidees : m.id === "defis" ? defis : true));
+  const [mode, setMode] = useState<ModeExperience>("manipuler");
+  const idTabs = useId();
+  const choisir = (m: ModeExperience) => {
+    setMode(m);
+    if (m === "decouvrir" && guides[0]) guides[0].essayer();
+  };
+  const zone =
+    children !== undefined && children !== null ? (
+      <section aria-label="Zone interactive" className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-white p-2.5 sm:p-4">
+        {children}
+      </section>
+    ) : null;
+  const premier = guides[0];
+
   return (
     <div className="flex min-w-0 flex-col gap-3 sm:gap-4 [&_p]:!text-left">
       <EnteteExperience titre={titre} observe={observe} />
-      {exemples}
-      {outils}
-      {children !== undefined && children !== null && (
-        <section aria-label="Zone interactive" className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 bg-white p-2.5 sm:p-4">
-          {children}
-        </section>
-      )}
-      {resultats}
-      {guidees}
-      {defis}
+      <div role="tablist" aria-label="Modes de l'expérience" className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap">
+        {modesDispo.map((m) => (
+          <button
+            key={m.id}
+            id={`${idTabs}-${m.id}`}
+            role="tab"
+            type="button"
+            aria-selected={mode === m.id}
+            aria-controls={`${idTabs}-panneau`}
+            onClick={() => choisir(m.id)}
+            className={`min-h-11 rounded-xl border px-3 text-sm font-bold transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif ${
+              mode === m.id ? "border-fh-bleu-vif bg-fh-bleu-vif text-white" : "border-sky-200 bg-sky-50 text-fh-bleu-vif hover:bg-sky-100"
+            }`}
+          >
+            {m.libelle}
+          </button>
+        ))}
+      </div>
+      <div id={`${idTabs}-panneau`} role="tabpanel" aria-labelledby={`${idTabs}-${mode}`} className="flex min-w-0 flex-col gap-3 sm:gap-4">
+        {mode === "decouvrir" && premier && (
+          <Zone titre="Découvrir" ton="explication">
+            <p className="m-0 text-sm leading-relaxed text-fh-ardoise">{premier.consigne}</p>
+            <p className="m-0 text-sm leading-relaxed text-fh-ardoise">
+              <span className="font-bold text-fh-orange">À observer : </span>
+              {premier.question}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Bouton onClick={premier.essayer} variante="plein">
+                <IconRefresh size={18} aria-hidden="true" />
+                Rejouer la découverte
+              </Bouton>
+              <Bouton onClick={() => setMode("manipuler")}>Passer à Manipuler</Bouton>
+            </div>
+          </Zone>
+        )}
+        {mode === "manipuler" && exemples && <Repliable titre="Exemples prédéfinis">{exemples}</Repliable>}
+        {(mode === "manipuler" || mode === "decouvrir") && outils}
+        {mode !== "defis" && zone}
+        {mode !== "defis" && resultats}
+        {mode === "guidee" && guidees}
+        {mode === "defis" && defis}
+      </div>
     </div>
   );
 }

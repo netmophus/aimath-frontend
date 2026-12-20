@@ -76,3 +76,26 @@ describe("facteurs premiers", () => {
     expect(genres.size).toBe(4);
   });
 });
+
+import { arbreFacteurs, verifierConstruction } from "@/lib/laboArith/facteurs";
+
+describe("arbre et construction par l'élève", () => {
+  it("arbre de 72 : 2, 2, 2, 3, 3", () => {
+    const t = arbreFacteurs(72);
+    expect(t.map((x) => x.p)).toEqual([2, 2, 2, 3, 3]);
+    expect(t.map((x) => x.n)).toEqual([72, 36, 18, 9, 3]);
+    expect(arbreFacteurs(13)).toEqual([{ n: 13, p: 13, reste: 0 }]);
+  });
+  it("le produit des facteurs de l'arbre redonne n (2 à 3000)", () => {
+    for (let n = 2; n <= 3000; n++) expect(arbreFacteurs(n).reduce((s, x) => s * x.p, 1)).toBe(n);
+  });
+  it("72 et 120 : PGCD 24 (2^3 × 3), PPCM 360 (2^3 × 3^2 × 5)", () => {
+    // premiers 2, 3, 5 : exposants 3,2,0 dans 72 ; 3,1,1 dans 120
+    const bon = verifierConstruction(72, 120, { pgcd: [3, 1, 0], ppcm: [3, 2, 1] });
+    expect(bon).toMatchObject({ ok: true, valeurPgcd: 24, valeurPpcm: 360 });
+    const faux = verifierConstruction(72, 120, { pgcd: [3, 2, 0], ppcm: [3, 1, 1] });
+    expect(faux.ok).toBe(false);
+    expect(faux.fautesPgcd).toEqual([3]);
+    expect(faux.fautesPpcm).toEqual([3]);
+  });
+});

@@ -166,6 +166,7 @@ export interface PresetFacteurs {
 }
 
 export const EXEMPLES_FACTEURS: readonly PresetFacteurs[] = [
+  { id: "f72", libelle: "72 et 120", a: 72, b: 120 },
   { id: "f360", libelle: "360 et 756", a: 360, b: 756 },
   { id: "f84", libelle: "84 et 90", a: 84, b: 90 },
   { id: "f17", libelle: "17 et 19 (premiers entre eux)", a: 17, b: 19 },
@@ -257,4 +258,63 @@ export function verifierDefiFacteurs(defi: DefiFacteurs, reponse: string): { ok:
   const l = lireEntier(reponse.replace(/[\s  ]/g, ""), 7);
   if (!l.ok) return { ok: false, explication: l.erreur, saisieInvalide: true };
   return { ok: String(l.valeur) === defi.attendu, explication: defi.explication };
+}
+
+// --- Arbre de décomposition et construction par l'élève ------------------------------------------------------
+
+export interface NoeudArbre {
+  /** Valeur du nœud (n, puis le reste de la division par le plus petit facteur premier). */
+  n: number;
+  /** Plus petit facteur premier extrait à ce niveau (feuille « premier »). */
+  p: number;
+  /** Quotient n / p (0 pour le dernier niveau où n est premier). */
+  reste: number;
+}
+
+/** Arbre « en peigne » de n ≥ 2 : à chaque niveau on extrait le plus petit facteur premier. 72 → (2, 36) → (2, 18) → (2, 9) → (3, 3). */
+export function arbreFacteurs(n: number): NoeudArbre[] {
+  const out: NoeudArbre[] = [];
+  let m = n;
+  while (m > 1) {
+    let p = 2;
+    while (p * p <= m && m % p !== 0) p++;
+    if (p * p > m) p = m;
+    out.push({ n: m, p, reste: p === m ? 0 : m / p });
+    m = p === m ? 1 : m / p;
+  }
+  return out;
+}
+
+export interface ChoixConstruction {
+  /** Exposant choisi pour chaque nombre premier, dans l'ordre de `analyser(a, b).lignes`. */
+  pgcd: number[];
+  ppcm: number[];
+}
+
+export interface VerdictConstruction {
+  ok: boolean;
+  /** Valeur construite à partir des exposants choisis. */
+  valeurPgcd: number;
+  valeurPpcm: number;
+  /** Nombres premiers dont l'exposant du PGCD / du PPCM est faux. */
+  fautesPgcd: number[];
+  fautesPpcm: number[];
+}
+
+/** Compare les exposants choisis par l'élève aux exposants minimaux (PGCD) et maximaux (PPCM). */
+export function verifierConstruction(a: number, b: number, choix: ChoixConstruction): VerdictConstruction {
+  const { lignes } = analyser(a, b);
+  const fautesPgcd: number[] = [];
+  const fautesPpcm: number[] = [];
+  let valeurPgcd = 1;
+  let valeurPpcm = 1;
+  lignes.forEach((l, i) => {
+    const g = choix.pgcd[i] ?? 0;
+    const m = choix.ppcm[i] ?? 0;
+    valeurPgcd *= l.p ** g;
+    valeurPpcm *= l.p ** m;
+    if (g !== l.min) fautesPgcd.push(l.p);
+    if (m !== l.max) fautesPpcm.push(l.p);
+  });
+  return { ok: fautesPgcd.length === 0 && fautesPpcm.length === 0, valeurPgcd, valeurPpcm, fautesPgcd, fautesPpcm };
 }

@@ -4,9 +4,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { IconFlask } from "@tabler/icons-react";
 
 import { experienceDe } from "@/lib/laboArith";
-import { SimulerNotionSyntaxeError, demanderSimulation, parserSimulerNotion, simulationOuvrable } from "@/lib/lecon/simulerNotion";
-
-const abonner = () => () => {};
+import { SimulerNotionSyntaxeError, abonnerDisponibilite, demanderSimulation, parserSimulerNotion, simulationOuvrable } from "@/lib/lecon/simulerNotion";
 
 /** Bouton « Simuler cette notion » : ouvre l'expérience correspondante dans la rubrique « Simuler pour comprendre ». Absent hors d'une leçon. */
 export default function SimulerNotionBouton({ source }: { source: string }) {
@@ -18,7 +16,7 @@ export default function SimulerNotionBouton({ source }: { source: string }) {
     }
   }, [source]);
   // false côté serveur, état réel côté client : pas de décalage d'hydratation.
-  const disponible = useSyncExternalStore(abonner, simulationOuvrable, () => false);
+  const disponible = useSyncExternalStore(abonnerDisponibilite, simulationOuvrable, () => false);
 
   if (!resultat.ok) {
     return (

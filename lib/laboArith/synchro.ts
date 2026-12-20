@@ -77,7 +77,7 @@ export function instantsLecture(p: number, q: number, t0: number, H: number): nu
 /** Horizon proposé : deux cycles, entre 12 et 360. */
 export const horizonConseille = (p: number, q: number): number => Math.min(H_MAX, Math.max(H_MIN, 2 * ppcm(p, q)));
 
-export type Contexte = "bus" | "marches" | "lampes";
+export type Contexte = "bus" | "marches" | "lampes" | "machines";
 
 export const CONTEXTES: Record<Contexte, { libelle: string; unite: string; uniteLongue: string; ev1: string; ev2: string; phrase: (p: number, q: number) => string }> = {
   bus: {
@@ -104,6 +104,14 @@ export const CONTEXTES: Record<Contexte, { libelle: string; unite: string; unite
     ev2: "Lampe 2",
     phrase: (p, q) => `Une lampe s'allume toutes les ${p} secondes et une autre toutes les ${q} secondes ; elles s'allument ensemble à l'instant 0.`,
   },
+  machines: {
+    libelle: "Deux machines",
+    unite: "min",
+    uniteLongue: "minutes",
+    ev1: "Machine A",
+    ev2: "Machine B",
+    phrase: (p, q) => `Une machine de l'atelier revient à sa position de départ toutes les ${p} minutes et une autre toutes les ${q} minutes ; elles sont à leur position de départ ensemble à l'instant 0.`,
+  },
 };
 
 // --- Exemples ---------------------------------------------------------------------------------------------
@@ -122,6 +130,7 @@ export const EXEMPLES_SYNCHRO: readonly PresetSynchro[] = [
   { id: "s57", libelle: "5 et 7 (premiers entre eux)", p: 5, q: 7, t0: 0, contexte: "marches" },
   { id: "s1218", libelle: "12 et 18", p: 12, q: 18, t0: 0, contexte: "lampes" },
   { id: "s824", libelle: "8 et 24", p: 8, q: 24, t0: 0, contexte: "bus" },
+  { id: "s610", libelle: "Machines : 6 et 10", p: 6, q: 10, t0: 0, contexte: "machines" },
 ];
 
 export function presetSynchro(id: string | undefined): PresetSynchro {

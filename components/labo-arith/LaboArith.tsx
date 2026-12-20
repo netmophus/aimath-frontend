@@ -1,14 +1,12 @@
 "use client";
 
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import { IconCalculator, IconChevronDown } from "@tabler/icons-react";
+import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { IconCalculator, IconListDetails, IconX } from "@tabler/icons-react";
 
 import CadreLabo from "@/components/labo-commun/CadreLabo";
 import { EXPERIENCES, GROUPES_ARITH, experienceDe, type ExperienceArith, type IdExperience, type LaboArithData } from "@/lib/laboArith";
 import { consommerDemandeSimulation, ecouterDemandesSimulation } from "@/lib/lecon/simulerNotion";
-import { PANNEAUX } from "./panneaux";
-
-export { PANNEAUX };
+import { PANNEAUX_PARESSEUX } from "./panneaux";
 
 /** Repli lisible : si une expérience échoue (ou n'existe pas encore), le reste de la leçon et du menu reste utilisable. */
 export class GardeArith extends Component<{ children: ReactNode; libelle?: string }, { erreur: boolean }> {
@@ -30,7 +28,7 @@ export class GardeArith extends Component<{ children: ReactNode; libelle?: strin
 }
 
 function Panneau({ id, exemple }: { id: IdExperience; exemple?: string }) {
-  const Composant = PANNEAUX[id];
+  const Composant = PANNEAUX_PARESSEUX[id];
   if (!Composant) {
     return (
       <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
@@ -38,7 +36,17 @@ function Panneau({ id, exemple }: { id: IdExperience; exemple?: string }) {
       </p>
     );
   }
-  return <Composant exemple={exemple} />;
+  return (
+    <Suspense
+      fallback={
+        <p role="status" aria-busy="true" className="rounded-lg border border-sky-100 bg-sky-50 px-4 py-6 text-center text-sm text-fh-bleu">
+          Chargement de l&apos;expérience…
+        </p>
+      }
+    >
+      <Composant exemple={exemple} />
+    </Suspense>
+  );
 }
 
 function Pastille({ e, actif }: { e: ExperienceArith; actif: boolean }) {
@@ -123,43 +131,37 @@ export default function LaboArith({ data }: { data: LaboArithData }) {
     setOuvert(false);
   };
 
+  const fermerTiroir = () => {
+    setOuvert(false);
+    declencheur.current?.focus();
+  };
+
   return (
     <CadreLabo icone={<IconCalculator size={24} />} titre="Laboratoire d'arithmétique" sousTitre="Choisis une expérience, manipule, observe">
       <div className="relative flex min-w-0 flex-col gap-3 overflow-x-clip md:flex-row md:items-start md:gap-4">
         {liste.length > 1 && (
           <>
-            <nav aria-label="Expériences du laboratoire d'arithmétique" className="hidden w-60 shrink-0 rounded-xl border border-sky-100 bg-sky-50/70 p-2.5 md:block">
+            <nav aria-label="Expériences du laboratoire d'arithmétique" className="hidden w-56 shrink-0 rounded-xl border border-sky-100 bg-sky-50/70 p-2.5 md:sticky md:top-2 md:block md:max-h-[calc(100vh-1rem)] md:overflow-y-auto">
               <ListeExperiences liste={liste} actif={actif} onChoisir={choisir} prefixe="arith-menu" />
             </nav>
-            <div
-              className="relative w-full min-w-0 max-w-full overflow-x-clip md:hidden"
-              onKeyDown={(ev) => {
-                if (ev.key === "Escape" && ouvert) {
-                  setOuvert(false);
-                  declencheur.current?.focus();
-                }
-              }}
-            >
+            <div className="min-w-0 md:hidden">
               <button
                 ref={declencheur}
                 type="button"
+                aria-haspopup="dialog"
                 aria-expanded={ouvert}
-                aria-controls="arith-liste-mobile"
-                onClick={() => setOuvert((o) => !o)}
+                onClick={() => setOuvert(true)}
                 className="flex min-h-12 w-full min-w-0 items-center gap-2 rounded-xl border-2 border-fh-bleu-vif bg-white px-3 text-left text-sm font-bold text-fh-bleu focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif"
               >
+                <IconListDetails size={20} aria-hidden="true" className="shrink-0 text-fh-bleu-vif" />
                 <Pastille e={courante} actif={false} />
                 <span className="min-w-0 flex-1 truncate">
                   <span className="font-normal text-fh-ardoise/70">Expérience : </span>
                   {courante.libelle}
                 </span>
-                <IconChevronDown size={20} aria-hidden="true" className={`shrink-0 transition-transform ${ouvert ? "rotate-180" : ""}`} />
+                <span className="shrink-0 text-xs font-semibold text-fh-bleu-vif">Changer</span>
               </button>
-              {ouvert && (
-                <div id="arith-liste-mobile" className="mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-sky-200 bg-sky-50/70 p-2.5">
-                  <ListeExperiences liste={liste} actif={actif} onChoisir={choisir} prefixe="arith-mobile" />
-                </div>
-              )}
+              {ouvert && <Tiroir liste={liste} actif={actif} onChoisir={choisir} onFermer={fermerTiroir} />}
             </div>
           </>
         )}
@@ -170,5 +172,38 @@ export default function LaboArith({ data }: { data: LaboArithData }) {
         </div>
       </div>
     </CadreLabo>
+  );
+}
+
+/** Tiroir (drawer) de choix d'expérience sur smartphone : panneau à gauche, fond assombri ; Échap, croix ou clic à côté le ferment. */
+function Tiroir({ liste, actif, onChoisir, onFermer }: { liste: ExperienceArith[]; actif: IdExperience; onChoisir: (id: IdExperience) => void; onFermer: () => void }) {
+  const fermer = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    fermer.current?.focus();
+    const surTouche = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") onFermer();
+    };
+    document.addEventListener("keydown", surTouche);
+    return () => document.removeEventListener("keydown", surTouche);
+  }, [onFermer]);
+  return (
+    <div className="fixed inset-0 z-[80] flex" data-testid="arith-tiroir">
+      <div role="dialog" aria-modal="true" aria-label="Choisir une expérience" className="flex h-full w-[min(86vw,20rem)] flex-col gap-2 overflow-y-auto bg-white p-3 shadow-2xl">
+        <div className="flex items-center justify-between gap-2">
+          <p className="m-0 text-base font-extrabold text-fh-bleu">Expériences</p>
+          <button
+            ref={fermer}
+            type="button"
+            onClick={onFermer}
+            aria-label="Fermer la liste des expériences"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-sky-200 bg-sky-50 text-fh-bleu-vif focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif"
+          >
+            <IconX size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <ListeExperiences liste={liste} actif={actif} onChoisir={onChoisir} prefixe="arith-mobile" />
+      </div>
+      <button type="button" aria-label="Fermer la liste des expériences" tabIndex={-1} onClick={onFermer} className="min-w-0 flex-1 bg-slate-900/50" />
+    </div>
   );
 }

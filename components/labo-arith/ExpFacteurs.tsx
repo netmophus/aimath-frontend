@@ -34,6 +34,7 @@ import {
   type Vitesse,
 } from "./commun";
 import { ChampCurseur } from "./briquesNombres";
+import { ArbreDecomposition, ConstruireSoiMeme } from "./ConstructionFacteurs";
 
 function defiFacteurs(graine: number): DefiGenere {
   const d = genererDefiFacteurs(graine);
@@ -297,6 +298,10 @@ export default function ExpFacteurs({ exemple }: { exemple?: string }) {
       </div>
       {an && e ? (
         <div className="flex min-w-0 flex-col gap-3">
+          <div className="grid min-w-0 grid-cols-2 gap-2">
+            <ArbreDecomposition n={a} couleur={Palette.bleu} nom={`arbre de ${a}`} />
+            <ArbreDecomposition n={b} couleur={Palette.violet} nom={`arbre de ${b}`} />
+          </div>
           {e.montreA && <RangeeBriques nom="a" valeur={a} facteurs={an.fa} couleur={Palette.bleu} ronde={false} />}
           {e.montreB && <RangeeBriques nom="b" valeur={b} facteurs={an.fb} couleur={Palette.violet} ronde />}
           <div className="w-0 min-w-full overflow-x-auto text-sm text-fh-ardoise/80">
@@ -307,6 +312,7 @@ export default function ExpFacteurs({ exemple }: { exemple?: string }) {
       ) : (
         <p className="m-0 text-sm text-fh-ardoise/70">Corrige la saisie pour voir les décompositions.</p>
       )}
+      {an && <ConstruireSoiMeme key={`${a}-${b}`} an={an} />}
       <LegendePalette
         items={[
           { couleur: Palette.bleu, libelle: "facteurs propres à a (briques carrées)", forme: "carre" },
