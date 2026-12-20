@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import ReactMarkdown from "react-markdown";
 import TableauResponsive from "@/components/ui/TableauResponsive";
 import remarkMath from "remark-math";
@@ -165,7 +166,7 @@ interface PropsTableVariations {
  * Termes de glossaire : `[[slug]]` / `[[slug|texte]]` (voir remarkGlossaire).
  * Le CSS de KaTeX est importé une seule fois, globalement (app/layout.tsx).
  */
-export default function RenduMarkdown({ contenu, className = "", onTermeClick }: RenduMarkdownProps) {
+function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkdownProps) {
   if (!contenu.trim()) {
     return <p className={`text-sm italic text-fh-ardoise/50 ${className}`}>Aperçu…</p>;
   }
@@ -325,3 +326,10 @@ export default function RenduMarkdown({ contenu, className = "", onTermeClick }:
     </div>
   );
 }
+
+/**
+ * Mémorisé : la page de lecture se rend de nouveau à chaque ouverture d'une définition ou changement de filtre ; sans
+ * cela, tout le Markdown déjà affiché (formules KaTeX comprises) serait ré-analysé et re-rendu à chaque fois.
+ */
+const RenduMarkdown = memo(RenduMarkdownBrut);
+export default RenduMarkdown;

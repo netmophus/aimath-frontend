@@ -1,26 +1,19 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useParams, useRouter } from "next/navigation";
-import {
-  IconBook2,
-  IconBulb,
-  IconListCheck,
-  IconPaperclip,
-  IconTarget,
-  IconVideo,
-} from "@tabler/icons-react";
+import { IconTarget } from "@tabler/icons-react";
 import { MousePointerClick } from "lucide-react";
 
 import { ApiError } from "@/lib/api";
-import { getLeconEleve, type LeconEleve, type TermeGlossaireEleve } from "@/lib/eleveApi";
+import type { LeconResume, TermeGlossaireEleve } from "@/lib/eleveApi";
 import { useAuth } from "@/lib/auth";
-import { appliquerDroitsLocaux, estVerrouillee } from "@/lib/lecon/acces";
+import { appliquerDroitsLocaux } from "@/lib/lecon/acces";
+import { erreurAffichable, estAnnulation } from "@/lib/lecon/chargement";
+import { cleSession, fournisseurLocal, fournisseurReseau, resumeDepuisLecon, resumeReseau, type FournisseurContenu } from "@/lib/lecon/fournisseur";
 import { getLeconLocale, listerIdsTelecharges } from "@/lib/offlineStore";
 import { extraireMatiere, matiereCourte } from "@/lib/contexteLecon";
-import { decouperSections } from "@/lib/decouperSections";
 import {
-  estTitreObjectifs,
   etatRubrique,
   extraireClasseDuLibelle,
   MESSAGE_RUBRIQUE_VIDE,
@@ -28,20 +21,19 @@ import {
   rubriquesVerrouillees,
   rubriquesDisponibles,
   sansTitreObjectifs,
+  type ContenuLecon,
   type RubriqueId,
 } from "@/lib/lecon/rubriques";
 import RenduMarkdown from "@/components/RenduMarkdown";
-import SectionLecon from "@/components/eleve/SectionLecon";
 import EncadreLecon from "@/components/eleve/EncadreLecon";
 import { idOnglet, idPanneau } from "@/components/eleve/OngletsLecon";
 import EnTeteLecon from "@/components/eleve/lecon/EnTeteLecon";
 import MenuRubriquesLecon from "@/components/eleve/lecon/MenuRubriquesLecon";
+import CoursLecon from "@/components/eleve/lecon/CoursLecon";
+import CatalogueExercices from "@/components/eleve/lecon/CatalogueExercices";
+import RubriqueMarkdown from "@/components/eleve/lecon/RubriqueMarkdown";
+import { MessageErreur } from "@/components/eleve/lecon/useChargement";
 import { useDeclarerProgrammeActif } from "@/components/eleve/navigation/ContexteProgrammes";
-import { IDENTITES_RUBRIQUES } from "@/components/eleve/teintesLecon";
-import CarteSection from "@/components/eleve/CarteSection";
-import CarteExercice from "@/components/eleve/CarteExercice";
-import SujetExamenLecture from "@/components/eleve/SujetExamenLecture";
-import LecteurVideo from "@/components/eleve/LecteurVideo";
 import ModaleTerme from "@/components/eleve/ModaleTerme";
 import BoutonTelecharger from "@/components/eleve/BoutonTelecharger";
 import MurDeblocage from "@/components/eleve/MurDeblocage";
@@ -62,6 +54,28 @@ function estVide(texte: string): boolean {
  * locale → dictionnaire stocké avec le téléchargement (jamais d'appel réseau). */
 type SourceLecon = "reseau" | "locale";
 
+/** Ce que la page connaît de la leçon pour dessiner le menu, sans aucun texte de rubrique. */
+function contenuPourMenu(r: LeconResume): ContenuLecon {
+  const marque = (v: boolean) => (v ? "x" : "");
+  return {
+    histoire: marque(r.presence.pourquoi),
+    demonstrations: marque(r.presence.demonstrations),
+    sujet_examen: marque(r.presence.examen),
+    simuler_pour_comprendre: marque(r.presence.simuler),
+    pour_aller_plus_loin: marque(r.presence.plus_loin),
+    exercices: r.exercices,
+    verrouille: r.verrouille,
+    acces: r.acces,
+  };
+}
+
+/**
+ * Page de lecture d'une leçon — CHARGEMENT PROGRESSIF.
+ * À l'ouverture : seulement le résumé (identité, menu, droits, objectifs, catalogue des exercices). Le contenu d'une
+ * rubrique n'est demandé — et rendu — que lorsque l'élève l'ouvre ; une rubrique volumineuse est elle-même présentée
+ * partie par partie. Les autres rubriques ne sont JAMAIS montées dans le DOM. Une erreur sur une rubrique n'empêche
+ * pas d'utiliser le reste de la leçon, et aucune attente n'est infinie (délai maximal + « Réessayer »).
+ */
 export default function LeconEleveDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
@@ -69,12 +83,15 @@ export default function LeconEleveDetailPage() {
   const { user } = useAuth();
   // Les droits dépendent de l'abonnement : après un paiement NITA ou l'activation d'une carte, la leçon est rechargée.
   const abonne = user?.aUnAbonnementActif ?? false;
+  const session = useMemo(() => cleSession(user?.telephone ?? "anonyme", abonne), [user?.telephone, abonne]);
 
-  const [lecon, setLecon] = useState<LeconEleve | null>(null);
+  const [resume, setResume] = useState<LeconResume | null>(null);
+  const [fournisseur, setFournisseur] = useState<FournisseurContenu | null>(null);
   const [source, setSource] = useState<SourceLecon | null>(null);
   const [termesLocaux, setTermesLocaux] = useState<Record<string, TermeGlossaireEleve> | null>(null);
   const [chargement, setChargement] = useState(true);
-  const [erreur, setErreur] = useState<string | null>(null);
+  const [erreur, setErreur] = useState<ReturnType<typeof erreurAffichable> | null>(null);
+  const [tentative, setTentative] = useState(0);
   // null à l'arrivée : aucune rubrique n'est présélectionnée, la présentation de la leçon s'affiche ; une rubrique
   // devient active uniquement quand l'élève clique dessus.
   const [ongletActif, setOngletActif] = useState<OngletId | null>(null);
@@ -82,21 +99,14 @@ export default function LeconEleveDetailPage() {
   const [idsTelecharges, setIdsTelecharges] = useState<Set<number>>(new Set());
 
   // La matière de la leçon est marquée active dans la barre latérale.
-  useDeclarerProgrammeActif(lecon?.notion.programme.id ?? null);
+  useDeclarerProgrammeActif(resume?.notion.programme.id ?? null);
 
-  // Stratégie de lecture : réseau d'abord — TOUJOURS tenté, indépendamment de
-  // navigator.onLine (qui ne détecte qu'une coupure au niveau de l'appareil,
-  // pas un backend simplement injoignable pendant que le Wi-Fi reste actif) —
-  // puis repli sur la copie locale (IndexedDB) si l'appel échoue ou si aucun
-  // réseau n'est disponible. Une leçon jamais téléchargée et inatteignable
-  // affiche un message clair plutôt qu'une page cassée. On privilégie donc la
-  // fraîcheur (réseau) quand elle est possible, la disponibilité (local)
-  // sinon — pas de "local-first" systématique pour les leçons téléchargées :
-  // ça éviterait un aller-retour réseau, mais afficherait une version parfois
-  // périmée alors que le réseau est là ; le gain de vitesse ne semblait pas
-  // justifier ce compromis ici.
+  // Stratégie de lecture : réseau d'abord — TOUJOURS tenté, indépendamment de navigator.onLine — puis repli sur la
+  // copie locale (IndexedDB) si l'appel échoue. Le réseau ne renvoie plus que le RÉSUMÉ (léger) ; la copie locale, elle,
+  // est complète et lue sans réseau. Délai maximal sur la requête : jamais d'indicateur qui tourne indéfiniment.
   useEffect(() => {
     let actif = true;
+    const controleur = new AbortController();
 
     async function charger() {
       setChargement(true);
@@ -105,18 +115,19 @@ export default function LeconEleveDetailPage() {
       setSource(null);
       setTermesLocaux(null);
 
-      let donneesReseau: LeconEleve | null = null;
+      let donneesReseau: LeconResume | null = null;
       let erreurReseau: unknown = null;
       try {
-        donneesReseau = await getLeconEleve(leconId);
+        donneesReseau = await resumeReseau(leconId, session, controleur.signal);
       } catch (error) {
         erreurReseau = error;
       }
 
-      if (!actif) return;
+      if (!actif || (erreurReseau && estAnnulation(erreurReseau))) return;
 
       if (donneesReseau) {
-        setLecon(donneesReseau);
+        setResume(donneesReseau);
+        setFournisseur(fournisseurReseau(leconId, session));
         setSource("reseau");
         setChargement(false);
         return;
@@ -126,17 +137,22 @@ export default function LeconEleveDetailPage() {
       if (!actif) return;
 
       if (locale) {
-        setLecon(appliquerDroitsLocaux(locale.contenuComplet, abonne));
+        const complete = appliquerDroitsLocaux(locale.contenuComplet, abonne);
+        setResume(resumeDepuisLecon(complete));
+        setFournisseur(fournisseurLocal(complete));
         setTermesLocaux(locale.termesGlossaire);
         setSource("locale");
         setChargement(false);
         return;
       }
 
+      const e = erreurAffichable(erreurReseau);
       setErreur(
         erreurReseau instanceof ApiError && erreurReseau.status === 404
-          ? "Cette leçon n'est pas disponible."
-          : "Cette leçon n'est pas disponible hors-ligne. Connecte-toi pour la consulter."
+          ? { ...e, message: "Cette leçon n'est pas disponible." }
+          : e.reessayable
+            ? { ...e, message: `${e.message} Cette leçon n'est pas non plus téléchargée sur cet appareil.` }
+            : e
       );
       setChargement(false);
     }
@@ -144,8 +160,9 @@ export default function LeconEleveDetailPage() {
     charger();
     return () => {
       actif = false;
+      controleur.abort();
     };
-  }, [leconId, abonne]);
+  }, [leconId, abonne, session, tentative]);
 
   // Pour le bouton "Voir la leçon" du glossaire en mode hors-ligne (voir
   // ModaleTerme) : quelles leçons sont, elles aussi, disponibles localement.
@@ -168,6 +185,8 @@ export default function LeconEleveDetailPage() {
     });
   }
 
+  const reessayer = useCallback(() => setTentative((n) => n + 1), []);
+
   if (chargement) {
     return (
       <div className="mx-auto flex w-full max-w-[1214px] flex-col gap-5" aria-busy="true" aria-label="Chargement de la leçon">
@@ -180,10 +199,10 @@ export default function LeconEleveDetailPage() {
     );
   }
 
-  if (erreur || !lecon) {
+  if (erreur || !resume || !fournisseur) {
     return (
-      <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-3 py-10 text-center">
-        <p className="text-sm text-fh-ardoise">{erreur ?? "Leçon introuvable."}</p>
+      <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-4 py-10 text-center">
+        <MessageErreur erreur={erreur ?? { message: "Leçon introuvable.", reessayable: false, statut: 404 }} onReessayer={reessayer} nom="Cette leçon" />
         <button
           type="button"
           onClick={() => router.push("/eleve")}
@@ -195,162 +214,55 @@ export default function LeconEleveDetailPage() {
     );
   }
 
-  const libelleProgramme = lecon.notion.programme.libelle;
+  const libelleProgramme = resume.notion.programme.libelle;
   const matiere = matiereCourte(extraireMatiere(libelleProgramme));
   const classe = extraireClasseDuLibelle(libelleProgramme);
-  const aVideosOuRessources = lecon.videos.length > 0 || lecon.ressources.length > 0;
 
-  // Un onglet ne s'affiche que si son contenu existe (pas d'onglet vide) —
-  // "Cours" reste toujours présent : c'est l'ancre principale, même quand son
-  // propre texte (cours_redige) est vide, elle porte objectifs/prérequis/
-  // à retenir/vidéos/ressources (voir plus bas, avec son propre repli).
+  const contenuMenu = contenuPourMenu(resume);
+  // Un onglet ne s'affiche que si son contenu existe (pas d'onglet vide) — "Cours" reste toujours présent.
   const idsDisponibles = rubriquesDisponibles();
   const ongletAffiche = ongletActif === null ? null : rubriqueEffective(idsDisponibles, ongletActif);
-  const aObjectifs = !estVide(lecon.objectifs_pedagogiques);
+  const aObjectifs = !estVide(resume.objectifs_pedagogiques);
 
-  /** Sections Markdown d'un champ en cartes (découpage ##/###), intro sans titre en texte libre. */
-  function cartes(markdown: string, id: RubriqueId): ReactNode {
-    const { couleur, icone } = IDENTITES_RUBRIQUES[id];
-    // Les objectifs ne s'affichent qu'une fois (« Objectifs du chapitre », présentation de la leçon) : on écarte du cours
-    // une section qui ne ferait que les répéter.
-    const sections = decouperSections(markdown).filter((section) => !(id === "cours" && aObjectifs && section.titre && estTitreObjectifs(section.titre)));
-    return sections.map((section, index) =>
-      section.titre ? (
-        <CarteSection
-          key={`${index}-${section.titre}`}
-          titre={section.titre}
-          contenu={section.contenu}
-          onTermeClick={setSlugOuvert}
-          couleur={couleur}
-          icone={icone}
-        />
-      ) : (
-        <RenduMarkdown key={`${index}-intro`} contenu={section.contenu} onTermeClick={setSlugOuvert} />
-      )
-    );
-  }
-
-  /** Rubrique facultative : Markdown rendu par le moteur existant, ou message si elle est vide. */
-  function contenuFacultatif(markdown: string | null | undefined, id: RubriqueId): ReactNode {
-    // Verrouillée : aucun contenu transmis par le serveur ; mur de déblocage plutôt qu'un message trompeur.
-    const etat = etatRubrique(id, lecon!);
-    if (etat === "verrouille") return <MurDeblocage />;
-    if (etat === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
-    return <div className="flex flex-col gap-5">{cartes(markdown as string, id)}</div>;
-  }
-
-  /** Contenu de chaque rubrique (inchangé fonctionnellement : mêmes champs, mêmes conditions). */
+  /** Contenu de chaque rubrique — monté UNIQUEMENT quand la rubrique est active. */
   function contenuRubrique(id: OngletId): ReactNode {
+    const etat = etatRubrique(id, contenuMenu);
+    const f = fournisseur as FournisseurContenu;
+    const r = resume as LeconResume;
     switch (id) {
       case "pourquoi":
-        if (etatRubrique("pourquoi", lecon!) === "verrouille") return <MurDeblocage sujet="Cette rubrique" />;
-        if (etatRubrique("pourquoi", lecon!) === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
-        return <div className="flex flex-col gap-5">{cartes(lecon!.histoire, "pourquoi")}</div>;
+        if (etat === "verrouille") return <MurDeblocage sujet="Cette rubrique" />;
+        if (etat === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
+        return <RubriqueMarkdown fournisseur={f} cle="pourquoi" identite="pourquoi" onTermeClick={setSlugOuvert} />;
 
       case "cours":
-        return (
-          <div className="flex flex-col gap-6">
-            {estVerrouillee(lecon!.acces, "prerequis") && <MurDeblocage sujet="Les prérequis" compact />}
-            {!estVide(lecon!.prerequis_texte) && (
-              <EncadreLecon titre="Prérequis" icone={IconListCheck} couleur="#7C3AED">
-                <RenduMarkdown contenu={lecon!.prerequis_texte} onTermeClick={setSlugOuvert} />
-              </EncadreLecon>
-            )}
-
-            <SectionLecon titre="Cours" icone={IconBook2} couleur={IDENTITES_RUBRIQUES.cours.couleur}>
-              {estVide(lecon!.cours_redige) ? (
-                <p className="text-base text-slate-600">Le cours arrive bientôt.</p>
-              ) : (
-                <div className="flex flex-col gap-5">{cartes(lecon!.cours_redige, "cours")}</div>
-              )}
-            </SectionLecon>
-
-            {lecon!.verrouille && <MurDeblocage />}
-
-            {estVerrouillee(lecon!.acces, "a_retenir") && <MurDeblocage sujet="« À retenir »" compact />}
-            {!estVide(lecon!.a_retenir) && (
-              <EncadreLecon titre="À retenir" icone={IconBulb} couleur="#C2410C">
-                <RenduMarkdown contenu={lecon!.a_retenir} onTermeClick={setSlugOuvert} />
-              </EncadreLecon>
-            )}
-
-            {aVideosOuRessources && (
-              <div className="flex flex-col gap-6">
-                {lecon!.videos.length > 0 && (
-                  <SectionLecon titre="Vidéos" icone={IconVideo} couleur="#0891B2">
-                    <ul className="flex flex-col gap-3">
-                      {lecon!.videos.map((video) => (
-                        <LecteurVideo key={`${video.ordre}-${video.titre}`} video={video} />
-                      ))}
-                    </ul>
-                  </SectionLecon>
-                )}
-
-                {lecon!.ressources.length > 0 && (
-                  <SectionLecon titre="Ressources" icone={IconPaperclip} couleur="#0891B2">
-                    <ul className="flex flex-col gap-2">
-                      {lecon!.ressources.map((ressource) =>
-                        ressource.url ? (
-                          <li key={`${ressource.ordre}-${ressource.titre}`}>
-                            <a
-                              href={ressource.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex min-h-11 items-center gap-2 text-base font-semibold text-[#1D4ED8] hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#102A66]"
-                            >
-                              <IconPaperclip size={20} stroke={2} aria-hidden="true" className="shrink-0" />
-                              {ressource.titre}
-                            </a>
-                          </li>
-                        ) : null
-                      )}
-                    </ul>
-                  </SectionLecon>
-                )}
-              </div>
-            )}
-          </div>
-        );
+        return <CoursLecon fournisseur={f} resume={r} aObjectifs={aObjectifs} onTermeClick={setSlugOuvert} />;
 
       case "demonstrations":
         // Leçon verrouillée : le serveur a vidé le contenu ; on invite à débloquer au lieu d'affirmer qu'il n'y en a pas.
-        if (etatRubrique("demonstrations", lecon!) === "verrouille") return <MurDeblocage />;
-        return (
-          <div className="flex flex-col gap-5">
-            {estVide(lecon!.demonstrations) ? (
-              <p className="text-base text-slate-600">Pas de démonstration pour cette leçon.</p>
-            ) : (
-              cartes(lecon!.demonstrations, "demonstrations")
-            )}
-          </div>
-        );
+        if (etat === "verrouille") return <MurDeblocage />;
+        if (etat === "vide") return <p className="text-base text-slate-600">Pas de démonstration pour cette leçon.</p>;
+        return <RubriqueMarkdown fournisseur={f} cle="demonstrations" identite="demonstrations" mode="catalogue" nomPartie="démonstration" onTermeClick={setSlugOuvert} />;
 
       case "exercices":
-        if (etatRubrique("exercices", lecon!) === "verrouille") return <MurDeblocage />;
-        return (
-          <div className="flex flex-col gap-5">
-            {lecon!.exercices.length === 0 ? (
-              <p className="text-base text-slate-600">Pas d&apos;exercice pour cette leçon.</p>
-            ) : (
-              lecon!.exercices.map((exercice, index) => (
-                <CarteExercice key={exercice.id} exercice={exercice} numero={index + 1} onTermeClick={setSlugOuvert} />
-              ))
-            )}
-          </div>
-        );
+        if (etat === "verrouille") return <MurDeblocage />;
+        if (etat === "vide") return <p className="text-base text-slate-600">Pas d&apos;exercice pour cette leçon.</p>;
+        return <CatalogueExercices fournisseur={f} exercices={r.exercices} onTermeClick={setSlugOuvert} />;
 
       case "examen":
-        if (etatRubrique("examen", lecon!) === "verrouille") return <MurDeblocage />;
-        if (etatRubrique("examen", lecon!) === "vide") return <p className="text-base text-slate-600">Pas de sujet type examen pour cette leçon.</p>;
-        return <SujetExamenLecture contenu={lecon!.sujet_examen} corrigeVerrouille={lecon!.sujet_corrige_verrouille === true} onTermeClick={setSlugOuvert} />;
+        if (etat === "verrouille") return <MurDeblocage />;
+        if (etat === "vide") return <p className="text-base text-slate-600">Pas de sujet type examen pour cette leçon.</p>;
+        return <RubriqueMarkdown fournisseur={f} cle="examen" identite="examen" onTermeClick={setSlugOuvert} />;
 
-      // Sections facultatives : même rendu Markdown que les autres rubriques
-      // (KaTeX, tableaux, simulations), copies hors-ligne anciennes tolérées (`?? ""`).
       case "simuler":
-        return contenuFacultatif(lecon!.simuler_pour_comprendre, "simuler");
+        if (etat === "verrouille") return <MurDeblocage />;
+        if (etat === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
+        return <RubriqueMarkdown fournisseur={f} cle="simuler" identite="simuler" onTermeClick={setSlugOuvert} />;
 
       case "plus_loin":
-        return contenuFacultatif(lecon!.pour_aller_plus_loin, "plus_loin");
+        if (etat === "verrouille") return <MurDeblocage />;
+        if (etat === "vide") return <p className="text-base text-slate-600">{MESSAGE_RUBRIQUE_VIDE}</p>;
+        return <RubriqueMarkdown fournisseur={f} cle="plus_loin" identite="plus_loin" onTermeClick={setSlugOuvert} />;
     }
   }
 
@@ -360,7 +272,7 @@ export default function LeconEleveDetailPage() {
       <section aria-label="Présentation de la leçon" className="flex flex-col gap-4">
         {aObjectifs && (
           <EncadreLecon titre="Objectifs du chapitre" icone={IconTarget} couleur="#2563EB">
-            <RenduMarkdown contenu={sansTitreObjectifs(lecon!.objectifs_pedagogiques)} onTermeClick={setSlugOuvert} />
+            <RenduMarkdown contenu={sansTitreObjectifs(resume!.objectifs_pedagogiques)} onTermeClick={setSlugOuvert} />
           </EncadreLecon>
         )}
         <p className="flex items-center gap-2.5 rounded-2xl border border-dashed border-[#102A66]/25 bg-white px-4 py-3 text-sm text-slate-700">
@@ -377,28 +289,28 @@ export default function LeconEleveDetailPage() {
         <EnTeteLecon
           fil={[
             { libelle: "Mes cours", href: "/eleve/cours" },
-            { libelle: matiere, href: `/eleve/programmes/${lecon.notion.programme.id}` },
-            { libelle: lecon.notion.theme.titre },
-            { libelle: lecon.titre },
+            { libelle: matiere, href: `/eleve/programmes/${resume.notion.programme.id}` },
+            { libelle: resume.notion.theme.titre },
+            { libelle: resume.titre },
           ]}
-          titre={lecon.titre}
+          titre={resume.titre}
           matiere={matiere}
           classe={classe}
-          contexte={lecon.notion.chapitre.titre}
+          contexte={resume.notion.chapitre.titre}
           horsLigne={source === "locale"}
-          verrouille={lecon.verrouille}
-          actions={<BoutonTelecharger leconId={leconId} verrouille={lecon.verrouille} onChange={surChangementTelechargement} />}
+          verrouille={resume.verrouille}
+          actions={<BoutonTelecharger leconId={leconId} verrouille={resume.verrouille} onChange={surChangementTelechargement} />}
         />
 
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-6">
           <nav aria-label="Navigation de la leçon" className="lg:sticky lg:top-4">
-            <MenuRubriquesLecon disponibles={idsDisponibles} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} verrouillees={rubriquesVerrouillees(lecon)} />
+            <MenuRubriquesLecon disponibles={idsDisponibles} actif={ongletAffiche} onChange={setOngletActif} prefixe={PREFIXE_ARIA} verrouillees={rubriquesVerrouillees(contenuMenu)} />
           </nav>
 
           <div className={`min-w-0 ${["cours", "pourquoi", "plus_loin"].includes(ongletAffiche ?? "") ? "max-w-[1000px]" : ""}`}>
             {ongletAffiche === null && presentation()}
             {/* Un panneau par rubrique (les ids référencés par aria-controls existent toujours) ;
-                seul celui de la rubrique active est rempli — comportement de montage inchangé. */}
+                seul celui de la rubrique active est rempli : les autres ne sont jamais montés. */}
             {idsDisponibles.map((id) => (
               <div
                 key={id}

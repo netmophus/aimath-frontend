@@ -145,8 +145,90 @@ export interface LeconEleve {
   sujet_corrige_verrouille?: boolean;
 }
 
-export function getLeconEleve(id: number): Promise<LeconEleve> {
-  return apiRequest<LeconEleve>(`/api/eleve/lecons/${id}/`);
+/**
+ * Leçon COMPLÈTE (toutes les rubriques en une réponse). Réservé au téléchargement volontaire pour la lecture
+ * hors-ligne (lib/offlineStore.ts) : la page de lecture, elle, charge progressivement (voir plus bas).
+ * Délai large : la réponse peut dépasser 1,5 Mo.
+ */
+export function getLeconEleve(id: number, options: { signal?: AbortSignal } = {}): Promise<LeconEleve> {
+  return apiRequest<LeconEleve>(`/api/eleve/lecons/${id}/`, { signal: options.signal, delaiMaxMs: 90_000 });
+}
+
+// --- Chargement progressif de la page de lecture (voir programme/eleve_rubriques.py) ---
+
+/** Délai maximal d'une requête de la page de lecture : au-delà, message d'erreur + « Réessayer », jamais d'attente infinie. */
+export const DELAI_LECTURE_MS = 25_000;
+
+export type CleRubrique = "pourquoi" | "prerequis" | "cours" | "a_retenir" | "demonstrations" | "examen" | "simuler" | "plus_loin";
+
+export interface ExerciceCatalogue {
+  id: number;
+  ordre: number;
+  difficulte: "facile" | "moyen" | "difficile";
+  /** Lus dans l'énoncé par le serveur ; vides si l'énoncé n'a pas le format riche ou est verrouillé. */
+  titre: string;
+  duree: string;
+  competences: string;
+  a_corrige: boolean;
+  enonce_verrouille: boolean;
+  corrige_verrouille: boolean;
+}
+
+/** Ce que la page charge à l'ouverture : aucun texte de rubrique (hors objectifs), seulement de quoi dessiner le menu. */
+export interface LeconResume {
+  id: number;
+  titre: string;
+  notion: NotionContexteEleve;
+  objectifs_pedagogiques: string;
+  /** Pour chaque rubrique : a-t-elle du texte pour CET élève (vidée par le serveur si verrouillée) ? */
+  presence: Record<CleRubrique, boolean>;
+  verrouille: boolean;
+  acces: import("@/lib/lecon/acces").AccesLecon;
+  sujet_corrige_verrouille: boolean;
+  exercices: ExerciceCatalogue[];
+  videos: VideoEleve[];
+  ressources: RessourceEleve[];
+}
+
+export interface RubriqueEleve {
+  cle: CleRubrique;
+  contenu: string;
+  verrouille: boolean;
+  sujet_corrige_verrouille?: boolean;
+}
+
+export interface EnonceExercice {
+  id: number;
+  enonce: string;
+  enonce_verrouille: boolean;
+  corrige_verrouille: boolean;
+  a_corrige: boolean;
+}
+
+export interface CorrigeExercice {
+  id: number;
+  corrige: string;
+}
+
+interface OptionsLecture {
+  signal?: AbortSignal;
+}
+
+export function getLeconResume(id: number, o: OptionsLecture = {}): Promise<LeconResume> {
+  return apiRequest<LeconResume>(`/api/eleve/lecons/${id}/resume/`, { signal: o.signal, delaiMaxMs: DELAI_LECTURE_MS });
+}
+
+export function getRubriqueEleve(id: number, cle: CleRubrique, o: OptionsLecture = {}): Promise<RubriqueEleve> {
+  return apiRequest<RubriqueEleve>(`/api/eleve/lecons/${id}/rubriques/${cle}/`, { signal: o.signal, delaiMaxMs: DELAI_LECTURE_MS });
+}
+
+export function getEnonceExercice(id: number, exercice: number, o: OptionsLecture = {}): Promise<EnonceExercice> {
+  return apiRequest<EnonceExercice>(`/api/eleve/lecons/${id}/exercices/${exercice}/`, { signal: o.signal, delaiMaxMs: DELAI_LECTURE_MS });
+}
+
+/** Correction : demandée UNIQUEMENT après une action explicite de l'élève ; le serveur répond 403 sans le droit. */
+export function getCorrigeExercice(id: number, exercice: number, o: OptionsLecture = {}): Promise<CorrigeExercice> {
+  return apiRequest<CorrigeExercice>(`/api/eleve/lecons/${id}/exercices/${exercice}/corrige/`, { signal: o.signal, delaiMaxMs: DELAI_LECTURE_MS });
 }
 
 // --- GET /api/eleve/mes-lecons/ : liste plate des leçons publiées de SA classe ---

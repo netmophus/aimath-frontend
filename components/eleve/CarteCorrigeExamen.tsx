@@ -49,7 +49,8 @@ export default function CarteCorrigeExamen({ contenu, onTermeClick }: CarteCorri
               revele ? "" : "pointer-events-none select-none blur-md"
             }`}
           >
-            <RenduMarkdown contenu={contenu} onTermeClick={onTermeClick} />
+            {/* Rendu seulement une fois le corrigé demandé : un long corrigé n'est pas analysé tant qu'il est flouté. */}
+            {revele ? <RenduMarkdown contenu={contenu} onTermeClick={onTermeClick} /> : <div className="h-20" />}
           </div>
           {!revele && (
             <button

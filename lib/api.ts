@@ -87,10 +87,22 @@ interface RequestOptions {
   body?: unknown;
   /** Ajoute le header Authorization: Bearer si un jeton existe. Défaut true. */
   auth?: boolean;
+  /** Annulation par l'appelant (changement de rubrique, démontage) : la requête est abandonnée, l'erreur est un AbortError. */
+  signal?: AbortSignal;
+  /**
+   * Délai maximal facultatif (ms). Sans lui, un serveur qui ne répond pas laisse l'appelant en attente indéfiniment.
+   * Dépassé : ApiError de statut 0 avec `body = { delai: true }`. Les requêtes longues par nature (IA) n'en posent pas.
+   */
+  delaiMaxMs?: number;
+}
+
+/** Vrai si l'erreur est un délai dépassé ou une coupure réseau (statut 0), pas une réponse du serveur. */
+export function estErreurReseau(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 0;
 }
 
 async function rawRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { method = "GET", body, auth = true } = options;
+  const { method = "GET", body, auth = true, signal, delaiMaxMs } = options;
   const headers: Record<string, string> = { "Content-Type": "application/json" };
 
   if (auth) {
@@ -98,14 +110,45 @@ async function rawRequest<T>(path: string, options: RequestOptions = {}): Promis
     if (access) headers.Authorization = `Bearer ${access}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    method,
-    headers,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
-  });
+  // Annulation de l'appelant + délai maximal combinés dans un seul AbortController.
+  const controleur = new AbortController();
+  let delaiDepasse = false;
+  const surAnnulationAppelant = () => controleur.abort();
+  if (signal?.aborted) controleur.abort();
+  else signal?.addEventListener("abort", surAnnulationAppelant, { once: true });
+  const minuteur = delaiMaxMs
+    ? setTimeout(() => {
+        delaiDepasse = true;
+        controleur.abort();
+      }, delaiMaxMs)
+    : null;
 
-  const text = await response.text();
-  const data: unknown = text ? JSON.parse(text) : null;
+  let response: Response;
+  let text: string;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: controleur.signal,
+    });
+    text = await response.text();
+  } catch (error) {
+    if (delaiDepasse) throw new ApiError(0, "Le serveur met trop de temps à répondre.", { delai: true });
+    if (signal?.aborted) throw error; // annulation voulue par l'appelant : on la laisse remonter telle quelle
+    if (error instanceof TypeError) throw new ApiError(0, "Connexion impossible. Vérifie ton réseau.", { reseau: true });
+    throw error;
+  } finally {
+    if (minuteur) clearTimeout(minuteur);
+    signal?.removeEventListener("abort", surAnnulationAppelant);
+  }
+  let data: unknown = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    // Corps non JSON (page d'erreur d'un relais, par exemple) : on garde le statut HTTP, jamais une exception opaque.
+    if (response.ok) throw new ApiError(502, "Réponse invalide du serveur.", { corpsIllisible: true });
+  }
 
   if (!response.ok) {
     const message = extractErrorMessage(data) ?? "Une erreur est survenue.";
