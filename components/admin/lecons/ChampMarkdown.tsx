@@ -2,7 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 
-import RenduMarkdown from "@/components/RenduMarkdown";
+import dynamic from "next/dynamic";
 import Toast from "@/components/admin/Toast";
 import SelecteurTermeModal from "./SelecteurTermeModal";
 import { SQUELETTE_LABO_COMPLEXES, contientLaboComplexes } from "@/lib/laboComplexes";
@@ -16,6 +16,12 @@ import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboC
 import { SQUELETTE_LABO_PESANTEUR, contientLaboPesanteur } from "@/lib/laboPesanteur";
 import { SQUELETTE_LABO_SOLUTIONS_AQUEUSES, contientLaboSolutionsAqueuses } from "@/lib/laboSolutionsAqueuses";
 import { SQUELETTE_LABO_GENETIQUE, contientLaboGenetique } from "@/lib/laboGenetique";
+
+// Le moteur de rendu (KaTeX, simulations…) n'est téléchargé et chargé qu'à la première ouverture d'un aperçu.
+const ApercuProgressif = dynamic(() => import("./ApercuProgressif"), {
+  ssr: false,
+  loading: () => <p className="m-0 text-sm text-fh-ardoise/70">Chargement de l&apos;aperçu…</p>,
+});
 
 interface ChampMarkdownProps {
   /** Omis quand le champ vit déjà sous un titre de section porteur du même sens. */
@@ -224,8 +230,8 @@ masse: 2
 `;
 
 /**
- * Éditeur Markdown+LaTeX côte à côte : saisie à gauche, aperçu KaTeX en
- * direct à droite (RenduMarkdown). Empilé sur mobile (édition au-dessus).
+ * Éditeur Markdown+LaTeX à deux modes : Édition (zone de saisie) et Aperçu (rendu KaTeX par blocs, calculé seulement quand
+ * l'onglet est ouvert — jamais en continu pendant la frappe).
  *
  * Insertion de terme : le champ garde une ref sur son <textarea> et calcule
  * lui-même l'insertion (selectionStart/selectionEnd du DOM, pas d'état React
@@ -272,9 +278,13 @@ export default function ChampMarkdown({
 }: ChampMarkdownProps) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [selecteurOuvert, setSelecteurOuvert] = useState(false);
+  // Aperçu À LA DEMANDE : par défaut seul l'éditeur est monté (le rendu KaTeX de tout le texte à chaque frappe
+  // bloquait le navigateur). L'aperçu se rend par blocs, uniquement quand cet onglet est actif.
+  const [mode, setMode] = useState<"edition" | "apercu">("edition");
   const [messageToast, setMessageToast] = useState<string | null>(null);
 
   function insererMarqueur(marqueur: string, message: string) {
+    if (mode === "apercu") setMode("edition");
     const el = textareaRef.current;
     const debut = el?.selectionStart ?? valeur.length;
     const fin = el?.selectionEnd ?? valeur.length;
@@ -640,22 +650,33 @@ export default function ChampMarkdown({
           </div>
         </div>
       )}
-      <div className="flex flex-col gap-3 lg:flex-row">
+      <div role="tablist" aria-label="Mode d'affichage" className="flex gap-1">
+        {(["edition", "apercu"] as const).map((m) => (
+          <button
+            key={m}
+            type="button"
+            role="tab"
+            aria-selected={mode === m}
+            onClick={() => setMode(m)}
+            className={`min-h-9 rounded-full px-4 text-sm font-semibold transition-colors ${mode === m ? "bg-fh-bleu text-white" : "border border-fh-bleu/20 text-fh-bleu hover:bg-fh-sable/60"}`}
+          >
+            {m === "edition" ? "Édition" : "Aperçu"}
+          </button>
+        ))}
+      </div>
+      {mode === "edition" ? (
         <textarea
           ref={textareaRef}
           value={valeur}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
           style={{ height: hauteur }}
-          className="w-full flex-1 resize-y rounded-lg border border-fh-bleu-vif/20 bg-fh-creme px-3 py-2 font-mono text-sm text-fh-bleu outline-none focus:border-fh-orange"
+          aria-label={label ?? "Contenu (Markdown)"}
+          className="w-full resize-y rounded-lg border border-fh-bleu-vif/20 bg-fh-creme px-3 py-2 font-mono text-sm text-fh-bleu outline-none focus:border-fh-orange"
         />
-        <div
-          style={{ minHeight: hauteur, maxHeight: hauteur * 2 }}
-          className="w-full flex-1 overflow-auto rounded-lg border border-fh-sable bg-white px-3 py-2"
-        >
-          <RenduMarkdown contenu={valeur} />
-        </div>
-      </div>
+      ) : (
+        <ApercuProgressif contenu={valeur} hauteurMax={Math.max(hauteur * 2, 480)} />
+      )}
       <p className="text-xs text-fh-ardoise/60">
         Maths : $formule$ en ligne. Pour une formule centrée, mets $$, la formule et $$ chacun sur
         leur propre ligne.

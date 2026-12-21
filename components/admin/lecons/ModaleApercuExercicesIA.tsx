@@ -13,7 +13,7 @@ import { MENTION_CONTENU_IA } from "./sectionsIA";
 interface ModaleApercuExercicesIAProps {
   notionId: number;
   /** Exercices générés à afficher au départ (le premier appel a déjà eu
-   * lieu — cette modale ne s'ouvre qu'au succès, voir EditeurExercices). */
+   * lieu — cette modale ne s'ouvre qu'au succès, voir CatalogueExercices). */
   exercices: ExerciceGenere[];
   /** Nombre d'exercices déjà présents dans l'éditeur : détermine si on
    * propose "Ajouter" seul, ou le choix Ajouter/Remplacer. */
