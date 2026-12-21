@@ -38,6 +38,21 @@ export const CHARGEURS: Record<IdExperience, () => Promise<{ default: Panneau }>
   optim: () => import("./ExpOptim"),
   irrigation: () => import("./ExpIrrigation"),
   comparateur: () => import("./ExpComparateur"),
+  nprect: () => import("./ExpNpRect"),
+  npcrible: () => import("./ExpNpCrible"),
+  npprimal: () => import("./ExpNpPrimal"),
+  nprepart: () => import("./ExpNpRepart"),
+  nparbres: () => import("./ExpNpArbres"),
+  npdivs: () => import("./ExpNpDivs"),
+  npdiviseurs: () => import("./ExpNpDiviseurs"),
+  npparfaits: () => import("./ExpNpParfaits"),
+  npeuclide: () => import("./ExpNpEuclide"),
+  nppgcd: () => import("./ExpNpPgcd"),
+  npinfini: () => import("./ExpNpInfini"),
+  nptables: () => import("./ExpNpTables"),
+  npcongr: () => import("./ExpNpCongr"),
+  npfermat: () => import("./ExpNpFermat"),
+  nprsa: () => import("./ExpNpRsa"),
 };
 
 /** Composants paresseux, créés une seule fois au chargement du module (jamais pendant un rendu). */

@@ -13,7 +13,7 @@
 
 export class LaboArithSyntaxeError extends Error {}
 
-export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures", "Notions fondamentales", "Théorèmes", "Équations et congruences", "Applications et approfondissements"] as const;
+export const GROUPES_ARITH = ["Nombres et multiples", "Division", "Numération", "Congruences", "Structures", "Notions fondamentales", "Théorèmes", "Équations et congruences", "Applications et approfondissements", "Découvrir les nombres premiers", "Factorisation et diviseurs", "Propriétés et raisonnements", "Corps et arithmétique modulaire", "Approfondissements"] as const;
 export type GroupeArith = (typeof GROUPES_ARITH)[number];
 
 export interface ExperienceArith {
@@ -56,6 +56,22 @@ export const EXPERIENCES = [
   { id: "affine", libelle: "Chiffrement affine", groupe: "Applications et approfondissements", icone: "ax+b" },
   { id: "chinois", libelle: "Restes chinois", groupe: "Applications et approfondissements", icone: "CRT" },
   { id: "comparateur", libelle: "Comparateur d'algorithmes", groupe: "Applications et approfondissements", icone: "Algo" },
+  // Leçon n° 22 « Nombres premiers dans ℤ » : laboratoire central de la rubrique « Simuler pour comprendre » (5 catégories, 15 expériences)
+  { id: "nprect", libelle: "Rectangles et diviseurs", groupe: "Découvrir les nombres premiers", icone: "▭" },
+  { id: "npcrible", libelle: "Crible d'Ératosthène", groupe: "Découvrir les nombres premiers", icone: "⊞" },
+  { id: "npprimal", libelle: "Test de primalité", groupe: "Découvrir les nombres premiers", icone: "√" },
+  { id: "nprepart", libelle: "Répartition (approfondissement)", groupe: "Découvrir les nombres premiers", icone: "π" },
+  { id: "nparbres", libelle: "Arbres de factorisation", groupe: "Factorisation et diviseurs", icone: "🌳" },
+  { id: "npdivs", libelle: "Divisions successives", groupe: "Factorisation et diviseurs", icone: "÷" },
+  { id: "npdiviseurs", libelle: "Construire les diviseurs", groupe: "Factorisation et diviseurs", icone: "d(n)" },
+  { id: "npparfaits", libelle: "Carrés, cubes, puissances", groupe: "Factorisation et diviseurs", icone: "n²" },
+  { id: "npeuclide", libelle: "Lemme d'Euclide", groupe: "Propriétés et raisonnements", icone: "p|ab" },
+  { id: "nppgcd", libelle: "PGCD et PPCM par les exposants", groupe: "Propriétés et raisonnements", icone: "∧∨" },
+  { id: "npinfini", libelle: "Infinité des premiers (approfondissement)", groupe: "Propriétés et raisonnements", icone: "∞" },
+  { id: "nptables", libelle: "Tables de ℤ/nℤ", groupe: "Corps et arithmétique modulaire", icone: "▦" },
+  { id: "npcongr", libelle: "Inverses et équations ax ≡ b", groupe: "Corps et arithmétique modulaire", icone: "a⁻¹" },
+  { id: "npfermat", libelle: "Petit théorème de Fermat (approfondissement)", groupe: "Approfondissements", icone: "aᵖ" },
+  { id: "nprsa", libelle: "RSA pédagogique (approfondissement)", groupe: "Approfondissements", icone: "RSA" },
 ] as const satisfies readonly ExperienceArith[];
 
 export type IdExperience = (typeof EXPERIENCES)[number]["id"];
@@ -64,8 +80,10 @@ export const IDS_EXPERIENCES: readonly IdExperience[] = EXPERIENCES.map((e) => e
 
 /** Expériences ajoutées pour la leçon n° 21 : menu par défaut d'un bloc qui s'ouvre sur l'une d'elles. */
 export const IDS_LECON_21: readonly IdExperience[] = EXPERIENCES.filter((e) => ["Notions fondamentales", "Théorèmes", "Équations et congruences", "Applications et approfondissements"].includes(e.groupe)).map((e) => e.id);
+/** Les quinze expériences de la leçon n° 22. */
+export const IDS_LECON_22: readonly IdExperience[] = EXPERIENCES.filter((e) => ["Découvrir les nombres premiers", "Factorisation et diviseurs", "Propriétés et raisonnements", "Corps et arithmétique modulaire", "Approfondissements"].includes(e.groupe)).map((e) => e.id);
 /** Les douze expériences de la leçon n° 16 (menu par défaut historique). */
-export const IDS_LECON_16: readonly IdExperience[] = IDS_EXPERIENCES.filter((id) => !IDS_LECON_21.includes(id));
+export const IDS_LECON_16: readonly IdExperience[] = IDS_EXPERIENCES.filter((id) => !IDS_LECON_21.includes(id) && !IDS_LECON_22.includes(id));
 
 export const EXPERIENCE_DEFAUT: IdExperience = "droite";
 
@@ -128,7 +146,7 @@ export function parserBlocLaboArith(source: string): LaboArithData {
   }
 
   const onglet: IdExperience = ongletDemande ?? (onglets ? onglets[0] : EXPERIENCE_DEFAUT);
-  const liste: IdExperience[] = onglets ?? [...(IDS_LECON_21.includes(onglet) ? IDS_LECON_21 : IDS_LECON_16)];
+  const liste: IdExperience[] = onglets ?? [...(IDS_LECON_22.includes(onglet) ? IDS_LECON_22 : IDS_LECON_21.includes(onglet) ? IDS_LECON_21 : IDS_LECON_16)];
   if (!liste.includes(onglet)) {
     throw new LaboArithSyntaxeError(`L'expérience d'ouverture « ${onglet} » ne figure pas dans la liste « onglets » (${liste.join(", ")}).`);
   }
