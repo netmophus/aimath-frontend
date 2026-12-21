@@ -2,6 +2,8 @@
 
 import { decouperSections } from "@/lib/decouperSections";
 import { scinderEnonceEtCorrige } from "@/lib/scinderExamen";
+import { extraireSujets } from "@/lib/sujetsExamen";
+import SujetsExamenLecture from "./SujetsExamenLecture";
 import RenduMarkdown from "@/components/RenduMarkdown";
 import CarteSection from "./CarteSection";
 import CarteCorrigeExamen from "./CarteCorrigeExamen";
@@ -25,6 +27,10 @@ interface SujetExamenLectureProps {
  */
 export default function SujetExamenLecture({ contenu, corrigeVerrouille = false, onTermeClick }: SujetExamenLectureProps) {
   const { enonce, corrige } = scinderEnonceEtCorrige(contenu);
+  const multiple = extraireSujets(enonce);
+  if (multiple.sujets.length >= 2) {
+    return <SujetsExamenLecture introduction={multiple.introduction} sujets={multiple.sujets} corrige={corrige} corrigeVerrouille={corrigeVerrouille} onTermeClick={onTermeClick} />;
+  }
   const sections = decouperSections(enonce);
   const { couleur, icone } = IDENTITES_RUBRIQUES.examen;
 
