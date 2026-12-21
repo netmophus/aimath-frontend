@@ -27,6 +27,8 @@ import { remarkLaboComplexes } from "@/lib/remarkLaboComplexes";
 import { remarkLaboSimilitudes } from "@/lib/remarkLaboSimilitudes";
 import { remarkLaboArith } from "@/lib/remarkLaboArith";
 import { remarkSimulerNotion } from "@/lib/remarkSimulerNotion";
+import { remarkCorrection } from "@/lib/remarkCorrection";
+import CorrectionBloc from "@/components/CorrectionBloc";
 import SimulerNotionBouton from "@/components/SimulerNotionBouton";
 import { remarkLaboRecurrence } from "@/lib/remarkLaboRecurrence";
 import { remarkLaboConvergence } from "@/lib/remarkLaboConvergence";
@@ -137,6 +139,8 @@ interface PropsFigureCourbe {
   "data-similitudes-source"?: string;
   "data-laboarith-source"?: string;
   "data-simulernotion-source"?: string;
+  "data-correction-source"?: string;
+  "data-correction-genre"?: string;
   "data-recurrence-source"?: string;
   "data-convergence-source"?: string;
   "data-logarithme-source"?: string;
@@ -179,7 +183,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboArith, remarkSimulerNotion, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboArith, remarkSimulerNotion, remarkCorrection, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
@@ -202,6 +206,8 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
               "data-similitudes-source": sourceSimilitudes,
               "data-laboarith-source": sourceLaboArith,
               "data-simulernotion-source": sourceSimulerNotion,
+              "data-correction-source": sourceCorrection,
+              "data-correction-genre": genreCorrection,
               "data-recurrence-source": sourceRecurrence,
               "data-convergence-source": sourceConvergence,
               "data-logarithme-source": sourceLogarithme,
@@ -250,6 +256,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
             if (sourceSimilitudes !== undefined) return <LaboSimilitudesBloc source={sourceSimilitudes} />;
             if (sourceLaboArith !== undefined) return <LaboArithBloc source={sourceLaboArith} />;
             if (sourceSimulerNotion !== undefined) return <SimulerNotionBouton source={sourceSimulerNotion} />;
+            if (sourceCorrection !== undefined) return <CorrectionBloc source={sourceCorrection} genre={genreCorrection} rendu={(m) => <RenduMarkdown contenu={m} onTermeClick={onTermeClick} />} />;
             if (sourceRecurrence !== undefined) return <LaboRecurrenceBloc source={sourceRecurrence} />;
             if (sourceConvergence !== undefined) return <LaboConvergenceBloc source={sourceConvergence} />;
             if (sourceLogarithme !== undefined) return <LaboLogarithmeBloc source={sourceLogarithme} />;
