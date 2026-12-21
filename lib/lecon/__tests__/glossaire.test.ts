@@ -31,6 +31,11 @@ describe("familles", () => {
     const g = grouperParFamille(21, [t("pgcd", "PGCD"), t("congruence", "Congruence"), t("inconnu", "Inconnu")]);
     expect(g?.map((x) => x.titre)).toEqual(["Divisibilité et PGCD", "Arithmétique modulaire", "Autres termes"]);
   });
+  it("regroupe par famille pour la leçon 22 (nombres premiers dans ℤ)", () => {
+    const g = grouperParFamille(22, [t("nombre-premier", "Nombre premier"), t("carre-parfait", "Carré parfait"), t("conjecture-goldbach", "Conjecture de Goldbach"), t("pgcd", "PGCD"), t("inconnu", "Inconnu")]);
+    expect(g?.map((x) => x.titre)).toEqual(["Ensembles et nombres premiers", "Applications de la factorisation", "Raisonnements et approfondissements", "Autres termes"]);
+    expect(g?.[1].termes.map((x) => x.slug)).toEqual(["carre-parfait", "pgcd"]);
+  });
   it("renvoie null pour une leçon sans familles", () => {
     expect(grouperParFamille(999, TERMES)).toBeNull();
   });

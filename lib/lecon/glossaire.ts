@@ -12,6 +12,14 @@ export interface FamilleGlossaire {
 }
 
 export const FAMILLES_PAR_LECON: Record<number, readonly FamilleGlossaire[]> = {
+  22: [
+    { titre: "Ensembles et nombres premiers", slugs: ["entiers-naturels", "entiers-relatifs", "valeur-absolue", "unite-dans-z", "nombre-premier", "element-premier-dans-z", "nombre-compose", "nombre-pair", "nombre-impair", "nombres-premiers-entre-eux"] },
+    { titre: "Divisibilité et primalité", slugs: ["divisibilite", "diviseur", "diviseur-premier", "diviseur-non-trivial", "multiple", "critere-de-divisibilite", "test-de-primalite", "critere-racine-carree", "crible-eratosthene", "lemme-euclide", "theoreme-gauss", "theoreme-bezout"] },
+    { titre: "Décomposition en facteurs premiers", slugs: ["facteur-premier", "decomposition-facteurs-premiers", "theoreme-fondamental-arithmetique", "existence-decomposition", "unicite-decomposition", "arbre-de-factorisation", "multiplicite", "puissance", "exposant", "produit-vide"] },
+    { titre: "Applications de la factorisation", slugs: ["nombre-de-diviseurs", "carre-parfait", "cube-parfait", "puissance-parfaite", "pgcd", "ppcm"] },
+    { titre: "Arithmétique modulaire", slugs: ["congruence", "module-congruence", "classe-de-congruence", "znz", "corps", "corps-znp", "element-inversible", "inverse-modulaire", "diviseur-de-zero"] },
+    { titre: "Raisonnements et approfondissements", slugs: ["raisonnement-par-recurrence", "recurrence-forte", "infinite-nombres-premiers", "petit-theoreme-fermat", "cryptographie", "rsa", "conjecture-goldbach"] },
+  ],
   21: [
     { titre: "Divisibilité et PGCD", slugs: ["divisibilite", "diviseur", "diviseur-commun", "multiple", "multiple-commun", "pgcd", "ppcm", "division-euclidienne", "quotient", "reste", "algorithme-euclide", "algorithme-deuclide", "decomposition-facteurs-premiers", "nombre-premier", "nombres-premiers-entre-eux", "fraction-irreductible"] },
     { titre: "Bézout et Gauss", slugs: ["identite-de-bezout", "theoreme-bezout", "coefficients-de-bezout", "combinaison-lineaire", "algorithme-euclide-etendu", "theoreme-gauss", "lemme-euclide"] },
