@@ -3,7 +3,11 @@
 import { Component, useMemo, type ReactNode } from "react";
 
 import { LaboMoivreSyntaxeError, parserBlocLaboMoivre } from "@/lib/laboMoivre";
+import dynamic from "next/dynamic";
 import LaboMoivreEuler from "./LaboMoivreEuler";
+
+// Le laboratoire de la leçon 23 n'est téléchargé que si un bloc « labo: formetrigo » est réellement affiché.
+const Lab12 = dynamic(() => import("./lab12/Lab12"), { loading: () => <p role="status" className="m-0 p-4 text-sm">Chargement du laboratoire…</p> });
 
 /** Repli lisible : si un rendu du laboratoire échoue, la leçon reste affichable (le reste de la page n'est pas emporté). */
 class Garde extends Component<{ children: ReactNode }, { erreur: boolean }> {
@@ -44,7 +48,7 @@ export default function LaboMoivreBloc({ source }: { source: string }) {
   }
   return (
     <Garde>
-      <LaboMoivreEuler data={resultat.data} />
+      {resultat.data.lab12 ? <Lab12 depart={resultat.data.lab12.experience} exemple={resultat.data.lab12.exemple} /> : <LaboMoivreEuler data={resultat.data} />}
     </Garde>
   );
 }

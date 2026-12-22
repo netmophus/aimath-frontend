@@ -4,8 +4,8 @@ import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from
 import { IconCalculator, IconListDetails, IconX } from "@tabler/icons-react";
 
 import CadreLabo from "@/components/labo-commun/CadreLabo";
-import { EXPERIENCES, GROUPES_ARITH, experienceDe, type ExperienceArith, type IdExperience, type LaboArithData } from "@/lib/laboArith";
-import { consommerDemandeSimulation, ecouterDemandesSimulation } from "@/lib/lecon/simulerNotion";
+import { EXPERIENCES, GROUPES_ARITH, estIdExperience, experienceDe, type ExperienceArith, type IdExperience, type LaboArithData } from "@/lib/laboArith";
+import { consommerDemandeSimulation, ecouterDemandesSimulation, peutConsommer } from "@/lib/lecon/simulerNotion";
 import { PANNEAUX_PARESSEUX } from "./panneaux";
 
 /** Repli lisible : si une expérience échoue (ou n'existe pas encore), le reste de la leçon et du menu reste utilisable. */
@@ -103,8 +103,10 @@ function ListeExperiences({ liste, actif, onChoisir, prefixe }: { liste: Experie
 export default function LaboArith({ data }: { data: LaboArithData }) {
   // Un bouton « Simuler cette notion » (autre rubrique) a pu demander une expérience avant l'affichage du laboratoire.
   const [demandee] = useState<IdExperience | null>(() => {
-    const d = consommerDemandeSimulation();
-    return d !== null && data.onglets.includes(d) ? d : null;
+    const d = peutConsommer();
+    if (d === null || !estIdExperience(d) || !data.onglets.includes(d)) return null;
+    consommerDemandeSimulation();
+    return d;
   });
   const [actif, setActif] = useState<IdExperience>(demandee ?? data.onglet);
   const [ouvert, setOuvert] = useState(false);
@@ -117,7 +119,7 @@ export default function LaboArith({ data }: { data: LaboArithData }) {
   useEffect(
     () =>
       ecouterDemandesSimulation((id) => {
-        if (data.onglets.includes(id)) {
+        if (estIdExperience(id) && data.onglets.includes(id)) {
           consommerDemandeSimulation();
           setActif(id);
           setOuvert(false);

@@ -60,6 +60,10 @@ export interface CourbeDef {
 
 function etiquettePi(k: number, d: number): string {
   if (k === 0) return "0";
+  const g = (x: number, y: number): number => (y === 0 ? Math.abs(x) : g(y, x % y));
+  const q = g(k, d);
+  k /= q;
+  d /= q;
   const signe = k < 0 ? "−" : "";
   const a = Math.abs(k);
   const num = a === 1 ? "π" : `${a}π`;
