@@ -36,6 +36,10 @@ describe("familles", () => {
     expect(g?.map((x) => x.titre)).toEqual(["Ensembles et nombres premiers", "Applications de la factorisation", "Raisonnements et approfondissements", "Autres termes"]);
     expect(g?.[1].termes.map((x) => x.slug)).toEqual(["carre-parfait", "pgcd"]);
   });
+  it("regroupe par famille pour la leçon 23 (applications de la forme trigonométrique)", () => {
+    const g = grouperParFamille(23, [t("formule-moivre", "Formule de Moivre"), t("forme-algebrique", "Forme algébrique"), t("polynome-tchebychev", "Polynôme de Tchebychev"), t("racine-n-ieme", "Racine n-ième"), t("inconnu", "Inconnu")]);
+    expect(g?.map((x) => x.titre)).toEqual(["A. Nombres complexes et représentations", "B. Puissances et formule de Moivre", "F. Racines complexes", "Approfondissements facultatifs", "Autres termes"]);
+  });
   it("renvoie null pour une leçon sans familles", () => {
     expect(grouperParFamille(999, TERMES)).toBeNull();
   });

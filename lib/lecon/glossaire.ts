@@ -12,6 +12,16 @@ export interface FamilleGlossaire {
 }
 
 export const FAMILLES_PAR_LECON: Record<number, readonly FamilleGlossaire[]> = {
+  23: [
+    { titre: "A. Nombres complexes et représentations", slugs: ["nombre-complexe", "unite-imaginaire", "forme-algebrique", "forme-trigonometrique", "forme-exponentielle", "module-complexe", "argument-complexe", "argument-principal", "conjugue-complexe", "cercle-unite", "plan-complexe"] },
+    { titre: "B. Puissances et formule de Moivre", slugs: ["puissance", "exposant-entier-negatif", "inverse-complexe", "puissances-de-i", "formule-moivre", "module-puissance", "argument-puissance"] },
+    { titre: "C. Euler et exponentielles complexes", slugs: ["exponentielle-imaginaire", "relation-euler", "formule-euler", "identite-euler", "periodicite-exponentielle-imaginaire", "exponentielles-arguments-opposes"] },
+    { titre: "D. Trigonométrie et linéarisation", slugs: ["radian", "angle-oriente", "periodicite-trigonometrique", "identite-trigonometrique", "angle-multiple", "polynome-trigonometrique", "degre-trigonometrique", "linearisation", "lineariser", "fonction-paire", "fonction-impaire"] },
+    { titre: "E. Outils algébriques", slugs: ["binome-newton", "coefficient-binomial", "triangle-pascal", "raisonnement-par-recurrence"] },
+    { titre: "F. Racines complexes", slugs: ["racine-n-ieme-reelle-positive", "racine-n-ieme", "racine-carree-complexe", "racine-cubique-complexe", "racine-n-ieme-unite", "ensemble-racines", "racine-primitive-unite", "somme-racines-n-iemes"] },
+    { titre: "G. Interprétation géométrique", slugs: ["angle-au-centre", "ecart-angulaire", "polygone-regulier", "cercle-circonscrit", "isobarycentre"] },
+    { titre: "Approfondissements facultatifs", slugs: ["polynome-tchebychev", "harmonique", "signal-periodique", "decomposition-harmonique"] },
+  ],
   22: [
     { titre: "Ensembles et nombres premiers", slugs: ["entiers-naturels", "entiers-relatifs", "valeur-absolue", "unite-dans-z", "nombre-premier", "element-premier-dans-z", "nombre-compose", "nombre-pair", "nombre-impair", "nombres-premiers-entre-eux"] },
     { titre: "Divisibilité et primalité", slugs: ["divisibilite", "diviseur", "diviseur-premier", "diviseur-non-trivial", "multiple", "critere-de-divisibilite", "test-de-primalite", "critere-racine-carree", "crible-eratosthene", "lemme-euclide", "theoreme-gauss", "theoreme-bezout"] },
