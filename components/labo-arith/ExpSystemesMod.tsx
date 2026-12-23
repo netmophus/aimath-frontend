@@ -147,7 +147,7 @@ export default function ExpSystemesMod({ exemple }: { exemple?: string }) {
   const guides: GuideDef[] = [
     {
       id: "cramer",
-      titre: "Une solution unique par Cramer",
+      titre: "Une solution unique (Δ inversible)",
       consigne: <>Règle le système 2x + y ≡ 3, x + 2y ≡ 1 (mod 5) puis avance jusqu&apos;à la dernière étape.</>,
       essayer: () => appliquer(5, [2, 1, 3, 1, 2, 1], "s1"),
       question: <>Quel est le déterminant Δ ? Où se trouve la solution dans la grille ?</>,
@@ -239,7 +239,7 @@ export default function ExpSystemesMod({ exemple }: { exemple?: string }) {
                 </div>
               )}
             </Resultats>
-            <ZoneEtapes etapes={etapes.map((x) => ({ tex: x.tex, texte: x.explication }))} courante={courante} onChoisir={aller} titre={A.cramer ? (methode === "cramer" ? "Résolution par Cramer modulaire" : "Résolution par élimination") : "Étude du cas Δ non inversible"} />
+            <ZoneEtapes etapes={etapes.map((x) => ({ tex: x.tex, texte: x.explication }))} courante={courante} onChoisir={aller} titre={A.cramer ? (methode === "cramer" ? "Résolution par les formules avec Δ" : "Résolution par élimination") : "Étude du cas Δ non inversible"} />
             <Zone titre="Dans ℝ² et dans ℤ/pℤ" ton="explication">
               <p className="m-0 text-sm leading-relaxed text-fh-ardoise">
                 Dans ℝ², deux droites sont sécantes (un point), parallèles (aucun point) ou confondues (une infinité de points). Ici, chaque équation ne dessine que {s.p} points isolés de la grille, et les trois cas deviennent :{" "}
@@ -276,7 +276,7 @@ export default function ExpSystemesMod({ exemple }: { exemple?: string }) {
             }}
             className={`min-h-11 rounded-xl border px-3 text-sm font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-fh-bleu-vif ${methode === m ? "border-fh-bleu-vif bg-fh-bleu-vif text-white" : "border-sky-200 bg-sky-50 text-fh-bleu-vif hover:bg-sky-100"}`}
           >
-            {m === "cramer" ? "Cramer modulaire" : "Élimination"}
+            {m === "cramer" ? "Formules avec Δ" : "Élimination"}
           </button>
         ))}
       </div>
