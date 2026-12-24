@@ -40,7 +40,7 @@ export const RUBRIQUES: readonly ConfigRubrique[] = [
     insertions: [
       "avecInsertionTerme", "avecInsertionCourbe", "avecInsertionVariations", "avecInsertionHorloge", "avecInsertionCongruence", "avecInsertionLaboPgcd", "avecInsertionLaboPremiers",
       "avecInsertionLaboComplexes", "avecInsertionLaboSimilitudes", "avecInsertionLaboRecurrence", "avecInsertionLaboConvergence", "avecInsertionLaboLogarithme", "avecInsertionLaboMoivre",
-      "avecInsertionLaboEquations", "avecInsertionLaboCinematique", "avecInsertionLaboPesanteur", "avecInsertionLaboSolutionsAqueuses", "avecInsertionLaboGenetique", "avecInsertionBinaire",
+      "avecInsertionLaboEquations", "avecInsertionLaboResolution", "avecInsertionLaboCinematique", "avecInsertionLaboPesanteur", "avecInsertionLaboSolutionsAqueuses", "avecInsertionLaboGenetique", "avecInsertionBinaire",
       "avecInsertionCercleTrigo", "avecInsertionRacines", "avecInsertionMouvement", "avecInsertionCirculaire", "avecInsertionPlanIncline",
     ],
   },

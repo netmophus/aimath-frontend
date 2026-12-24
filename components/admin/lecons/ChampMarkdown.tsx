@@ -12,6 +12,7 @@ import { SQUELETTE_LABO_CONVERGENCE, contientLaboConvergence } from "@/lib/laboC
 import { SQUELETTE_LABO_LOGARITHME, contientLaboLogarithme } from "@/lib/laboLogarithme";
 import { SQUELETTE_LABO_MOIVRE, contientLaboMoivre } from "@/lib/laboMoivre";
 import { SQUELETTE_LABO_EQUATIONS, contientLaboEquations } from "@/lib/laboEquations";
+import { SQUELETTE_LABO_RESOLUTION, contientLaboResolution } from "@/lib/laboResolution";
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
 import { SQUELETTE_LABO_PESANTEUR, contientLaboPesanteur } from "@/lib/laboPesanteur";
 import { SQUELETTE_LABO_SOLUTIONS_AQUEUSES, contientLaboSolutionsAqueuses } from "@/lib/laboSolutionsAqueuses";
@@ -66,6 +67,8 @@ interface ChampMarkdownProps {
   avecInsertionLaboMoivre?: boolean;
   /** Affiche "+ Insérer le labo Équations complexes" : insère un bloc ```labo-equations-complexes (voir docs/syntaxe-labo-equations-complexes.md). */
   avecInsertionLaboEquations?: boolean;
+  /** Affiche "+ Insérer le labo Résoudre dans ℂ" : insère un bloc ```labo-resolution-complexes (voir docs/syntaxe-labo-resolution-complexes.md). */
+  avecInsertionLaboResolution?: boolean;
   /** Affiche "+ Insérer le labo Cinématique" (rubrique « Simuler pour comprendre »). */
   avecInsertionLaboCinematique?: boolean;
   /** Affiche "+ Insérer le labo Pesanteur" (rubrique « Simuler pour comprendre », leçon « Mouvement dans le champ de pesanteur terrestre »). */
@@ -264,6 +267,7 @@ export default function ChampMarkdown({
   avecInsertionLaboLogarithme = false,
   avecInsertionLaboMoivre = false,
   avecInsertionLaboEquations = false,
+  avecInsertionLaboResolution = false,
   avecInsertionLaboCinematique = false,
   avecInsertionLaboPesanteur = false,
   avecInsertionLaboSolutionsAqueuses = false,
@@ -321,6 +325,7 @@ export default function ChampMarkdown({
         avecInsertionLaboLogarithme ||
         avecInsertionLaboMoivre ||
         avecInsertionLaboEquations ||
+        avecInsertionLaboResolution ||
         avecInsertionLaboCinematique ||
         avecInsertionLaboPesanteur ||
         avecInsertionLaboSolutionsAqueuses ||
@@ -512,6 +517,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Équations complexes
+              </button>
+            )}
+            {avecInsertionLaboResolution && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboResolution(valeur)) {
+                    setMessageToast("Le laboratoire Résoudre dans ℂ est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_RESOLUTION, "Laboratoire Résoudre dans ℂ inséré — choisis l'expérience affichée à l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif Résoudre dans ℂ (16 expériences, 4 modes)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Résoudre dans ℂ
               </button>
             )}
             {avecInsertionLaboCinematique && (

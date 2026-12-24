@@ -1,7 +1,5 @@
 import type { ComponentType } from "react";
 
-import type { IdLab } from "@/lib/moivre12/registre";
-
 /** Message d'un contrôle : `message` est du texte avec formules entre « $ ». */
 export interface Verdict {
   ok: boolean;
@@ -58,8 +56,16 @@ export interface PropsVue<P> {
   etape: number | null;
 }
 
+/** Mode « Découvrir » du laboratoire de la leçon 25 : notion, situation de départ, propriétés à observer, conclusion. */
+export interface Decouvrir {
+  notion: string;
+  situation: string;
+  observer: string[];
+  conclusion: string;
+}
+
 export interface ExperienceSpec<P> {
-  id: IdLab;
+  id: string;
   objectif: string;
   defaut: P;
   /** Exemples d'ouverture (aussi utilisés par « Simuler cette notion », paramètre « exemple »). */
@@ -71,4 +77,6 @@ export interface ExperienceSpec<P> {
   etapes: (p: P) => Etape[];
   guidees: Array<Guidee<P>>;
   defis: DefiGen[];
+  /** Facultatif : présentation du mode « Découvrir » (laboratoire de la leçon 25). */
+  decouvrir?: Decouvrir;
 }
