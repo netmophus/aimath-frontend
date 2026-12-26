@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" font-family="Segoe UI, Arial, sans-serif">
+  <title>Cinq domaines où l'on mesure le pH</title>
+  <desc>Schéma de synthèse : le pH est mesuré en cinq domaines, l'eau, l'agriculture, la santé et la pharmacie, l'agroalimentaire, l'industrie et les laboratoires. Un encadré rappelle que le pH n'est qu'un indicateur parmi d'autres.</desc>
+  <rect x="4" y="4" width="592" height="632" rx="22" fill="#ffffff" stroke="#1f4e79" stroke-width="3"/>
+  <rect x="30" y="24" width="540" height="62" rx="16" fill="#1f4e79"/>
+  <text x="300" y="64" text-anchor="middle" font-size="26" font-weight="700" fill="#ffffff">Où mesure-t-on le pH ?</text>
+
+  <rect x="30" y="104" width="540" height="82" rx="14" fill="#e3f1fb" stroke="#1f4e79" stroke-width="2"/>
+  <text x="50" y="140" font-size="24" font-weight="700" fill="#10304d">A. Eau potable et environnement</text>
+  <text x="50" y="170" font-size="22" fill="#10304d">forages, puits, eaux du fleuve</text>
+
+  <rect x="30" y="200" width="540" height="82" rx="14" fill="#e6f4e4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="50" y="236" font-size="24" font-weight="700" fill="#1b4d1e">B. Agriculture</text>
+  <text x="50" y="266" font-size="22" fill="#1b4d1e">eau d'irrigation, sol, maraîchage</text>
+
+  <rect x="30" y="296" width="540" height="82" rx="14" fill="#fdeaea" stroke="#b3261e" stroke-width="2"/>
+  <text x="50" y="332" font-size="24" font-weight="700" fill="#7a1a15">C. Santé et pharmacie</text>
+  <text x="50" y="362" font-size="22" fill="#7a1a15">préparations aqueuses, analyses</text>
+
+  <rect x="30" y="392" width="540" height="82" rx="14" fill="#fff3d6" stroke="#b26a00" stroke-width="2"/>
+  <text x="50" y="428" font-size="24" font-weight="700" fill="#6b4000">D. Agroalimentaire</text>
+  <text x="50" y="458" font-size="22" fill="#6b4000">acidité, boissons, préparations</text>
+
+  <rect x="30" y="488" width="540" height="82" rx="14" fill="#efe7f7" stroke="#6a3d9a" stroke-width="2"/>
+  <text x="50" y="524" font-size="24" font-weight="700" fill="#3f2260">E. Industrie et laboratoires</text>
+  <text x="50" y="554" font-size="22" fill="#3f2260">solutions, procédés, contrôles</text>
+
+  <rect x="30" y="582" width="540" height="42" rx="12" fill="#f2f2f2" stroke="#555555" stroke-width="2"/>
+  <text x="300" y="611" text-anchor="middle" font-size="22" font-weight="700" fill="#222222">Un indicateur parmi d'autres</text>
+</svg>

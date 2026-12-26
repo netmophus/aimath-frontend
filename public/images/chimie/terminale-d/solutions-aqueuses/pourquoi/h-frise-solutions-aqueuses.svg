@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 880" width="600" height="880" font-family="Segoe UI, Arial, sans-serif">
+<title>Frise chronologique : des ions au pH-mètre</title>
+<desc>Frise verticale de sept repères historiques sur les solutions aqueuses et le pH : Faraday (1833-1834), thèse d'Arrhenius (1884), prix Nobel d'Arrhenius (1903), Cremer (1906), Sørensen et Haber-Klemensiewicz (1909), pH-mètre de Beckman (1934-1935). Les durées ne sont pas à l'échelle.</desc>
+<rect x="3" y="3" width="594" height="874" rx="18" fill="#fff" stroke="#1a6fb0" stroke-width="3"/>
+<text x="300" y="48" text-anchor="middle" font-size="28" font-weight="700" fill="#12395c">Des ions au pH-mètre</text>
+<text x="300" y="82" text-anchor="middle" font-size="22" fill="#444">Frise pas à l'échelle</text>
+<line x1="60" y1="115" x2="60" y2="800" stroke="#1a6fb0" stroke-width="5"/>
+<circle cx="60" cy="122" r="11" fill="#1a6fb0" stroke="#fff" stroke-width="3"/>
+<text x="90" y="130" font-size="26" font-weight="700" fill="#12395c">1833–1834 · Faraday</text>
+<text x="90" y="158" font-size="22" fill="#222">Lois de l&#x27;électrolyse. Mots électrode,</text>
+<text x="90" y="186" font-size="22" fill="#222">anode, cathode, ion (avec W. Whewell).</text>
+<circle cx="60" cy="224" r="11" fill="#1a6fb0" stroke="#fff" stroke-width="3"/>
+<text x="90" y="232" font-size="26" font-weight="700" fill="#12395c">1884 · Arrhenius</text>
+<text x="90" y="260" font-size="22" fill="#222">Thèse sur la conductibilité des</text>
+<text x="90" y="288" font-size="22" fill="#222">solutions : des ions existent dans</text>
+<text x="90" y="316" font-size="22" fill="#222">la solution.</text>
+<circle cx="60" cy="354" r="11" fill="#1a6fb0" stroke="#fff" stroke-width="3"/>
+<text x="90" y="362" font-size="26" font-weight="700" fill="#12395c">1903 · Arrhenius</text>
+<text x="90" y="390" font-size="22" fill="#222">Prix Nobel de chimie pour sa théorie</text>
+<text x="90" y="418" font-size="22" fill="#222">de la dissociation électrolytique.</text>
+<circle cx="60" cy="456" r="11" fill="#1a6fb0" stroke="#fff" stroke-width="3"/>
+<text x="90" y="464" font-size="26" font-weight="700" fill="#12395c">1906 · Cremer</text>
+<text x="90" y="492" font-size="22" fill="#222">Une membrane de verre produit une</text>
+<text x="90" y="520" font-size="22" fill="#222">tension liée à la concentration en</text>
+<text x="90" y="548" font-size="22" fill="#222">ions hydrogène.</text>
+<circle cx="60" cy="586" r="11" fill="#1a6fb0" stroke="#fff" stroke-width="3"/>
+<text x="90" y="594" font-size="26" font-weight="700" fill="#12395c">1909 · Sørensen</text>
+<text x="90" y="622" font-size="22" fill="#222">Introduction du pH, au laboratoire</text>
+<text x="90" y="650" font-size="22" fill="#222">Carlsberg (Copenhague).</text>
+<circle cx="60" cy="688" r="11" fill="#1a6fb0" stroke="#fff" stroke-width="3"/>
+<text x="90" y="696" font-size="26" font-weight="700" fill="#12395c">1909 · Haber et Klemensiewicz</text>
+<text x="90" y="724" font-size="22" fill="#222">Étude de l&#x27;électrode de verre</text>
+<text x="90" y="752" font-size="22" fill="#222">(présentée le 28 janvier 1909).</text>
+<circle cx="60" cy="790" r="11" fill="#1a6fb0" stroke="#fff" stroke-width="3"/>
+<text x="90" y="798" font-size="26" font-weight="700" fill="#12395c">1934–1935 · Beckman</text>
+<text x="90" y="826" font-size="22" fill="#222">Premier pH-mètre électronique</text>
+<text x="90" y="854" font-size="22" fill="#222">commercial.</text>
+</svg>
