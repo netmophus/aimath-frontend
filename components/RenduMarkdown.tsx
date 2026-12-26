@@ -36,6 +36,7 @@ import { remarkLaboLogarithme } from "@/lib/remarkLaboLogarithme";
 import { remarkLaboMoivre } from "@/lib/remarkLaboMoivre";
 import { remarkLaboEquations } from "@/lib/remarkLaboEquations";
 import { remarkLaboResolution } from "@/lib/remarkLaboResolution";
+import { remarkLaboBarycentre } from "@/lib/remarkLaboBarycentre";
 import { remarkLaboCinematique } from "@/lib/remarkLaboCinematique";
 import { remarkLaboDynamique } from "@/lib/remarkLaboDynamique";
 import { remarkLaboPesanteur } from "@/lib/remarkLaboPesanteur";
@@ -78,6 +79,7 @@ import LaboLogarithmeBloc from "@/components/labo-logarithme/LaboLogarithmeBloc"
 import LaboMoivreBloc from "@/components/labo-moivre/LaboMoivreBloc";
 import LaboEquationsBloc from "@/components/labo-equations/LaboEquationsBloc";
 import LaboResolutionBloc from "@/components/labo-resolution/LaboResolutionBloc";
+import LaboBarycentreBloc from "@/components/labo-barycentre/LaboBarycentreBloc";
 import LaboCinematiqueBloc from "@/components/labo-cinematique/LaboCinematiqueBloc";
 import LaboDynamiqueBloc from "@/components/labo-dynamique/LaboDynamiqueBloc";
 import LaboPesanteurBloc from "@/components/labo-pesanteur/LaboPesanteurBloc";
@@ -149,6 +151,7 @@ interface PropsFigureCourbe {
   "data-labomoivre-source"?: string;
   "data-laboequations-source"?: string;
   "data-laboresolution-source"?: string;
+  "data-labobarycentre-source"?: string;
   "data-labocinematique-source"?: string;
   "data-labopesanteur-source"?: string;
   "data-laboosc-source"?: string;
@@ -186,7 +189,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboArith, remarkSimulerNotion, remarkCorrection, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboResolution, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboArith, remarkSimulerNotion, remarkCorrection, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboResolution, remarkLaboBarycentre, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
@@ -217,6 +220,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
               "data-labomoivre-source": sourceLaboMoivre,
               "data-laboequations-source": sourceLaboEquations,
               "data-laboresolution-source": sourceLaboResolution,
+              "data-labobarycentre-source": sourceLaboBarycentre,
               "data-labocinematique-source": sourceLaboCinematique,
               "data-labopesanteur-source": sourceLaboPesanteur,
               "data-laboosc-source": sourceLaboOsc,
@@ -267,6 +271,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
             if (sourceLaboMoivre !== undefined) return <LaboMoivreBloc source={sourceLaboMoivre} />;
             if (sourceLaboEquations !== undefined) return <LaboEquationsBloc source={sourceLaboEquations} />;
             if (sourceLaboResolution !== undefined) return <LaboResolutionBloc source={sourceLaboResolution} />;
+            if (sourceLaboBarycentre !== undefined) return <LaboBarycentreBloc source={sourceLaboBarycentre} />;
             if (sourceLaboCinematique !== undefined) return <LaboCinematiqueBloc source={sourceLaboCinematique} />;
             if (sourceLaboDynamique !== undefined) return <LaboDynamiqueBloc langage={langLaboDynamique ?? ""} source={sourceLaboDynamique} />;
             if (sourceLaboPesanteur !== undefined) return <LaboPesanteurBloc source={sourceLaboPesanteur} />;

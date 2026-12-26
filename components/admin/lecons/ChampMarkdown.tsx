@@ -13,6 +13,7 @@ import { SQUELETTE_LABO_LOGARITHME, contientLaboLogarithme } from "@/lib/laboLog
 import { SQUELETTE_LABO_MOIVRE, contientLaboMoivre } from "@/lib/laboMoivre";
 import { SQUELETTE_LABO_EQUATIONS, contientLaboEquations } from "@/lib/laboEquations";
 import { SQUELETTE_LABO_RESOLUTION, contientLaboResolution } from "@/lib/laboResolution";
+import { SQUELETTE_LABO_BARYCENTRE, contientLaboBarycentre } from "@/lib/laboBarycentre";
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
 import { SQUELETTE_LABO_PESANTEUR, contientLaboPesanteur } from "@/lib/laboPesanteur";
 import { SQUELETTE_LABO_SOLUTIONS_AQUEUSES, contientLaboSolutionsAqueuses } from "@/lib/laboSolutionsAqueuses";
@@ -69,6 +70,8 @@ interface ChampMarkdownProps {
   avecInsertionLaboEquations?: boolean;
   /** Affiche "+ Insérer le labo Résoudre dans ℂ" : insère un bloc ```labo-resolution-complexes (voir docs/syntaxe-labo-resolution-complexes.md). */
   avecInsertionLaboResolution?: boolean;
+  /** Affiche "+ Insérer le labo Barycentre de n points" : insère un bloc ```labo-barycentre (leçon 29). */
+  avecInsertionLaboBarycentre?: boolean;
   /** Affiche "+ Insérer le labo Cinématique" (rubrique « Simuler pour comprendre »). */
   avecInsertionLaboCinematique?: boolean;
   /** Affiche "+ Insérer le labo Pesanteur" (rubrique « Simuler pour comprendre », leçon « Mouvement dans le champ de pesanteur terrestre »). */
@@ -268,6 +271,7 @@ export default function ChampMarkdown({
   avecInsertionLaboMoivre = false,
   avecInsertionLaboEquations = false,
   avecInsertionLaboResolution = false,
+  avecInsertionLaboBarycentre = false,
   avecInsertionLaboCinematique = false,
   avecInsertionLaboPesanteur = false,
   avecInsertionLaboSolutionsAqueuses = false,
@@ -326,6 +330,7 @@ export default function ChampMarkdown({
         avecInsertionLaboMoivre ||
         avecInsertionLaboEquations ||
         avecInsertionLaboResolution ||
+        avecInsertionLaboBarycentre ||
         avecInsertionLaboCinematique ||
         avecInsertionLaboPesanteur ||
         avecInsertionLaboSolutionsAqueuses ||
@@ -533,6 +538,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Résoudre dans ℂ
+              </button>
+            )}
+            {avecInsertionLaboBarycentre && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboBarycentre(valeur)) {
+                    setMessageToast("Le laboratoire Barycentre de n points est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_BARYCENTRE, "Laboratoire Barycentre de n points inséré — choisis l'expérience affichée à l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif Barycentre de n points (18 expériences, 4 modes)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Barycentre de n points
               </button>
             )}
             {avecInsertionLaboCinematique && (
