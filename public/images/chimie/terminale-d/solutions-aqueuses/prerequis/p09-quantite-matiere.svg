@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" width="600" height="650" role="img" aria-labelledby="t d">
+<title id="t">Chaîne masse, quantité de matière, nombre d'entités</title>
+<desc id="d">Schéma en trois étapes : une masse m de 5,85 g de NaCl est divisée par la masse molaire M de 58,5 g par mole pour donner la quantité de matière n de 0,100 mol ; n est multipliée par la constante d'Avogadro de 6,02×10²³ par mole pour donner le nombre d'unités formulaires N de 6,02×10²².</desc>
+<defs><marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#455A64"/></marker></defs>
+<rect x="3" y="3" width="594" height="644" rx="18" fill="#FFFFFF" stroke="#455A64" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="300" y="46" font-size="26" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>De la masse au nombre d'entités</tspan></text>
+<text x="300" y="80" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>Exemple : 5,85 g de chlorure de sodium NaCl</tspan></text>
+<rect x="50" y="104" width="500" height="84" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2.5"/>
+<text x="300" y="134" font-size="24" font-weight="700" text-anchor="middle" fill="#1565C0"><tspan>Masse m</tspan></text>
+<text x="300" y="170" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>m = 5,85 g de NaCl</tspan></text>
+<line x1="110" y1="192" x2="110" y2="262" stroke="#1565C0" stroke-width="4" marker-end="url(#arr)" />
+<text x="136" y="218" font-size="22" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>÷ M   (n = m / M)</tspan></text>
+<text x="136" y="250" font-size="22" text-anchor="start" fill="#1F2933"><tspan>M(NaCl) = 58,5 g·mol</tspan><tspan font-size="20" dy="-9">−1</tspan></text>
+<rect x="50" y="270" width="500" height="84" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.5"/>
+<text x="300" y="300" font-size="24" font-weight="700" text-anchor="middle" fill="#2E7D32"><tspan>Quantité de matière n</tspan></text>
+<text x="300" y="336" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>n = 5,85 / 58,5 = 0,100 mol</tspan></text>
+<line x1="110" y1="358" x2="110" y2="428" stroke="#2E7D32" stroke-width="4" marker-end="url(#arr)" />
+<text x="136" y="384" font-size="22" font-weight="700" text-anchor="start" fill="#2E7D32"><tspan>× N</tspan><tspan font-size="20" dy="6">A</tspan><tspan dy="-6">   (N = n × N</tspan><tspan font-size="20" dy="6">A</tspan><tspan dy="-6">)</tspan></text>
+<text x="136" y="416" font-size="22" text-anchor="start" fill="#1F2933"><tspan>N</tspan><tspan font-size="20" dy="6">A</tspan><tspan dy="-6"> = 6,02×10</tspan><tspan font-size="20" dy="-9">23</tspan><tspan dy="9"> mol</tspan><tspan font-size="20" dy="-9">−1</tspan></text>
+<rect x="50" y="436" width="500" height="124" rx="12" fill="#FFF3E0" stroke="#E65100" stroke-width="2.5"/>
+<text x="300" y="466" font-size="24" font-weight="700" text-anchor="middle" fill="#E65100"><tspan>Nombre d'entités N</tspan></text>
+<text x="300" y="502" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>N = 0,100 × 6,02×10</tspan><tspan font-size="20" dy="-9">23</tspan><tspan dy="9"> = 6,02×10</tspan><tspan font-size="20" dy="-9">22</tspan></text>
+<text x="300" y="536" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>unités formulaires NaCl (un nombre)</tspan></text>
+<text x="300" y="596" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>N est un nombre sans unité ;</tspan></text>
+<text x="300" y="624" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>N</tspan><tspan font-size="20" dy="6">A</tspan><tspan dy="-6"> s'exprime en mol</tspan><tspan font-size="20" dy="-9">−1</tspan><tspan dy="9">.</tspan></text>
+</g>
+</svg>

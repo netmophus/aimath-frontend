@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 666" width="600" height="666" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+<title id="t">Formation de l'anion chlorure Cl-</title>
+<desc id="d">Un atome de chlore (17 protons, 17 électrons, couches 2/8/7, charge 0) gagne un électron : il devient l'ion Cl- (17 protons, 18 électrons, couches 2/8/8, charge −1). L'électron gagné complète la couche externe. Le nombre de protons ne change pas. Schéma non à l'échelle.</desc>
+<rect x="4" y="4" width="592" height="658" rx="18" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="300" y="40" font-size="26" text-anchor="middle" font-weight="700" fill="#1f2937">Formation de l'ion chlorure</text>
+<text x="300" y="72" font-size="22" text-anchor="middle" fill="#1f2937">L'atome Cl gagne 1 électron</text>
+<circle class="electron" cx="60.0" cy="190.0" r="10" fill="#2f6fd6"/>
+<path d="M55.0 190.0H65.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="108" y="198" font-size="28" text-anchor="middle" font-weight="700" fill="#1f2937">+</text>
+<circle cx="225.0" cy="190.0" r="40" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="225.0" cy="190.0" r="64" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="225.0" cy="190.0" r="88" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle class="noyau" cx="225.0" cy="190.0" r="24" fill="#fde2e0" stroke="#d94841" stroke-width="2.5"/>
+<text x="225" y="198" font-size="22" text-anchor="middle" font-weight="700" fill="#991b1b">17+</text>
+<circle class="electron" cx="225.0" cy="150.0" r="6.5" fill="#2f6fd6"/>
+<path d="M221.8 150.0H228.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="225.0" cy="230.0" r="6.5" fill="#2f6fd6"/>
+<path d="M221.8 230.0H228.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="249.9" cy="131.1" r="6.5" fill="#2f6fd6"/>
+<path d="M246.7 131.1H253.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="284.3" cy="165.9" r="6.5" fill="#2f6fd6"/>
+<path d="M281.1 165.9H287.6" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="283.9" cy="214.9" r="6.5" fill="#2f6fd6"/>
+<path d="M280.7 214.9H287.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="249.1" cy="249.3" r="6.5" fill="#2f6fd6"/>
+<path d="M245.8 249.3H252.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="200.1" cy="248.9" r="6.5" fill="#2f6fd6"/>
+<path d="M196.8 248.9H203.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="165.7" cy="214.1" r="6.5" fill="#2f6fd6"/>
+<path d="M162.4 214.1H168.9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="166.1" cy="165.1" r="6.5" fill="#2f6fd6"/>
+<path d="M162.8 165.1H169.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="200.9" cy="130.7" r="6.5" fill="#2f6fd6"/>
+<path d="M197.7 130.7H204.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="288.1" cy="128.7" r="6.5" fill="#2f6fd6"/>
+<path d="M284.9 128.7H291.4" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="313.0" cy="191.3" r="6.5" fill="#2f6fd6"/>
+<path d="M309.7 191.3H316.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="286.3" cy="253.1" r="6.5" fill="#2f6fd6"/>
+<path d="M283.1 253.1H289.6" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="223.7" cy="278.0" r="6.5" fill="#2f6fd6"/>
+<path d="M220.5 278.0H227.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="161.9" cy="251.3" r="6.5" fill="#2f6fd6"/>
+<path d="M158.6 251.3H165.1" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="137.0" cy="188.7" r="6.5" fill="#2f6fd6"/>
+<path d="M133.8 188.7H140.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="163.7" cy="126.9" r="6.5" fill="#2f6fd6"/>
+<path d="M160.4 126.9H166.9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="libre" cx="226.3" cy="102.0" r="7" fill="#ffffff" stroke="#8a94a3" stroke-width="1.8" stroke-dasharray="3 3"/>
+<line x1="322" y1="190" x2="375.0" y2="190.0" stroke="#1f2937" stroke-width="3"/><polygon points="384.0,190.0 371.0,197.2 371.0,182.8" fill="#1f2937"/>
+<circle cx="485.0" cy="190.0" r="40" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="485.0" cy="190.0" r="64" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="485.0" cy="190.0" r="88" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle class="noyau" cx="485.0" cy="190.0" r="24" fill="#fde2e0" stroke="#d94841" stroke-width="2.5"/>
+<text x="485" y="198" font-size="22" text-anchor="middle" font-weight="700" fill="#991b1b">17+</text>
+<circle class="electron" cx="485.0" cy="150.0" r="6.5" fill="#2f6fd6"/>
+<path d="M481.8 150.0H488.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="485.0" cy="230.0" r="6.5" fill="#2f6fd6"/>
+<path d="M481.8 230.0H488.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="509.9" cy="131.1" r="6.5" fill="#2f6fd6"/>
+<path d="M506.7 131.1H513.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="544.3" cy="165.9" r="6.5" fill="#2f6fd6"/>
+<path d="M541.1 165.9H547.6" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="543.9" cy="214.9" r="6.5" fill="#2f6fd6"/>
+<path d="M540.7 214.9H547.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="509.1" cy="249.3" r="6.5" fill="#2f6fd6"/>
+<path d="M505.8 249.3H512.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="460.1" cy="248.9" r="6.5" fill="#2f6fd6"/>
+<path d="M456.8 248.9H463.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="425.7" cy="214.1" r="6.5" fill="#2f6fd6"/>
+<path d="M422.4 214.1H428.9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="426.1" cy="165.1" r="6.5" fill="#2f6fd6"/>
+<path d="M422.8 165.1H429.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="460.9" cy="130.7" r="6.5" fill="#2f6fd6"/>
+<path d="M457.7 130.7H464.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="548.1" cy="128.7" r="6.5" fill="#2f6fd6"/>
+<path d="M544.9 128.7H551.4" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="573.0" cy="191.3" r="6.5" fill="#2f6fd6"/>
+<path d="M569.7 191.3H576.2" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="546.3" cy="253.1" r="6.5" fill="#2f6fd6"/>
+<path d="M543.1 253.1H549.6" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="483.7" cy="278.0" r="6.5" fill="#2f6fd6"/>
+<path d="M480.5 278.0H487.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="421.9" cy="251.3" r="6.5" fill="#2f6fd6"/>
+<path d="M418.6 251.3H425.1" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="397.0" cy="188.7" r="6.5" fill="#2f6fd6"/>
+<path d="M393.8 188.7H400.3" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="423.7" cy="126.9" r="6.5" fill="#2f6fd6"/>
+<path d="M420.4 126.9H426.9" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="electron" cx="486.3" cy="102.0" r="7.5" fill="#1e40af" stroke="#111827" stroke-width="1.5"/>
+<path d="M482.5 102.0H490.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="68" y="312" font-size="26" text-anchor="middle" font-weight="700" fill="#1f2937">e<tspan font-size="23" dy="-8">−</tspan></text>
+<text x="68" y="344" font-size="22" text-anchor="middle" fill="#1f2937">électron</text>
+<text x="68" y="376" font-size="22" text-anchor="middle" fill="#1f2937">charge −1</text>
+<text x="225" y="312" font-size="26" text-anchor="middle" font-weight="700" fill="#1f2937">Cl</text>
+<text x="225" y="344" font-size="22" text-anchor="middle" fill="#1f2937">17 p ; 17 e<tspan font-size="20" dy="-8">−</tspan></text>
+<text x="225" y="376" font-size="22" text-anchor="middle" fill="#1f2937">couches 2/8/7</text>
+<text x="225" y="408" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">+17 − 17 = 0</text>
+<text x="485" y="312" font-size="26" text-anchor="middle" font-weight="700" fill="#1f2937">Cl<tspan font-size="23" dy="-8">−</tspan></text>
+<text x="485" y="344" font-size="22" text-anchor="middle" fill="#1f2937">17 p ; 18 e<tspan font-size="20" dy="-8">−</tspan></text>
+<text x="485" y="376" font-size="22" text-anchor="middle" fill="#1f2937">couches 2/8/8</text>
+<text x="485" y="408" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">+17 − 18 = −1</text>
+<line x1="30" y1="432" x2="570" y2="432" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="300" y="470" font-size="26" text-anchor="middle" font-weight="700" fill="#1f2937">Cl + e<tspan font-size="23" dy="-8">−</tspan><tspan dy="8"> → Cl</tspan><tspan font-size="23" dy="-8">−</tspan></text>
+<text x="300" y="508" font-size="22" text-anchor="middle" fill="#1f2937">Protons : 17 avant, 17 après</text>
+<text x="300" y="540" font-size="22" text-anchor="middle" fill="#1f2937">Charge : de 0 + (−1) à −1</text>
+<text x="300" y="574" font-size="22" text-anchor="middle" fill="#1f2937">Cercle en pointillés : place libre</text>
+<text x="300" y="606" font-size="22" text-anchor="middle" fill="#1f2937">Cercle à bord noir : électron gagné</text>
+<text x="300" y="640" font-size="22" text-anchor="middle" fill="#1f2937">Schéma non à l'échelle</text>
+</svg>

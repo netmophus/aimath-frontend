@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 796" width="600" height="796" role="img" aria-labelledby="t d">
+<title id="t">Même quantité de soluté dans deux volumes de solution</title>
+<desc id="d">Deux fioles jaugées contiennent chacune 0,10 mol de soluté. Dans la première, le volume de la solution finale est de 0,50 L et la concentration vaut 0,20 mol par litre. Dans la seconde, le volume est de 1,0 L et la concentration vaut 0,10 mol par litre. Le volume V est celui de la solution finale, jusqu'au trait de jauge.</desc>
+<defs><marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#455A64"/></marker></defs>
+<rect x="3" y="3" width="594" height="790" rx="18" fill="#FFFFFF" stroke="#455A64" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="300" y="46" font-size="26" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>Même quantité de soluté,</tspan></text>
+<text x="300" y="78" font-size="26" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>deux volumes de solution</tspan></text>
+<rect x="120" y="94" width="360" height="40" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.5"/>
+<text x="300" y="123" font-size="22" font-weight="700" text-anchor="middle" fill="#2E7D32"><tspan>n = 0,10 mol dans chaque fiole</tspan></text>
+<rect x="95.0" y="320" width="110" height="110" rx="26" fill="#BBDEFB"/><rect x="132" y="282" width="36" height="48" fill="#BBDEFB"/><path d="M132,260 L132,320 L121.0,320 Q95.0,320 95.0,346 L95.0,404 Q95.0,430 121.0,430 L179.0,430 Q205.0,430 205.0,404 L205.0,346 Q205.0,320 179.0,320 L168,320 L168,260" fill="none" stroke="#455A64" stroke-width="3.5" stroke-linejoin="round"/><line x1="124" y1="282" x2="176" y2="282" stroke="#C62828" stroke-width="4"/>
+<circle cx="118" cy="346" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="146" cy="346" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="174" cy="346" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="130" cy="370" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="158" cy="370" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="186" cy="370" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="118" cy="394" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="146" cy="394" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="174" cy="394" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="130" cy="418" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<text x="150" y="474" font-size="24" font-weight="700" text-anchor="middle" fill="#C62828"><tspan>V = 0,50 L</tspan></text>
+<text x="150" y="506" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>C = n / V</tspan></text>
+<text x="150" y="538" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>= 0,10 / 0,50</tspan></text>
+<text x="150" y="570" font-size="24" font-weight="700" text-anchor="middle" fill="#1565C0"><tspan>= 0,20 mol·L</tspan><tspan font-size="20" dy="-9">−1</tspan></text>
+<rect x="362.0" y="274" width="156" height="156" rx="26" fill="#BBDEFB"/><rect x="422" y="236" width="36" height="48" fill="#BBDEFB"/><path d="M422,214 L422,274 L388.0,274 Q362.0,274 362.0,300 L362.0,404 Q362.0,430 388.0,430 L492.0,430 Q518.0,430 518.0,404 L518.0,300 Q518.0,274 492.0,274 L458,274 L458,214" fill="none" stroke="#455A64" stroke-width="3.5" stroke-linejoin="round"/><line x1="414" y1="236" x2="466" y2="236" stroke="#C62828" stroke-width="4"/>
+<circle cx="396" cy="300" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="436" cy="300" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="476" cy="300" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="408" cy="334" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="448" cy="334" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="488" cy="334" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="396" cy="368" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="436" cy="368" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="476" cy="368" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<circle cx="408" cy="402" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<text x="440" y="474" font-size="24" font-weight="700" text-anchor="middle" fill="#C62828"><tspan>V = 1,0 L</tspan></text>
+<text x="440" y="506" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>C = n / V</tspan></text>
+<text x="440" y="538" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>= 0,10 / 1,0</tspan></text>
+<text x="440" y="570" font-size="24" font-weight="700" text-anchor="middle" fill="#1565C0"><tspan>= 0,10 mol·L</tspan><tspan font-size="20" dy="-9">−1</tspan></text>
+<text x="176" y="260" font-size="22" text-anchor="start" fill="#C62828"><tspan>trait de jauge</tspan></text>
+<text x="414" y="218" font-size="22" text-anchor="end" fill="#C62828"><tspan>trait de jauge</tspan></text>
+<circle cx="46" cy="624" r="8" fill="#1565C0" stroke="#0D47A1" stroke-width="2"/>
+<text x="64" y="631" font-size="22" text-anchor="start" fill="#1F2933"><tspan>= 0,010 mol de soluté (schéma)</tspan></text>
+<rect x="24" y="654" width="552" height="118" rx="12" fill="#FFF3E0" stroke="#E65100" stroke-width="2.5"/>
+<text x="300" y="686" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>V est le volume de la solution finale,</tspan></text>
+<text x="300" y="716" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>jusqu'au trait de jauge de la fiole,</tspan></text>
+<text x="300" y="746" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>pas le volume d'eau versé.</tspan></text>
+</g>
+</svg>

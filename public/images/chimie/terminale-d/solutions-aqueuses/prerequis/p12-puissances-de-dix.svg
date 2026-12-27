@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" role="img" aria-labelledby="t d">
+<title id="t">Axe des puissances de 10 de 10⁻¹⁴ à 10⁰</title>
+<desc id="d">Axe vertical gradué en exposants de 10⁻¹⁴ à 10⁰, avec trois exemples repérés par les lettres A, B et C : 10⁻³ × 10⁻⁴ = 10⁻⁷ (on additionne les exposants), 10⁻¹⁴ / 10⁻⁵ = 10⁻⁹ (on soustrait) et la racine carrée de 10⁻¹⁴ vaut 10⁻⁷ (on divise l'exposant par 2). Cercle vide : donnée ; cercle plein : résultat.</desc>
+<defs><marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#455A64"/></marker></defs>
+<rect x="3" y="3" width="594" height="634" rx="18" fill="#FFFFFF" stroke="#455A64" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+
+<text x="300" y="40" font-size="26" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>Axe des puissances de 10</tspan></text>
+<line x1="120" y1="78" x2="120" y2="598" stroke="#455A64" stroke-width="3" />
+<line x1="112" y1="100" x2="128" y2="100" stroke="#455A64" stroke-width="3" />
+<text x="104" y="108" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">0</tspan></text>
+<line x1="112" y1="134" x2="128" y2="134" stroke="#455A64" stroke-width="3" />
+<text x="104" y="142" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−1</tspan></text>
+<line x1="112" y1="168" x2="128" y2="168" stroke="#455A64" stroke-width="3" />
+<text x="104" y="176" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−2</tspan></text>
+<line x1="112" y1="202" x2="128" y2="202" stroke="#455A64" stroke-width="3" />
+<text x="104" y="210" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−3</tspan></text>
+<line x1="112" y1="236" x2="128" y2="236" stroke="#455A64" stroke-width="3" />
+<text x="104" y="244" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−4</tspan></text>
+<line x1="112" y1="270" x2="128" y2="270" stroke="#455A64" stroke-width="3" />
+<text x="104" y="278" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−5</tspan></text>
+<line x1="112" y1="304" x2="128" y2="304" stroke="#455A64" stroke-width="3" />
+<text x="104" y="312" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−6</tspan></text>
+<line x1="112" y1="338" x2="128" y2="338" stroke="#455A64" stroke-width="3" />
+<text x="104" y="346" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−7</tspan></text>
+<line x1="112" y1="372" x2="128" y2="372" stroke="#455A64" stroke-width="3" />
+<text x="104" y="380" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−8</tspan></text>
+<line x1="112" y1="406" x2="128" y2="406" stroke="#455A64" stroke-width="3" />
+<text x="104" y="414" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−9</tspan></text>
+<line x1="112" y1="440" x2="128" y2="440" stroke="#455A64" stroke-width="3" />
+<text x="104" y="448" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−10</tspan></text>
+<line x1="112" y1="474" x2="128" y2="474" stroke="#455A64" stroke-width="3" />
+<text x="104" y="482" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−11</tspan></text>
+<line x1="112" y1="508" x2="128" y2="508" stroke="#455A64" stroke-width="3" />
+<text x="104" y="516" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−12</tspan></text>
+<line x1="112" y1="542" x2="128" y2="542" stroke="#455A64" stroke-width="3" />
+<text x="104" y="550" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−13</tspan></text>
+<line x1="112" y1="576" x2="128" y2="576" stroke="#455A64" stroke-width="3" />
+<text x="104" y="584" font-size="22" text-anchor="end" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−14</tspan></text>
+<circle cx="154" cy="202" r="14" fill="#FFFFFF" stroke="#1565C0" stroke-width="3"/>
+<text x="154" y="210" font-size="22" font-weight="700" text-anchor="middle" fill="#1565C0"><tspan>A</tspan></text>
+<circle cx="154" cy="236" r="14" fill="#FFFFFF" stroke="#1565C0" stroke-width="3"/>
+<text x="154" y="244" font-size="22" font-weight="700" text-anchor="middle" fill="#1565C0"><tspan>A</tspan></text>
+<circle cx="154" cy="338" r="14" fill="#1565C0" stroke="#1565C0" stroke-width="3"/>
+<text x="154" y="346" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan>A</tspan></text>
+<circle cx="188" cy="576" r="14" fill="#FFFFFF" stroke="#2E7D32" stroke-width="3"/>
+<text x="188" y="584" font-size="22" font-weight="700" text-anchor="middle" fill="#2E7D32"><tspan>B</tspan></text>
+<circle cx="188" cy="270" r="14" fill="#FFFFFF" stroke="#2E7D32" stroke-width="3"/>
+<text x="188" y="278" font-size="22" font-weight="700" text-anchor="middle" fill="#2E7D32"><tspan>B</tspan></text>
+<circle cx="188" cy="406" r="14" fill="#2E7D32" stroke="#2E7D32" stroke-width="3"/>
+<text x="188" y="414" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan>B</tspan></text>
+<circle cx="222" cy="576" r="14" fill="#FFFFFF" stroke="#E65100" stroke-width="3"/>
+<text x="222" y="584" font-size="22" font-weight="700" text-anchor="middle" fill="#E65100"><tspan>C</tspan></text>
+<circle cx="222" cy="338" r="14" fill="#E65100" stroke="#E65100" stroke-width="3"/>
+<text x="222" y="346" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan>C</tspan></text>
+<rect x="252" y="110" width="336" height="118" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2.5"/>
+<circle cx="272" cy="138" r="14" fill="#1565C0"/>
+<text x="272" y="146" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan>A</tspan></text>
+<text x="296" y="146" font-size="22" font-weight="700" text-anchor="start" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−3</tspan><tspan dy="9"> × 10</tspan><tspan font-size="20" dy="-9">−4</tspan><tspan dy="9"> = 10</tspan><tspan font-size="20" dy="-9">−7</tspan></text>
+<text x="296" y="180" font-size="22" text-anchor="start" fill="#1F2933"><tspan>On additionne :</tspan></text>
+<text x="296" y="212" font-size="22" text-anchor="start" fill="#1F2933"><tspan>−3 + (−4) = −7</tspan></text>
+<rect x="252" y="240" width="336" height="118" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.5"/>
+<circle cx="272" cy="268" r="14" fill="#2E7D32"/>
+<text x="272" y="276" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan>B</tspan></text>
+<text x="296" y="276" font-size="22" font-weight="700" text-anchor="start" fill="#1F2933"><tspan>10</tspan><tspan font-size="20" dy="-9">−14</tspan><tspan dy="9"> / 10</tspan><tspan font-size="20" dy="-9">−5</tspan><tspan dy="9"> = 10</tspan><tspan font-size="20" dy="-9">−9</tspan></text>
+<text x="296" y="310" font-size="22" text-anchor="start" fill="#1F2933"><tspan>On soustrait :</tspan></text>
+<text x="296" y="342" font-size="22" text-anchor="start" fill="#1F2933"><tspan>−14 − (−5) = −9</tspan></text>
+<rect x="252" y="370" width="336" height="118" rx="12" fill="#FFF3E0" stroke="#E65100" stroke-width="2.5"/>
+<circle cx="272" cy="398" r="14" fill="#E65100"/>
+<text x="272" y="406" font-size="22" font-weight="700" text-anchor="middle" fill="#FFFFFF"><tspan>C</tspan></text>
+<text x="296" y="406" font-size="22" font-weight="700" text-anchor="start" fill="#1F2933"><tspan>√(10</tspan><tspan font-size="20" dy="-9">−14</tspan><tspan dy="9">) = 10</tspan><tspan font-size="20" dy="-9">−7</tspan></text>
+<text x="296" y="440" font-size="22" text-anchor="start" fill="#1F2933"><tspan>On divise par 2 :</tspan></text>
+<text x="296" y="472" font-size="22" text-anchor="start" fill="#1F2933"><tspan>−14 ÷ 2 = −7</tspan></text>
+<text x="437" y="535" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>Cercle vide : donnée.</tspan></text>
+<text x="437" y="565" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>Cercle plein : résultat.</tspan></text>
+
+</g>
+</svg>

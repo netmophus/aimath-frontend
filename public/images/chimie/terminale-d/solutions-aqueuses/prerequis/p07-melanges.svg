@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 644" width="600" height="644" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+<title id="t">Mélanges homogènes et hétérogènes</title>
+<desc id="d">Quatre béchers. Mélanges homogènes (une seule phase visible) : sel dans l'eau et sucre dans l'eau. Mélanges hétérogènes (deux phases visibles) : sable au fond de l'eau, et huile qui flotte sur l'eau.</desc>
+<rect x="4" y="4" width="592" height="636" rx="18" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="300" y="40" font-size="26" text-anchor="middle" font-weight="700" fill="#1f2937">Quatre mélanges avec l'eau</text>
+<text x="300" y="84" font-size="24" text-anchor="middle" font-weight="700" fill="#1f2937">Mélanges homogènes</text>
+<line x1="30" y1="98" x2="570" y2="98" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="300" y="376" font-size="24" text-anchor="middle" font-weight="700" fill="#1f2937">Mélanges hétérogènes</text>
+<line x1="30" y1="390" x2="570" y2="390" stroke="#cbd5e1" stroke-width="1.5"/>
+<path d="M80 154L80 246Q80 260 94 260L206 260Q220 260 220 246L220 154Z" fill="#cfe8fb"/>
+<path d="M74 130L80 130L80 246Q80 260 94 260L206 260Q220 260 220 246L220 130L226 130" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="150" y="212" font-size="22" text-anchor="middle" fill="#1f2937">eau salée</text>
+<path d="M380 154L380 246Q380 260 394 260L506 260Q520 260 520 246L520 154Z" fill="#cfe8fb"/>
+<path d="M374 130L380 130L380 246Q380 260 394 260L506 260Q520 260 520 246L520 130L526 130" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="450" y="212" font-size="22" text-anchor="middle" fill="#1f2937">eau sucrée</text>
+<text x="150" y="296" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Sel dans l'eau</text>
+<text x="150" y="326" font-size="22" text-anchor="middle" fill="#1f2937">1 seule phase visible</text>
+<text x="450" y="296" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Sucre dans l'eau</text>
+<text x="450" y="326" font-size="22" text-anchor="middle" fill="#1f2937">1 seule phase visible</text>
+<path d="M80 448L80 540Q80 554 94 554L206 554Q220 554 220 540L220 448Z" fill="#cfe8fb"/>
+<path d="M80 498L80 540Q80 554 94 554L206 554Q220 554 220 540L220 498Z" fill="#e2c48f"/>
+<circle cx="90.0" cy="543.0" r="3" fill="#a3752f"/>
+<circle cx="131.0" cy="506.0" r="3" fill="#a3752f"/>
+<circle cx="172.0" cy="543.0" r="3" fill="#a3752f"/>
+<circle cx="93.0" cy="506.0" r="3" fill="#a3752f"/>
+<circle cx="134.0" cy="543.0" r="3" fill="#a3752f"/>
+<circle cx="175.0" cy="506.0" r="3" fill="#a3752f"/>
+<circle cx="96.0" cy="543.0" r="3" fill="#a3752f"/>
+<circle cx="137.0" cy="506.0" r="3" fill="#a3752f"/>
+<circle cx="178.0" cy="543.0" r="3" fill="#a3752f"/>
+<circle cx="99.0" cy="506.0" r="3" fill="#a3752f"/>
+<circle cx="140.0" cy="543.0" r="3" fill="#a3752f"/>
+<circle cx="181.0" cy="506.0" r="3" fill="#a3752f"/>
+<circle cx="102.0" cy="543.0" r="3" fill="#a3752f"/>
+<circle cx="143.0" cy="506.0" r="3" fill="#a3752f"/>
+<path d="M74 424L80 424L80 540Q80 554 94 554L206 554Q220 554 220 540L220 424L226 424" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="150" y="478" font-size="22" text-anchor="middle" fill="#1f2937">eau</text>
+<text x="150" y="530" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">sable</text>
+<rect x="380" y="448" width="140" height="42" fill="#f6d860"/>
+<path d="M380 490L380 540Q380 554 394 554L506 554Q520 554 520 540L520 490Z" fill="#cfe8fb"/>
+<path d="M374 424L380 424L380 540Q380 554 394 554L506 554Q520 554 520 540L520 424L526 424" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="450" y="476" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">huile</text>
+<text x="450" y="526" font-size="22" text-anchor="middle" fill="#1f2937">eau</text>
+<text x="150" y="590" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Sable dans l'eau</text>
+<text x="150" y="620" font-size="22" text-anchor="middle" fill="#1f2937">2 phases visibles</text>
+<text x="450" y="590" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Huile et eau</text>
+<text x="450" y="620" font-size="22" text-anchor="middle" fill="#1f2937">2 phases visibles</text>
+</svg>

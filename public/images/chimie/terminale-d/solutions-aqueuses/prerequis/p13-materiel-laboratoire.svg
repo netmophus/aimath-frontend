@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1110" width="600" height="1110" role="img" aria-labelledby="t d">
+<title id="t">Matériel courant du laboratoire</title>
+<desc id="d">Dix matériels dessinés schématiquement avec leur rôle : bécher, éprouvette graduée, pipette jaugée, propipette, fiole jaugée (trait de jauge unique sur le col), balance (affichant une valeur), spatule, pissette, papier pH et pH-mètre.</desc>
+<defs><marker id="arr" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="#455A64"/></marker></defs>
+<rect x="3" y="3" width="594" height="1104" rx="18" fill="#FFFFFF" stroke="#455A64" stroke-width="3"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="300" y="44" font-size="26" font-weight="700" text-anchor="middle" fill="#1F2933"><tspan>Matériel courant du laboratoire</tspan></text>
+<text x="300" y="76" font-size="22" text-anchor="middle" fill="#1F2933"><tspan>Schémas simplifiés, pas à l'échelle</tspan></text>
+
+<g transform="translate(14,102)"><path d="M20,22 L20,76 Q20,84 28,84 L72,84 Q80,84 80,76 L80,22" fill="#E3F2FD" stroke="#37474F" stroke-width="2.5"/><path d="M21,48 L79,48 L79,76 Q79,83 72,83 L28,83 Q21,83 21,76 Z" fill="#90CAF9"/><path d="M12,16 L20,22 M20,22 L80,22 M80,22 L82,22" fill="none" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M14,18 L20,22" fill="none" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M66,34 L80,34 M72,50 L80,50 M66,64 L80,64" fill="none" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<text x="130" y="128" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>1. Bécher</tspan></text>
+<text x="130" y="156" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Contient et mélange un liquide ;</tspan></text>
+<text x="130" y="182" font-size="22" text-anchor="start" fill="#1F2933"><tspan>graduations peu précises.</tspan></text>
+<line x1="24" y1="196" x2="576" y2="196" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,202)"><rect x="38" y="42" width="24" height="38" fill="#90CAF9"/><path d="M38,8 L38,80 M62,8 L62,80 M34,8 L66,8" fill="none" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24,86 Q24,80 38,80 L62,80 Q76,80 76,86 Z" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><line x1="46" y1="14" x2="62" y2="14" stroke="#37474F" stroke-width="2"/><line x1="52" y1="22" x2="62" y2="22" stroke="#37474F" stroke-width="2"/><line x1="46" y1="30" x2="62" y2="30" stroke="#37474F" stroke-width="2"/><line x1="52" y1="38" x2="62" y2="38" stroke="#37474F" stroke-width="2"/><line x1="46" y1="46" x2="62" y2="46" stroke="#37474F" stroke-width="2"/><line x1="52" y1="54" x2="62" y2="54" stroke="#37474F" stroke-width="2"/><line x1="46" y1="62" x2="62" y2="62" stroke="#37474F" stroke-width="2"/><line x1="52" y1="70" x2="62" y2="70" stroke="#37474F" stroke-width="2"/></g>
+<text x="130" y="228" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>2. Éprouvette graduée</tspan></text>
+<text x="130" y="256" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Mesure un volume de liquide</tspan></text>
+<text x="130" y="282" font-size="22" text-anchor="start" fill="#1F2933"><tspan>(précision moyenne).</tspan></text>
+<line x1="24" y1="296" x2="576" y2="296" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,302)"><ellipse cx="50" cy="46" rx="15" ry="19" fill="#90CAF9" stroke="#37474F" stroke-width="2.5"/><rect x="46" y="4" width="8" height="24" fill="#FFFFFF" stroke="#37474F" stroke-width="2.5"/><rect x="46" y="64" width="8" height="18" fill="#90CAF9" stroke="#37474F" stroke-width="2.5"/><path d="M46,82 L54,82 L50,92 Z" fill="#90CAF9" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round"/><line x1="40" y1="14" x2="60" y2="14" stroke="#C62828" stroke-width="3.5"/></g>
+<text x="130" y="328" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>3. Pipette jaugée</tspan></text>
+<text x="130" y="356" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Prélève un volume précis de</tspan></text>
+<text x="130" y="382" font-size="22" text-anchor="start" fill="#1F2933"><tspan>solution (un seul trait de jauge).</tspan></text>
+<line x1="24" y1="396" x2="576" y2="396" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,402)"><rect x="40" y="6" width="20" height="14" rx="3" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><rect x="36" y="20" width="28" height="12" rx="3" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><ellipse cx="50" cy="58" rx="26" ry="24" fill="#FFCC80" stroke="#37474F" stroke-width="2.5"/><path d="M36,76 Q50,86 64,76" fill="none" stroke="#37474F" stroke-width="2"/><rect x="44" y="82" width="12" height="8" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/></g>
+<text x="130" y="428" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>4. Propipette</tspan></text>
+<text x="130" y="456" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Aspire le liquide dans la pipette</tspan></text>
+<text x="130" y="482" font-size="22" text-anchor="start" fill="#1F2933"><tspan>(jamais avec la bouche).</tspan></text>
+<line x1="24" y1="496" x2="576" y2="496" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,502)"><path d="M42,20 L42,40 C20,46 18,86 50,86 C82,86 80,46 58,40 L58,20 Z" fill="#E3F2FD" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round"/><path d="M42.5,26 L42.5,40 C20,46 18,86 50,86 C82,86 80,46 57.5,40 L57.5,26 Z" fill="#90CAF9"/><path d="M42,6 L42,40 C20,46 18,86 50,86 C82,86 80,46 58,40 L58,6" fill="none" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round"/><line x1="35" y1="26" x2="65" y2="26" stroke="#C62828" stroke-width="3.5"/></g>
+<text x="130" y="528" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>5. Fiole jaugée</tspan></text>
+<text x="130" y="556" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Prépare un volume exact de</tspan></text>
+<text x="130" y="582" font-size="22" text-anchor="start" fill="#1F2933"><tspan>solution (trait de jauge sur le col).</tspan></text>
+<line x1="24" y1="596" x2="576" y2="596" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,602)"><rect x="22" y="32" width="56" height="6" rx="2" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><rect x="46" y="38" width="8" height="8" fill="#CFD8DC" stroke="#37474F" stroke-width="2"/><rect x="3" y="46" width="94" height="42" rx="6" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><rect x="8" y="54" width="84" height="28" rx="3" fill="#E8F5E9" stroke="#37474F" stroke-width="2"/><text x="50" y="76" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2933">5,85 g</text></g>
+<text x="130" y="628" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>6. Balance</tspan></text>
+<text x="130" y="656" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Mesure la masse ; elle affiche</tspan></text>
+<text x="130" y="682" font-size="22" text-anchor="start" fill="#1F2933"><tspan>une valeur, par ex. 5,85 g.</tspan></text>
+<line x1="24" y1="696" x2="576" y2="696" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,702)"><line x1="12" y1="82" x2="60" y2="34" stroke="#37474F" stroke-width="5" stroke-linecap="round"/><ellipse cx="72" cy="22" rx="17" ry="8" transform="rotate(-45 72 22)" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><circle cx="30" cy="86" r="2.5" fill="#37474F"/><circle cx="40" cy="88" r="2.5" fill="#37474F"/><circle cx="21" cy="88" r="2.5" fill="#37474F"/></g>
+<text x="130" y="728" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>7. Spatule</tspan></text>
+<text x="130" y="756" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Prélève un solide en poudre</tspan></text>
+<text x="130" y="782" font-size="22" text-anchor="start" fill="#1F2933"><tspan>ou en cristaux.</tspan></text>
+<line x1="24" y1="796" x2="576" y2="796" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,802)"><rect x="26" y="34" width="44" height="52" rx="12" fill="#E3F2FD" stroke="#37474F" stroke-width="2.5"/><path d="M27,56 Q40,50 48,56 T69,56 L69,76 Q69,85 60,85 L36,85 Q27,85 27,76 Z" fill="#90CAF9"/><rect x="26" y="34" width="44" height="52" rx="12" fill="none" stroke="#37474F" stroke-width="2.5"/><rect x="40" y="22" width="16" height="12" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><path d="M48,22 L48,10 L76,10 L84,20" fill="none" stroke="#37474F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M82,28 Q84,34 80,38" fill="none" stroke="#1E88E5" stroke-width="3" stroke-linecap="round"/></g>
+<text x="130" y="828" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>8. Pissette</tspan></text>
+<text x="130" y="856" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Contient l'eau distillée pour</tspan></text>
+<text x="130" y="882" font-size="22" text-anchor="start" fill="#1F2933"><tspan>rincer ou compléter.</tspan></text>
+<line x1="24" y1="896" x2="576" y2="896" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,902)"><rect x="34" y="4" width="32" height="84" fill="#FFFFFF" stroke="#37474F" stroke-width="2.5"/><rect x="38" y="10" width="24" height="12" fill="#E53935" stroke="#37474F" stroke-width="1.5"/><rect x="38" y="25" width="24" height="12" fill="#FB8C00" stroke="#37474F" stroke-width="1.5"/><rect x="38" y="40" width="24" height="12" fill="#FDD835" stroke="#37474F" stroke-width="1.5"/><rect x="38" y="55" width="24" height="12" fill="#43A047" stroke="#37474F" stroke-width="1.5"/><rect x="38" y="70" width="24" height="12" fill="#1E88E5" stroke="#37474F" stroke-width="1.5"/><path d="M72,20 Q76,12 80,20 Q82,26 76,28 Q70,26 72,20 Z" fill="#90CAF9" stroke="#37474F" stroke-width="2"/></g>
+<text x="130" y="928" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>9. Papier pH</tspan></text>
+<text x="130" y="956" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Donne un pH approché : on compare</tspan></text>
+<text x="130" y="982" font-size="22" text-anchor="start" fill="#1F2933"><tspan>la couleur à l'échelle du boîtier.</tspan></text>
+<line x1="24" y1="996" x2="576" y2="996" stroke="#CFD8DC" stroke-width="2"/>
+<g transform="translate(14,1002)"><rect x="4" y="16" width="52" height="68" rx="7" fill="#CFD8DC" stroke="#37474F" stroke-width="2.5"/><rect x="10" y="22" width="40" height="28" rx="3" fill="#E8F5E9" stroke="#37474F" stroke-width="2"/><text x="30" y="45" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2933">7,0</text><circle cx="18" cy="66" r="6" fill="#FFFFFF" stroke="#37474F" stroke-width="2"/><circle cx="40" cy="66" r="6" fill="#FFFFFF" stroke="#37474F" stroke-width="2"/><path d="M56,30 C70,30 66,12 84,12" fill="none" stroke="#37474F" stroke-width="2.5"/><path d="M62,56 L62,88 L98,88 L98,56" fill="#E3F2FD" stroke="#37474F" stroke-width="2.5"/><path d="M63,64 L63,87 L97,87 L97,64 Z" fill="#90CAF9"/><rect x="81" y="10" width="7" height="68" rx="3" fill="#FFFFFF" stroke="#37474F" stroke-width="2.5"/><circle cx="84.5" cy="78" r="5" fill="#FFFFFF" stroke="#37474F" stroke-width="2.5"/></g>
+<text x="130" y="1028" font-size="24" font-weight="700" text-anchor="start" fill="#1565C0"><tspan>10. pH-mètre</tspan></text>
+<text x="130" y="1056" font-size="22" text-anchor="start" fill="#1F2933"><tspan>Mesure le pH avec une sonde</tspan></text>
+<text x="130" y="1082" font-size="22" text-anchor="start" fill="#1F2933"><tspan>plongée dans la solution.</tspan></text>
+</g>
+</svg>

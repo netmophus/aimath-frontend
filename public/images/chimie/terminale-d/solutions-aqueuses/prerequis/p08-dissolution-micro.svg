@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 692" width="600" height="692" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+<title id="t">Dissolution du sel et du sucre dans l'eau</title>
+<desc id="d">Avant et après la dissolution dans 100 g d'eau de 5 g de sel ou de 5 g de sucre, la masse reste 105 g. Le sel : 6 ions Na+ et 6 ions Cl- avant (regroupés) et après (dispersés). Le sucre : 8 molécules avant et après. Schéma non à l'échelle, eau non dessinée.</desc>
+<rect x="4" y="4" width="592" height="684" rx="18" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="300" y="40" font-size="26" text-anchor="middle" font-weight="700" fill="#1f2937">Dissolution : rien ne se perd</text>
+<text x="300" y="86" font-size="24" text-anchor="middle" font-weight="700" fill="#1f2937">Le sel : ions Na<tspan font-size="22" dy="-8">+</tspan><tspan dy="8"> et Cl</tspan><tspan font-size="22" dy="-8">−</tspan></text>
+<line x1="30" y1="98" x2="570" y2="98" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="135.0" y="130" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Avant (cristal)</text>
+<text x="465.0" y="130" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Après</text>
+<path d="M50 158L50 240Q50 254 64 254L206 254Q220 254 220 240L220 158Z" fill="#cfe8fb"/>
+<circle class="na" cx="72.0" cy="238.0" r="9" fill="#d94841"/>
+<path d="M67.5 238.0H76.5M72.0 233.5V242.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="97.5" cy="238.0" r="12" fill="#2f6fd6"/>
+<path d="M91.5 238.0H103.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="123.0" cy="238.0" r="9" fill="#d94841"/>
+<path d="M118.5 238.0H127.5M123.0 233.5V242.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="148.5" cy="238.0" r="12" fill="#2f6fd6"/>
+<path d="M142.5 238.0H154.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="174.0" cy="238.0" r="9" fill="#d94841"/>
+<path d="M169.5 238.0H178.5M174.0 233.5V242.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="199.5" cy="238.0" r="12" fill="#2f6fd6"/>
+<path d="M193.5 238.0H205.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="72.0" cy="212.0" r="12" fill="#2f6fd6"/>
+<path d="M66.0 212.0H78.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="97.5" cy="212.0" r="9" fill="#d94841"/>
+<path d="M93.0 212.0H102.0M97.5 207.5V216.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="123.0" cy="212.0" r="12" fill="#2f6fd6"/>
+<path d="M117.0 212.0H129.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="148.5" cy="212.0" r="9" fill="#d94841"/>
+<path d="M144.0 212.0H153.0M148.5 207.5V216.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="174.0" cy="212.0" r="12" fill="#2f6fd6"/>
+<path d="M168.0 212.0H180.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="199.5" cy="212.0" r="9" fill="#d94841"/>
+<path d="M195.0 212.0H204.0M199.5 207.5V216.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M44 144L50 144L50 240Q50 254 64 254L206 254Q220 254 220 240L220 144L226 144" fill="none" stroke="#1f2937" stroke-width="3"/>
+<path d="M380 158L380 240Q380 254 394 254L536 254Q550 254 550 240L550 158Z" fill="#cfe8fb"/>
+<circle class="na" cx="408.0" cy="180.0" r="9" fill="#d94841"/>
+<path d="M403.5 180.0H412.5M408.0 175.5V184.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="452.0" cy="177.0" r="12" fill="#2f6fd6"/>
+<path d="M446.0 177.0H458.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="480.0" cy="184.0" r="12" fill="#2f6fd6"/>
+<path d="M474.0 184.0H486.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="525.0" cy="182.0" r="9" fill="#d94841"/>
+<path d="M520.5 182.0H529.5M525.0 177.5V186.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="403.0" cy="206.0" r="12" fill="#2f6fd6"/>
+<path d="M397.0 206.0H409.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="450.0" cy="211.0" r="9" fill="#d94841"/>
+<path d="M445.5 211.0H454.5M450.0 206.5V215.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="484.0" cy="213.0" r="9" fill="#d94841"/>
+<path d="M479.5 213.0H488.5M484.0 208.5V217.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="518.0" cy="205.0" r="12" fill="#2f6fd6"/>
+<path d="M512.0 205.0H524.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="414.0" cy="237.0" r="9" fill="#d94841"/>
+<path d="M409.5 237.0H418.5M414.0 232.5V241.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="444.0" cy="235.0" r="12" fill="#2f6fd6"/>
+<path d="M438.0 235.0H450.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="cl" cx="488.0" cy="231.0" r="12" fill="#2f6fd6"/>
+<path d="M482.0 231.0H494.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<circle class="na" cx="517.0" cy="238.0" r="9" fill="#d94841"/>
+<path d="M512.5 238.0H521.5M517.0 233.5V242.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<path d="M374 144L380 144L380 240Q380 254 394 254L536 254Q550 254 550 240L550 144L556 144" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="300" y="185" font-size="22" text-anchor="middle" fill="#1f2937">dissolution</text>
+<line x1="232" y1="205" x2="359.0" y2="205.0" stroke="#1f2937" stroke-width="3"/><polygon points="368.0,205.0 355.0,212.2 355.0,197.8" fill="#1f2937"/>
+<text x="300" y="290" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">6 Na<tspan font-size="20" dy="-8">+</tspan><tspan dy="8"> et 6 Cl</tspan><tspan font-size="20" dy="-8">−</tspan><tspan dy="8">, avant comme après</tspan></text>
+<text x="300" y="322" font-size="22" text-anchor="middle" fill="#1f2937">Masse : 100 g + 5 g = 105 g</text>
+<text x="300" y="364" font-size="24" text-anchor="middle" font-weight="700" fill="#1f2937">Le sucre : molécules entières</text>
+<line x1="30" y1="376" x2="570" y2="376" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="135.0" y="408" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Avant</text>
+<text x="465.0" y="408" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">Après</text>
+<path d="M50 436L50 518Q50 532 64 532L206 532Q220 532 220 518L220 436Z" fill="#cfe8fb"/>
+<polygon class="sucre" points="87.5,519.5 78.0,525.0 68.5,519.5 68.5,508.5 78.0,503.0 87.5,508.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="125.5,519.5 116.0,525.0 106.5,519.5 106.5,508.5 116.0,503.0 125.5,508.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="163.5,519.5 154.0,525.0 144.5,519.5 144.5,508.5 154.0,503.0 163.5,508.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="201.5,519.5 192.0,525.0 182.5,519.5 182.5,508.5 192.0,503.0 201.5,508.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="87.5,491.5 78.0,497.0 68.5,491.5 68.5,480.5 78.0,475.0 87.5,480.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="125.5,491.5 116.0,497.0 106.5,491.5 106.5,480.5 116.0,475.0 125.5,480.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="163.5,491.5 154.0,497.0 144.5,491.5 144.5,480.5 154.0,475.0 163.5,480.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="201.5,491.5 192.0,497.0 182.5,491.5 182.5,480.5 192.0,475.0 201.5,480.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<path d="M44 422L50 422L50 518Q50 532 64 532L206 532Q220 532 220 518L220 422L226 422" fill="none" stroke="#1f2937" stroke-width="3"/>
+<path d="M380 436L380 518Q380 532 394 532L536 532Q550 532 550 518L550 436Z" fill="#cfe8fb"/>
+<polygon class="sucre" points="425.5,467.5 416.0,473.0 406.5,467.5 406.5,456.5 416.0,451.0 425.5,456.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="481.5,463.5 472.0,469.0 462.5,463.5 462.5,452.5 472.0,447.0 481.5,452.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="529.5,475.5 520.0,481.0 510.5,475.5 510.5,464.5 520.0,459.0 529.5,464.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="449.5,499.5 440.0,505.0 430.5,499.5 430.5,488.5 440.0,483.0 449.5,488.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="501.5,507.5 492.0,513.0 482.5,507.5 482.5,496.5 492.0,491.0 501.5,496.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="419.5,519.5 410.0,525.0 400.5,519.5 400.5,508.5 410.0,503.0 419.5,508.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="537.5,521.5 528.0,527.0 518.5,521.5 518.5,510.5 528.0,505.0 537.5,510.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<polygon class="sucre" points="473.5,527.5 464.0,533.0 454.5,527.5 454.5,516.5 464.0,511.0 473.5,516.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<path d="M374 422L380 422L380 518Q380 532 394 532L536 532Q550 532 550 518L550 422L556 422" fill="none" stroke="#1f2937" stroke-width="3"/>
+<text x="300" y="463" font-size="22" text-anchor="middle" fill="#1f2937">dissolution</text>
+<line x1="232" y1="483" x2="359.0" y2="483.0" stroke="#1f2937" stroke-width="3"/><polygon points="368.0,483.0 355.0,490.1 355.0,475.9" fill="#1f2937"/>
+<text x="300" y="568" font-size="22" text-anchor="middle" font-weight="700" fill="#1f2937">8 molécules de sucre, avant comme après</text>
+<text x="300" y="600" font-size="22" text-anchor="middle" fill="#1f2937">Masse : 100 g + 5 g = 105 g</text>
+<circle class="na" cx="46.0" cy="633.0" r="9" fill="#d94841"/>
+<path d="M41.5 633.0H50.5M46.0 628.5V637.5" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="64" y="640" font-size="22" text-anchor="start" fill="#1f2937">Na<tspan font-size="20" dy="-8">+</tspan></text>
+<circle class="cl" cx="146.0" cy="633.0" r="12" fill="#2f6fd6"/>
+<path d="M140.0 633.0H152.0" stroke="#ffffff" stroke-width="2" fill="none"/>
+<text x="166" y="640" font-size="22" text-anchor="start" fill="#1f2937">Cl<tspan font-size="20" dy="-8">−</tspan></text>
+<polygon class="sucre" points="265.5,638.5 256.0,644.0 246.5,638.5 246.5,627.5 256.0,622.0 265.5,627.5" fill="#fff3c4" stroke="#1f2937" stroke-width="2"/>
+<text x="276" y="640" font-size="22" text-anchor="start" fill="#1f2937">molécule de sucre</text>
+<text x="300" y="674" font-size="22" text-anchor="middle" fill="#1f2937">Schéma non à l'échelle (eau non dessinée)</text>
+</svg>
