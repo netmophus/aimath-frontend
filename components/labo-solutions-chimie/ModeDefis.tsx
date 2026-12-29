@@ -12,11 +12,13 @@ type Def = ExperienceDef<any>;
 const NIVEAUX: Niveau[] = ["decouverte", "application", "raisonnement"];
 
 /** Mode « Défis » : filtre de niveau, tirage reproductible (graine), indices progressifs, correction après une tentative. */
-export default function ModeDefis({ def, reduit }: { def: Def; reduit: boolean }) {
+export default function ModeDefis({ def, reduit, libelleNouveau = "Nouveau tirage" }: { def: Def; reduit: boolean; libelleNouveau?: string }) {
   const [niveau, setNiveau] = useState<Niveau>("decouverte");
   const [graine, setGraine] = useState<number>(() => graineAleatoire());
   const [essai, setEssai] = useState(0);
-  const gen = def.defis.find((g) => g.niveau === niveau);
+  // Plusieurs générateurs par niveau (laboratoire HCl/NaOH) : choix reproductible par la graine ; un seul générateur : comportement inchangé.
+  const gens = def.defis.filter((g) => g.niveau === niveau);
+  const gen = gens.length > 0 ? gens[graine % gens.length] : undefined;
   const defi = useMemo<Defi<unknown> | null>(() => (gen ? gen.tirer(creerRng(graine)) : null), [gen, graine]);
   const choisirNiveau = (n: Niveau) => {
     setNiveau(n);
@@ -38,6 +40,7 @@ export default function ModeDefis({ def, reduit }: { def: Def; reduit: boolean }
           reduit={reduit}
           reessayer={() => setEssai((x) => x + 1)}
           nouveau={() => { setGraine(graineAleatoire()); setEssai(0); }}
+          libelleNouveau={libelleNouveau}
         />
       ) : (
         <p role="status" className="m-0 text-sm">Aucun défi de ce niveau pour cette expérience.</p>
@@ -46,7 +49,7 @@ export default function ModeDefis({ def, reduit }: { def: Def; reduit: boolean }
   );
 }
 
-function UnDefi({ def, defi, reduit, reessayer, nouveau }: { def: Def; defi: Defi<unknown>; reduit: boolean; reessayer: () => void; nouveau: () => void }) {
+function UnDefi({ def, defi, reduit, reessayer, nouveau, libelleNouveau }: { def: Def; defi: Defi<unknown>; reduit: boolean; reessayer: () => void; nouveau: () => void; libelleNouveau: string }) {
   const [e, setE] = useState(() => ({ ...def.defaut, ...(defi.etat?.depart ?? {}) }));
   const [saisie, setSaisie] = useState("");
   const [choix, setChoix] = useState<number | null>(null);
@@ -100,7 +103,7 @@ function UnDefi({ def, defi, reduit, reessayer, nouveau }: { def: Def; defi: Def
           {defi.choix.options.map((o, k) => (
             <label key={k} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${choix === k ? "border-[#2563EB] bg-white ring-2 ring-[#2563EB]/25" : "border-[#c9d8f5] bg-white"}`}>
               <input type="radio" name="defi-choix" checked={choix === k} onChange={() => { setChoix(k); setVerdict(null); }} className="h-5 w-5 shrink-0 accent-[#2563EB]" />
-              <span className="min-w-0"><Riche texte={o} /></span>
+              <span className="min-w-0 max-w-full overflow-x-auto"><Riche texte={o} /></span>
             </label>
           ))}
         </fieldset>
@@ -110,7 +113,7 @@ function UnDefi({ def, defi, reduit, reessayer, nouveau }: { def: Def; defi: Def
         <Btn onClick={() => setNbIndices((n) => Math.min(defi.indices.length, n + 1))} disabled={nbIndices >= defi.indices.length}>Voir un indice</Btn>
         <Btn onClick={() => setCorrection((v) => !v)} disabled={!tente}>{correction ? "Masquer la correction" : "Voir la correction"}</Btn>
         <Btn onClick={reessayer}>Réessayer</Btn>
-        <Btn onClick={nouveau}>Nouveau tirage</Btn>
+        <Btn onClick={nouveau}>{libelleNouveau}</Btn>
       </div>
       <div aria-live="polite" role="status" className="min-w-0">
         {verdict && <p data-verdict={verdict.etat} className={`m-0 rounded-lg border px-3 py-2 text-sm font-semibold ${couleur}`}>{verdict.etat === "juste" ? "Juste. " : verdict.etat === "faux" ? "Pas encore. " : "Saisie à corriger. "}{verdict.message}</p>}

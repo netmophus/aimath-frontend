@@ -8,7 +8,7 @@ export type ModeLabo = "explorer" | "comprendre" | "guidee" | "defis";
 export type Niveau = "decouverte" | "application" | "raisonnement";
 export const NIVEAUX_LIBELLES: Record<Niveau, string> = { decouverte: "Découverte", application: "Application", raisonnement: "Raisonnement" };
 
-export type FamilleId = "eau" | "concentrations" | "autoprotolyse" | "ph" | "mesures";
+export type FamilleId = "eau" | "concentrations" | "autoprotolyse" | "ph" | "mesures" | "acides" | "composition" | "preparation";
 
 /** Étape du mode « Comprendre » : texte structuré en quatre rubriques + état de la scène à afficher. */
 export interface EtapeComprendre<E> {
@@ -104,4 +104,6 @@ export interface ExperienceDef<E> {
   etapes: EtapeComprendre<E>[];
   guidees: ActiviteGuidee<E>[];
   defis: DefiGen<E>[];
+  /** Exemples prêts à l'emploi du mode Explorer (bouton « Exemple suivant ») ; facultatif. */
+  exemples?: Array<{ titre: string; etat: Partial<E> }>;
 }

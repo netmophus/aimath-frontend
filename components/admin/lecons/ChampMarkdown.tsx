@@ -17,6 +17,7 @@ import { SQUELETTE_LABO_BARYCENTRE, contientLaboBarycentre } from "@/lib/laboBar
 import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboCinematique";
 import { SQUELETTE_LABO_PESANTEUR, contientLaboPesanteur } from "@/lib/laboPesanteur";
 import { SQUELETTE_LABO_SOLUTIONS_AQUEUSES, contientLaboSolutionsAqueuses } from "@/lib/laboSolutionsAqueuses";
+import { SQUELETTE_LABO_HCL_NAOH, contientLaboHclNaoh } from "@/lib/laboHclNaoh";
 import { SQUELETTE_LABO_GENETIQUE, contientLaboGenetique } from "@/lib/laboGenetique";
 
 // Le moteur de rendu (KaTeX, simulations…) n'est téléchargé et chargé qu'à la première ouverture d'un aperçu.
@@ -77,6 +78,8 @@ interface ChampMarkdownProps {
   /** Affiche "+ Insérer le labo Pesanteur" (rubrique « Simuler pour comprendre », leçon « Mouvement dans le champ de pesanteur terrestre »). */
   avecInsertionLaboPesanteur?: boolean;
   avecInsertionLaboSolutionsAqueuses?: boolean;
+  /** Affiche "+ Insérer le labo HCl et NaOH" : insère un bloc ```labo-hcl-naoh (leçon 102 ; voir docs/syntaxe-labo-hcl-naoh.md). */
+  avecInsertionLaboHclNaoh?: boolean;
   avecInsertionLaboGenetique?: boolean;
   /** Affiche "+ Insérer un convertisseur binaire" : insère un squelette de
    * bloc ```binaire pré-rempli (voir docs/syntaxe-binaire.md). */
@@ -275,6 +278,7 @@ export default function ChampMarkdown({
   avecInsertionLaboCinematique = false,
   avecInsertionLaboPesanteur = false,
   avecInsertionLaboSolutionsAqueuses = false,
+  avecInsertionLaboHclNaoh = false,
   avecInsertionLaboGenetique = false,
   avecInsertionBinaire = false,
   avecInsertionCercleTrigo = false,
@@ -334,6 +338,7 @@ export default function ChampMarkdown({
         avecInsertionLaboCinematique ||
         avecInsertionLaboPesanteur ||
         avecInsertionLaboSolutionsAqueuses ||
+        avecInsertionLaboHclNaoh ||
         avecInsertionLaboGenetique ||
         avecInsertionBinaire ||
         avecInsertionCercleTrigo ||
@@ -602,6 +607,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo Solutions aqueuses
+              </button>
+            )}
+            {avecInsertionLaboHclNaoh && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboHclNaoh(valeur)) {
+                    setMessageToast("Le laboratoire HCl et NaOH est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_HCL_NAOH, "Laboratoire HCl et NaOH inséré — choisis l'expérience et le mode affichés à l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif de chimie HCl et NaOH (dix-huit expériences)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo HCl et NaOH
               </button>
             )}
             {avecInsertionLaboGenetique && (
