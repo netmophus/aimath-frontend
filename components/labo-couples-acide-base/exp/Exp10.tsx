@@ -42,10 +42,10 @@ const reussi = (e: E) => e.verifie && correct(e);
 const conc = (s: Solution, r: Espece["role"]) => (r === "h" ? s.h : r === "o" ? s.oh : r === "a" ? s.acide : r === "b" ? s.base : s.spectateur);
 function classer(s: Solution, r: Espece["role"]): string {
   if (r === "eau") return "solvant, très majoritaire";
-  if (s.type === "eau") return "très rare devant l'eau";
+  if (s.type === "eau") return "en traces devant le solvant";
   const cmax = Math.max(s.h, s.oh, s.acide, s.base, s.spectateur);
   const a = abondance(conc(s, r), cmax);
-  return a === "ultra-minoritaire" ? "très rare (non nulle)" : a;
+  return a === "ultra-minoritaire" ? "ultra-minoritaire (non nulle)" : a;
 }
 
 function Atelier({ e, set, interactif }: AtelierProps<E>) {
@@ -78,7 +78,7 @@ function Atelier({ e, set, interactif }: AtelierProps<E>) {
                 </li>
               ))}
             </ul>
-            <p className="m-0 text-xs">Convention de ce cours (non officielle) : on compare à l&apos;espèce dissoute la plus concentrée ; moins de 10 fois plus faible : majoritaire ; jusqu&apos;à un million de fois plus faible : minoritaire ; au-delà : très rare.</p>
+            <p className="m-0 text-xs">Convention de ce cours (non officielle) : on compare à l&apos;espèce dissoute la plus concentrée ; moins de 10 fois plus faible : majoritaire ; jusqu&apos;à un million de fois plus faible : minoritaire ; au-delà : ultra-minoritaire.</p>
           </>
         )}
       </Carte>
@@ -95,7 +95,7 @@ const def: ExperienceCab<E> = {
   titre: "Inventaire des espèces",
   resume: "Recense les molécules et les ions d'une solution, puis classe-les selon leur abondance.",
   objectifs: [7, 10],
-  hypotheses: ["25 °C, $K_e=10^{-14}$, solutions diluées.", "Les seuils « majoritaire / minoritaire / très rare » sont une convention du cours, pas une règle officielle.", "Une espèce très rare a une concentration très petite mais non nulle."],
+  hypotheses: ["25 °C, $K_e=10^{-14}$, solutions diluées.", "Les seuils « majoritaire / minoritaire / ultra-minoritaire » sont une convention du cours, pas une règle officielle.", "Une espèce ultra-minoritaire a une concentration très petite mais non nulle."],
   defaut: vide("ethanoique"),
   Atelier,
   etapes: [
@@ -117,7 +117,7 @@ const def: ExperienceCab<E> = {
     { id: "d10-3", niveau: "application", tirer: (r) => { const n = entier(r, 1, 4); const C = entier(r, 1, 9) * 10 ** -n; return { id: "d10-3", niveau: "application", titre: "Les ions rares d'un acide fort", consigne: "Calcule [OH⁻] (deux chiffres significatifs).", donnees: [`Acide chlorhydrique, $C=$ ${nb(C, 1)} mol/L`, "$K_e=10^{-14}$"], saisie: "nombre", nombre: { attendu: KE / C, tolRel: 0.05, unite: "mol/L" }, indices: ["Trouve d'abord la concentration des ions hydronium.", "Utilise le produit ionique de l'eau."], correction: `$[\\mathrm{H_3O^+}]\\approx C$, donc $[\\mathrm{OH^-}]=K_e/C\\approx ${texNb(KE / C)}$ mol/L.` }; } },
     { id: "d10-4", niveau: "application", tirer: (r) => { const C = entier(r, 1, 9) * 10 ** -entier(r, 1, 4); return { id: "d10-4", niveau: "application", titre: "Les ions rares d'une base forte", consigne: "Calcule [H₃O⁺] (deux chiffres significatifs).", donnees: [`Hydroxyde de sodium, $C=$ ${nb(C, 1)} mol/L`, "$K_e=10^{-14}$"], saisie: "nombre", nombre: { attendu: KE / C, tolRel: 0.05, unite: "mol/L" }, indices: ["Quelle concentration est fixée par la base ?", "Le produit des deux ions de l'eau est constant."], correction: `$[\\mathrm{OH^-}]\\approx C$, donc $[\\mathrm{H_3O^+}]=K_e/C\\approx ${texNb(KE / C)}$ mol/L.` }; } },
     { id: "d10-5", niveau: "raisonnement", tirer: () => ({ id: "d10-5", niveau: "raisonnement", titre: "Inventaire complet", consigne: "Fais l'inventaire exact du chlorure d'ammonium en solution, puis vérifie-le.", donnees: ["Solide dissous : $\\mathrm{NH_4Cl}$"], saisie: "etat", etat: { depart: vide("nh4cl"), cible: (e) => e.sys === "nh4cl" && reussi(e), consigneCommande: "Coche les espèces, appuie sur « Vérifier mon inventaire », puis valide ta réponse." }, indices: ["Pense aux ions apportés, au produit de la réaction avec l'eau et à l'eau elle-même.", "Il y a six espèces."], correction: "$\\mathrm{H_2O,\\ NH_4^+,\\ Cl^-,\\ NH_3,\\ H_3O^+,\\ OH^-}$." }) },
-    { id: "d10-6", niveau: "raisonnement", tirer: (r) => { const C = [1, 2, 5][entier(r, 0, 2)] * 10 ** -entier(r, 1, 3); const s = acideFaible(C, 3.75); const cls = abondance(s.base, Math.max(s.acide, s.base, s.h)); const noms = ["majoritaire", "minoritaire", "très rare"]; const bon = cls === "ultra-minoritaire" ? "très rare" : cls; return { id: "d10-6", niveau: "raisonnement", titre: "Classer l'ion méthanoate", consigne: "Selon la convention du cours, comment classer l'ion méthanoate ?", donnees: [`Acide méthanoïque, $C=$ ${nb(C, 1)} mol/L`, `[HCOOH] $=$ ${nb(s.acide)} mol/L`, `[HCOO⁻] $=$ ${nb(s.base)} mol/L`, "Majoritaire : au plus faible d'un facteur inférieur à 10 devant l'espèce dissoute la plus concentrée ; minoritaire : facteur de 10 à 1 000 000 ; très rare : au-delà."], saisie: "choix", choix: melanger(r, bon, noms.filter((x) => x !== bon)), indices: ["Repère l'espèce dissoute la plus concentrée.", "Calcule le quotient de cette concentration par celle de l'ion méthanoate."], correction: `Rapport $\\approx ${texNb(Math.max(s.acide, s.base) / s.base)}$ : l'ion est ${bon}.` }; } },
+    { id: "d10-6", niveau: "raisonnement", tirer: (r) => { const C = [1, 2, 5][entier(r, 0, 2)] * 10 ** -entier(r, 1, 3); const s = acideFaible(C, 3.75); const cls = abondance(s.base, Math.max(s.acide, s.base, s.h)); const noms = ["majoritaire", "minoritaire", "ultra-minoritaire"]; const bon = cls; return { id: "d10-6", niveau: "raisonnement", titre: "Classer l'ion méthanoate", consigne: "Selon la convention du cours, comment classer l'ion méthanoate ?", donnees: [`Acide méthanoïque, $C=$ ${nb(C, 1)} mol/L`, `[HCOOH] $=$ ${nb(s.acide)} mol/L`, `[HCOO⁻] $=$ ${nb(s.base)} mol/L`, "Majoritaire : au plus faible d'un facteur inférieur à 10 devant l'espèce dissoute la plus concentrée ; minoritaire : facteur de 10 à 1 000 000 ; ultra-minoritaire : au-delà."], saisie: "choix", choix: melanger(r, bon, noms.filter((x) => x !== bon)), indices: ["Repère l'espèce dissoute la plus concentrée.", "Calcule le quotient de cette concentration par celle de l'ion méthanoate."], correction: `Rapport $\\approx ${texNb(Math.max(s.acide, s.base) / s.base)}$ : l'ion est ${bon}.` }; } },
   ],
 };
 export default def;

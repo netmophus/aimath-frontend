@@ -124,7 +124,7 @@ function Atelier({ e, set, interactif }: AtelierProps<E>) {
             <p className="m-0">Ions spectateurs : {SYSTEMES[e.sys].spectateur || "aucun"}.</p>
             {Math.abs(-Math.log10(r.ka) - c.pKa) > 0.1 && <Alerte>Ces données ne correspondent pas à ce couple : le pKa trouvé diffère de celui du cours.</Alerte>}
             <ul aria-label="Composition" className="!m-0 !list-disc !pl-5">
-              {especes.map(([n, v]) => <li key={n} className="!mb-0">{n} : {sciTxt(v, 3)} mol/L, {abondance(v, cmax) === "ultra-minoritaire" ? "très rare" : abondance(v, cmax)}</li>)}
+              {especes.map(([n, v]) => <li key={n} className="!mb-0">{n} : {sciTxt(v, 3)} mol/L, {abondance(v, cmax)}</li>)}
             </ul>
           </>
         )}
@@ -147,7 +147,7 @@ const def: ExperienceCab<E> = {
   Atelier,
   etapes: [
     { question: "Que donne directement le pH ?", explication: "Le pH donne la concentration en ions hydronium.", relation: "$[\\mathrm{H_3O^+}]=10^{-\\mathrm{pH}}$", conclusion: "C'est toujours la première étape.", etat: { pas: 1 } },
-    { question: "Comment obtenir les ions hydroxyde ?", explication: "Le produit ionique de l'eau relie les deux ions.", relation: "$[\\mathrm{OH^-}]=\\dfrac{K_e}{[\\mathrm{H_3O^+}]}$", conclusion: "Ils sont très rares en milieu acide, mais présents.", etat: { pas: 2 } },
+    { question: "Comment obtenir les ions hydroxyde ?", explication: "Le produit ionique de l'eau relie les deux ions.", relation: "$[\\mathrm{OH^-}]=\\dfrac{K_e}{[\\mathrm{H_3O^+}]}$", conclusion: "Ils sont en très faible concentration en milieu acide, mais présents.", etat: { pas: 2 } },
     { question: "Comment trouver la base conjuguée ?", explication: "La solution est électriquement neutre.", relation: "$[\\mathrm{CH_3COO^-}]=[\\mathrm{H_3O^+}]-[\\mathrm{OH^-}]$", conclusion: "Puis la conservation de la matière donne la forme acide.", etat: { pas: 4 } },
     { question: "Comment remonter à la constante ?", explication: "Toutes les concentrations sont connues.", relation: "$\\mathrm{p}K_a=-\\log K_a$", conclusion: "On retrouve le pKa du couple éthanoïque.", etat: { pas: 5 } },
     { question: "Peut-on toujours oublier l'eau ?", explication: "Pour une solution très diluée de chlorure d'ammonium, l'eau fournit la plupart des ions hydronium.", conclusion: "En solution très diluée, l'autoprotolyse de l'eau compte.", etat: { sys: "nh4cl", x: -6, comparer: true } },
