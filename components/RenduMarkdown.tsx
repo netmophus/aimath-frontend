@@ -44,6 +44,7 @@ import { remarkLaboOscillateurs } from "@/lib/remarkLaboOscillateurs";
 import { remarkLaboChampElectrique } from "@/lib/remarkLaboChampElectrique";
 import { remarkLaboSolutionsChimie } from "@/lib/remarkLaboSolutionsChimie";
 import { remarkLaboHclNaoh } from "@/lib/remarkLaboHclNaoh";
+import { remarkLaboCouplesAcideBase } from "@/lib/remarkLaboCouplesAcideBase";
 import { remarkLaboGenetique } from "@/lib/remarkLaboGenetique";
 import { remarkLaboAdn } from "@/lib/remarkLaboAdn";
 import { remarkLaboReproConforme } from "@/lib/remarkLaboReproConforme";
@@ -89,6 +90,7 @@ import LaboOscillateursBloc from "@/components/labo-oscillateurs/LaboOscillateur
 import LaboChampElectriqueBloc from "@/components/labo-champ-electrique/LaboChampElectriqueBloc";
 import LaboSolutionsChimieBloc from "@/components/labo-solutions-chimie/LaboSolutionsChimieBloc";
 import LaboHclNaohBloc from "@/components/labo-hcl-naoh/LaboHclNaohBloc";
+import LaboCouplesBloc from "@/components/labo-couples-acide-base/LaboCouplesBloc";
 import LaboGenetiqueBloc from "@/components/labo-genetique/LaboGenetiqueBloc";
 import LaboAdnBloc from "@/components/labo-adn/LaboAdnBloc";
 import LaboReproConformeBloc from "@/components/labo-reproduction-conforme/LaboReproConformeBloc";
@@ -128,6 +130,7 @@ interface PropsFigureCourbe {
   "data-labosolutionsaqueuses-source"?: string;
   "data-labosolutionschimie-source"?: string;
   "data-labohclnaoh-source"?: string;
+  "data-labocouples-source"?: string;
   "data-labogenetique-source"?: string;
   "data-laboadn-source"?: string;
   "data-laboreproconforme-source"?: string;
@@ -195,7 +198,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
       <ReactMarkdown
         // remarkGfm (tableaux) ajoute seulement des extensions de syntaxe au parseur : il ne touche pas aux nœuds
         // `code` que remarkCourbe…remarkChimie transforment ensuite. `~texte~` simple n'est pas du barré (≈, ~).
-        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboArith, remarkSimulerNotion, remarkCorrection, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboResolution, remarkLaboBarycentre, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboSolutionsChimie, remarkLaboHclNaoh, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
+        remarkPlugins={[remarkMath, [remarkGfm, { singleTilde: false }], remarkGlossaire, remarkCourbe, remarkVariations, remarkHorloge, remarkCongruence, remarkMultiples, remarkDivision, remarkClasses, remarkCycles, remarkTables, remarkCesar, remarkBases, remarkCle, remarkExpmod, remarkLaboPgcd, remarkLaboPremiers, remarkLaboComplexes, remarkLaboSimilitudes, remarkLaboArith, remarkSimulerNotion, remarkCorrection, remarkLaboRecurrence, remarkLaboConvergence, remarkLaboLogarithme, remarkLaboMoivre, remarkLaboEquations, remarkLaboResolution, remarkLaboBarycentre, remarkLaboCinematique, remarkLaboDynamique, remarkLaboPesanteur, remarkLaboOscillateurs, remarkLaboChampElectrique, remarkLaboSolutionsChimie, remarkLaboHclNaoh, remarkLaboCouplesAcideBase, remarkLaboChimieEau, remarkLaboGenetique, remarkLaboAdn, remarkLaboReproConforme, remarkLaboSolutionsAqueuses, remarkBinaire, remarkCercleTrigo, remarkRacines, remarkMouvement, remarkCirculaire, remarkPlanIncline, remarkChimie]}
         rehypePlugins={[rehypeKatex]}
         components={{
           figure: (props) => {
@@ -233,6 +236,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
               "data-labochampelectrique-source": sourceLaboChampElectrique,
               "data-labosolutionschimie-source": sourceLaboSolutionsChimie,
               "data-labohclnaoh-source": sourceLaboHclNaoh,
+              "data-labocouples-source": sourceLaboCouples,
               "data-labodynamique-lang": langLaboDynamique,
               "data-labodynamique-source": sourceLaboDynamique,
               "data-labochimieeau-source": sourceLaboChimieEau,
@@ -287,6 +291,7 @@ function RenduMarkdownBrut({ contenu, className = "", onTermeClick }: RenduMarkd
             if (sourceLaboChampElectrique !== undefined) return <LaboChampElectriqueBloc source={sourceLaboChampElectrique} />;
             if (sourceLaboSolutionsChimie !== undefined) return <LaboSolutionsChimieBloc source={sourceLaboSolutionsChimie} />;
             if (sourceLaboHclNaoh !== undefined) return <LaboHclNaohBloc source={sourceLaboHclNaoh} />;
+            if (sourceLaboCouples !== undefined) return <LaboCouplesBloc source={sourceLaboCouples} />;
             if (sourceLaboChimieEau !== undefined) return <LaboChimieEauBloc source={sourceLaboChimieEau} />;
             if (sourceLaboGenetique !== undefined) return <LaboGenetiqueBloc source={sourceLaboGenetique} />;
             if (sourceLaboAdn !== undefined) return <LaboAdnBloc source={sourceLaboAdn} />;

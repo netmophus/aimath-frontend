@@ -18,6 +18,7 @@ import { SQUELETTE_LABO_CINEMATIQUE, contientLaboCinematique } from "@/lib/laboC
 import { SQUELETTE_LABO_PESANTEUR, contientLaboPesanteur } from "@/lib/laboPesanteur";
 import { SQUELETTE_LABO_SOLUTIONS_AQUEUSES, contientLaboSolutionsAqueuses } from "@/lib/laboSolutionsAqueuses";
 import { SQUELETTE_LABO_HCL_NAOH, contientLaboHclNaoh } from "@/lib/laboHclNaoh";
+import { SQUELETTE_LABO_COUPLES, contientLaboCouples } from "@/lib/laboCouplesAcideBase";
 import { SQUELETTE_LABO_GENETIQUE, contientLaboGenetique } from "@/lib/laboGenetique";
 
 // Le moteur de rendu (KaTeX, simulations…) n'est téléchargé et chargé qu'à la première ouverture d'un aperçu.
@@ -80,6 +81,8 @@ interface ChampMarkdownProps {
   avecInsertionLaboSolutionsAqueuses?: boolean;
   /** Affiche "+ Insérer le labo HCl et NaOH" : insère un bloc ```labo-hcl-naoh (leçon 102 ; voir docs/syntaxe-labo-hcl-naoh.md). */
   avecInsertionLaboHclNaoh?: boolean;
+  /** Affiche "+ Insérer le labo Couples acide-base" (```labo-couples-acide-base ; leçons 104 et 103). */
+  avecInsertionLaboCouples?: boolean;
   avecInsertionLaboGenetique?: boolean;
   /** Affiche "+ Insérer un convertisseur binaire" : insère un squelette de
    * bloc ```binaire pré-rempli (voir docs/syntaxe-binaire.md). */
@@ -279,6 +282,7 @@ export default function ChampMarkdown({
   avecInsertionLaboPesanteur = false,
   avecInsertionLaboSolutionsAqueuses = false,
   avecInsertionLaboHclNaoh = false,
+  avecInsertionLaboCouples = false,
   avecInsertionLaboGenetique = false,
   avecInsertionBinaire = false,
   avecInsertionCercleTrigo = false,
@@ -339,6 +343,7 @@ export default function ChampMarkdown({
         avecInsertionLaboPesanteur ||
         avecInsertionLaboSolutionsAqueuses ||
         avecInsertionLaboHclNaoh ||
+        avecInsertionLaboCouples ||
         avecInsertionLaboGenetique ||
         avecInsertionBinaire ||
         avecInsertionCercleTrigo ||
@@ -623,6 +628,22 @@ export default function ChampMarkdown({
                 className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
               >
                 + Insérer le labo HCl et NaOH
+              </button>
+            )}
+            {avecInsertionLaboCouples && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (contientLaboCouples(valeur)) {
+                    setMessageToast("Le laboratoire Couples acide-base est déjà présent dans cette rubrique : aucune insertion en double.");
+                    return;
+                  }
+                  insererMarqueur(SQUELETTE_LABO_COUPLES, "Laboratoire Couples acide-base inséré — choisis l'expérience et le mode affichés à l'ouverture.");
+                }}
+                title="Insère le laboratoire interactif de chimie Couples acide-base (dix-huit expériences)"
+                className="rounded-full border border-fh-bleu-vif/40 px-3 py-1 text-xs font-medium text-fh-bleu-vif transition-colors hover:bg-fh-bleu-vif/10"
+              >
+                + Insérer le labo Couples acide-base
               </button>
             )}
             {avecInsertionLaboGenetique && (
