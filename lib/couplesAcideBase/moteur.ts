@@ -16,7 +16,7 @@ function verifierPKa(pKa: number): void {
 }
 
 /** Racine [H3O+] d'une fonction croissante de h, par dichotomie sur log10(h). */
-function resoudreH(f: (h: number) => number): number {
+export function resoudreH(f: (h: number) => number): number {
   let a = -16;
   let b = 2;
   if (f(10 ** a) > 0 || f(10 ** b) < 0) throw new HorsDomaine("Le calcul ne converge pas pour ces données.");
